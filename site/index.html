@@ -83,9 +83,13 @@ td.empty { color:var(--muted); padding:16px 10px; white-space:normal; }
 </head>
 <body>
 <header>
-  <h1>AIPlanFilter</h1>
+  <h1><a href="index.html" style="color:inherit;text-decoration:none">AIPlanFilter</a></h1>
   <div class="meta">AI model API pricing, side by side &middot; prices in USD per 1M tokens
   &middot; as of <span id="asof"></span></div>
+  <nav style="align-self:center;display:flex;gap:12px;font-size:13px">
+    <a href="index.html" aria-current="page" style="color:var(--accent);text-decoration:none">API model pricing</a>
+    <a href="plans.html" style="color:var(--accent);text-decoration:none">Subscription plans</a>
+  </nav>
   <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode">
     <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -100,7 +104,8 @@ td.empty { color:var(--muted); padding:16px 10px; white-space:normal; }
   <button id="reset" type="button">reset filters</button>
 </div>
 <div id="legend">chips: V vision &middot; T tool calling &middot; R reasoning &middot; S structured output
-&middot; cached = cache-read pricing available &middot; prices &amp; links via OpenRouter
+&middot; cached = cache-read pricing available &middot; free variants are account-limited (20 req/min, 50–1000 req/day — hover the free chip)
+&middot; prices &amp; links via OpenRouter
 &middot; "served by" = connector providers with their own rates; the row price is OpenRouter's &middot; numeric filters accept K/M/B (e.g. 1000K, 1M) &middot; filter row under the headers &middot; sort: click a column header</div>
 <div id="count"></div>
 <div id="wrap">
@@ -130,6 +135,10 @@ td.empty { color:var(--muted); padding:16px 10px; white-space:normal; }
 <script>
 const D = window.AI_DATA;
 document.getElementById('asof').textContent = D._meta.fetched_at.slice(0, 10);
+const FL = D._meta.free_limits || null;
+const FREE_TIP = FL
+  ? `free variant · account limits: ${FL.rpm} req/min · ${FL.rpd_low} req/day (balance < $${FL.threshold_usd}) or ${FL.rpd_high} req/day (>= $${FL.threshold_usd} lifetime) — ${FL.source}, checked ${FL.checked}`
+  : 'free tier on OpenRouter';
 const rows = D.models.map(m => ({ ...m,
   caps: Object.entries(m.caps).filter(([, v]) => v).map(([k]) => k) }));
 const N = n => n == null ? '' : n >= 1000 ? (n / 1000) + 'K' : String(n);
@@ -230,7 +239,7 @@ function render() {
     `<td>${r.caps.map(c => `<span class="chip" title="${c}">${CAPS[c] || c}</span>`).join('')}` +
     `${r.cache_read_1m != null ? ' <span class="chip" title="cache-read pricing">cached</span>' : ''}` +
     `${r.open_weights ? ' <span class="chip" title="open weights">open</span>' : ''}` +
-    `${r.free ? ' <span class="chip free" title="free tier on OpenRouter">free</span>' : ''}</td></tr>`
+    `${r.free ? ' <span class="chip free" title="' + FREE_TIP.replace(/"/g, '&quot;') + '">free</span>' : ''}</td></tr>`
   ).join('');
   tb.innerHTML = out.length ? body :
     `<tr><td class="empty" colspan="7">No models match those filters. Clear a filter box or untick a checkbox.</td></tr>`;

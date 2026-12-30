@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {"name": "Anthropic", "url": "https://claude.com/pricing"},
+    {"name": "OpenAI", "url": "https://chatgpt.com/pricing"},
+    {"name": "Google", "url": "https://one.google.com/about/ai-plans"},
+    {"name": "GitHub Copilot", "url": "https://github.com/features/copilot/plans"},
+    {"name": "Cursor", "url": "https://cursor.com/pricing"},
+    {"name": "Perplexity", "url": "https://www.perplexity.ai/hub/pricing"},
+    {"name": "Z.ai", "url": "https://z.ai/subscribe"},
+    {"name": "OpenCode", "url": "https://opencode.ai/go"},
+    {"name": "Mistral AI", "url": "https://mistral.ai/pricing"}
+  ]
+}

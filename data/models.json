@@ -5,7 +5,15 @@
    "litellm": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
    "litellm_entries": 7950
   },
-  "fetched_at": "2026-12-30T22:45:55+00:00",
+  "free_limits": {
+   "rpm": 20,
+   "rpd_low": 50,
+   "rpd_high": 1000,
+   "threshold_usd": 10,
+   "source": "https://openrouter.ai/docs/api-reference/limits",
+   "checked": "2026-12-30"
+  },
+  "fetched_at": "2026-12-30T23:07:41+00:00",
   "counts": {
    "models": 482,
    "skipped_no_pricing": 9,

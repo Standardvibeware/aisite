@@ -307,6 +307,18 @@ def main() -> None:
                 "litellm": LITELLM_URL,
                 "litellm_entries": len(litellm_raw),
             },
+            # free-variant account limits, provider-official
+            # (https://openrouter.ai/docs/api-reference/limits, checked
+            # 2026-12-30): 20 req/min for :free models; daily requests 50
+            # below $10 lifetime credit purchases, 1000 at >= 10 credits.
+            "free_limits": {
+                "rpm": 20,
+                "rpd_low": 50,
+                "rpd_high": 1000,
+                "threshold_usd": 10,
+                "source": "https://openrouter.ai/docs/api-reference/limits",
+                "checked": "2026-12-30",
+            },
             "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "counts": {
                 "models": len(rows),
