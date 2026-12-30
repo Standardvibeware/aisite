@@ -80,6 +80,8 @@ td.name a:hover { text-decoration:underline; }
 .free { color:var(--free); border-color:var(--free); background:var(--free-bg); }
 tr:hover td { background:var(--hover); }
 td.empty { color:var(--muted); padding:16px 10px; white-space:normal; }
+.via { white-space:normal; font-size:11px; line-height:1.7; color:var(--muted); margin-top:2px; }
+.via .chip { font-size:10px; padding:0 3px; }
 </style>
 </head>
 <body>
@@ -101,7 +103,8 @@ td.empty { color:var(--muted); padding:16px 10px; white-space:normal; }
   <button id="reset" type="button">reset filters</button>
 </div>
 <div id="legend">chips: V vision &middot; T tool calling &middot; R reasoning &middot; S structured output
-&middot; cached = cache-read pricing available &middot; filter row under the headers &middot; sort: click a column header</div>
+&middot; cached = cache-read pricing available &middot; prices &amp; links via OpenRouter
+&middot; "served by" = connector endpoints behind the price &middot; filter row under the headers &middot; sort: click a column header</div>
 <div id="count"></div>
 <div id="wrap">
 <table id="t">
@@ -211,8 +214,10 @@ function render() {
   });
   const tb = document.querySelector('#t tbody');
   const body = out.map(r =>
-    `<tr><td class="name">${r.name} <a href="https://openrouter.ai/${r.id}" rel="nofollow">${r.id}</a>${r.variant ? ' <span class="chip">' + r.variant + '</span>' : ''}</td>` +
-    `<td>${r.vendor_display}</td>` +
+    `<tr><td class="name">${r.name} <a href="https://openrouter.ai/${r.id}" rel="nofollow" title="view on OpenRouter (pricing source)">${r.id}</a>${r.variant ? ' <span class="chip">' + r.variant + '</span>' : ''}</td>` +
+    `<td>${r.vendor_display}${r.eps ? `<div class="via">served by: ${r.eps.map(e =>
+      `<span class="chip" title="${e.name}: in ${$(e.in_1m)} / out ${$(e.out_1m)}${e.ctx ? ' · ctx ' + N(e.ctx) : ''}">${e.name}</span>`).join('')}` +
+    (r.eps_n > r.eps.length ? ` <span class="chip" title="additional connectors">+${r.eps_n - r.eps.length}</span>` : '') + `</div>` : ''}</td>` +
     `<td class="num">${N(r.context)}</td>` +
     `<td class="num">${$(r.in_1m)}</td>` +
     `<td class="num">${$(r.out_1m)}</td>` +

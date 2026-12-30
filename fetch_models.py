@@ -16,12 +16,17 @@ import hashlib
 import json
 import re
 import sys
+import time
 import urllib.request
 from datetime import datetime, timezone
 
 OR_URL = "https://openrouter.ai/api/v1/models"
 LITELLM_URL = ("https://raw.githubusercontent.com/BerriAI/litellm/main/"
                "model_prices_and_context_window.json")
+UA = "aisite/0.1 (model price survey)"
+CACHE_DIR = "data/cache/endpoints"     # gitignored; hash-gated, 7-day TTL
+CACHE_TTL_DAYS = 7
+EPS_SHOW = 10                          # providers listed per row (rest counted)
 
 VENDOR_DISPLAY = {
     "anthropic": "Anthropic", "openai": "OpenAI", "google": "Google",
@@ -39,9 +44,70 @@ MAJOR_VENDORS = ("anthropic", "openai", "google", "meta-llama")
 
 
 def http_json(url: str) -> object:
-    req = urllib.request.Request(url, headers={"User-Agent": "aisite/0.1 (model price survey)"})
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.load(r)
+
+
+def model_hash(m: dict) -> str:
+    """Gate for endpoint refetching: only when the model's priced shape changed."""
+    basis = {"p": m.get("pricing"), "c": m.get("context_length"),
+             "s": m.get("supported_parameters")}
+    return hashlib.sha256(json.dumps(basis, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def fetch_endpoints(or_id: str) -> list[dict]:
+    """Serving providers behind an OpenRouter listing: who you actually buy
+    through, each with its own price. OpenRouter remains the billing
+    connector; provider_name is the human label for majors but a raw slug
+    for some vendors, where e.name ('Vendor | slug') carries the label."""
+    req = urllib.request.Request(
+        f"https://openrouter.ai/api/v1/models/{or_id}/endpoints",
+        headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        data = json.load(r)["data"]
+    eps = []
+    for e in data.get("endpoints") or []:
+        p = e.get("pricing") or {}
+        ep_in = price_per_m(p.get("prompt"))
+        if ep_in is None:
+            continue
+        label = e.get("provider_name") or ""
+        if "/" in label:
+            label = (e.get("name") or "").split(" | ")[0] or label
+        eps.append({
+            "name": label,
+            "in_1m": ep_in,
+            "out_1m": price_per_m(p.get("completion")),
+            "ctx": e.get("context_length") or 0,
+        })
+    eps.sort(key=lambda e: (e["in_1m"], e["out_1m"] or 0))
+    return eps
+
+
+def load_endpoints(or_id: str, m: dict, only_live: bool) -> tuple[list | None, bool]:
+    """Cache-first endpoint fetch; returns (eps, was_live). None = unavailable."""
+    from pathlib import Path
+    cache = Path(__file__).resolve().parent / CACHE_DIR / f"{or_id.replace('/', '__')}.json"
+    h = model_hash(m)
+    if not only_live and cache.exists():
+        try:
+            c = json.loads(cache.read_text())
+            age_days = (datetime.now(timezone.utc)
+                        - datetime.fromisoformat(c["fetched_at"])).days
+            if c.get("hash") == h and age_days < CACHE_TTL_DAYS:
+                return c["endpoints"], False
+        except (ValueError, KeyError, json.JSONDecodeError):
+            pass  # corrupt/old cache: refetch
+    try:
+        eps = fetch_endpoints(or_id)
+    except Exception:
+        return None, True  # non-fatal: retried next run
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    cache.write_text(json.dumps({
+        "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "hash": h, "endpoints": eps}))
+    return eps, True
 
 
 def price_per_m(raw) -> float | None:
@@ -175,14 +241,41 @@ def main() -> None:
     undated, dated = build_litellm_index(litellm_raw)
 
     rows, skipped = [], 0
+    or_map = {}
     for m in or_data:
         row = derive_row(m, undated, dated)
         if row:
             rows.append(row)
+            or_map[row["id"]] = m
         else:
             skipped += 1
     rows.sort(key=lambda r: r["id"])
     validate(rows)
+
+    # endpoint-connector pass: who serves each model behind OpenRouter's
+    # price. Cache-first and best-effort (cellsite price-tier pattern):
+    # failures leave eps empty and are retried next run.
+    only = None
+    args = sys.argv[1:]
+    if "--only" in args:
+        only = args[args.index("--only") + 1]
+    live = cached = failed = 0
+    for r in rows:
+        r["src"] = "openrouter"
+        if only and only not in r["id"]:
+            continue
+        eps, was_live = load_endpoints(r["id"], or_map[r["id"]], False)
+        if was_live:
+            live += 1
+            time.sleep(0.05)
+            if eps is None:
+                failed += 1
+        else:
+            cached += 1
+        if eps:
+            r["eps"] = eps[:EPS_SHOW]
+            if len(eps) > EPS_SHOW:
+                r["eps_n"] = len(eps)
 
     matched = sum(1 for r in rows if r["litellm"]["matched"])
     data = {
@@ -200,6 +293,10 @@ def main() -> None:
                 "open_weights": sum(1 for r in rows if r["open_weights"]),
                 "litellm_matched": matched,
                 "vendors": len({r["vendor"] for r in rows}),
+                "endpoints_live": live,
+                "endpoints_cached": cached,
+                "endpoints_failed": failed,
+                "with_endpoints": sum(1 for r in rows if r.get("eps")),
             },
         },
         "models": rows,
@@ -224,6 +321,8 @@ def main() -> None:
 
     print(f"models: {len(rows)} ({skipped} skipped, {matched} litellm-matched, "
           f"{data['_meta']['counts']['vendors']} vendors)")
+    print(f"endpoints: {live} live / {cached} cached / {failed} failed, "
+          f"{data['_meta']['counts']['with_endpoints']} rows listed")
     print(f"STATUS:{status}")
 
 
