@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIPlanFilter — compare AI model pricing & API access</title>
+<meta name="description" content="Filterable comparison of AI model API pricing: per-million-token input/output/cache prices, context windows, capabilities and open weights across 65 vendors.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b62d6'/%3E%3Ctext x='8' y='12' font-size='11' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<style>
+:root { --line:#ddd; --dim:#666; --accent:#0b62d6; }
+* { box-sizing:border-box; }
+body { margin:0; font:14px/1.45 system-ui,sans-serif; color:#111; }
+header { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 16px;
+  padding:14px 20px 6px; }
+header h1 { font-size:20px; margin:0; }
+header .meta { color:var(--dim); font-size:12px; }
+#controls { display:flex; flex-wrap:wrap; gap:8px; padding:8px 20px;
+  border-bottom:1px solid var(--line); align-items:center; }
+#controls input[type=search] { width:220px; padding:5px 8px; }
+#controls select { padding:5px 6px; }
+label.chk { white-space:nowrap; color:var(--dim); user-select:none; }
+label.chk input { vertical-align:-2px; margin-right:3px; }
+#legend { padding:4px 20px; color:var(--dim); font-size:12px; }
+#count { padding:2px 20px 6px; color:var(--dim); font-size:12px; }
+#wrap { overflow:auto; max-height:calc(100vh - 148px); border-top:1px solid var(--line); }
+table { border-collapse:collapse; width:100%; }
+thead th { position:sticky; top:0; background:#f6f6f6; text-align:left; padding:6px 10px;
+  border-bottom:1px solid var(--line); white-space:nowrap; cursor:pointer; }
+thead th.num, td.num { text-align:right; font-variant-numeric:tabular-nums; }
+tbody td { padding:5px 10px; border-bottom:1px solid #eee; white-space:nowrap; }
+tbody td.name { white-space:normal; min-width:260px; max-width:420px; }
+td.name a { color:var(--accent); text-decoration:none; }
+td.name a:hover { text-decoration:underline; }
+.chip { display:inline-block; border:1px solid var(--line); border-radius:3px;
+  padding:0 4px; margin-right:3px; font-size:11px; color:#333; background:#fafafa; }
+.free { color:#0a7d33; border-color:#0a7d33; }
+tr:hover td { background:#f2f7ff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AIPlanFilter</h1>
+  <div class="meta">AI model API pricing, side by side &middot; prices in USD per 1M tokens
+  &middot; as of <span id="asof"></span></div>
+</header>
+<div id="controls">
+  <input type="search" id="q" placeholder="filter models…">
+  <select id="vendor"><option value="">all vendors</option></select>
+  <label class="chk"><input type="checkbox" id="f_vision">vision</label>
+  <label class="chk"><input type="checkbox" id="f_tools">tools</label>
+  <label class="chk"><input type="checkbox" id="f_reasoning">reasoning</label>
+  <label class="chk"><input type="checkbox" id="f_open">open weights</label>
+  <label class="chk"><input type="checkbox" id="f_free">free</label>
+</div>
+<div id="legend">chips: V vision &middot; T tool calling &middot; R reasoning &middot; S structured output
+&middot; cached = cache-read pricing available &middot; sort: click any column header</div>
+<div id="count"></div>
+<div id="wrap">
+<table id="t">
+<thead><tr>
+  <th data-k="name">Model</th>
+  <th data-k="vendor_display">Vendor</th>
+  <th data-k="context" class="num">Context</th>
+  <th data-k="in_1m" class="num">$/1M in</th>
+  <th data-k="out_1m" class="num">$/1M out</th>
+  <th data-k="cache_read_1m" class="num">$/1M cache read</th>
+  <th data-k="caps">Caps</th>
+</tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<script src="data.js"></script>
+<script>
+const D = window.AI_DATA;
+document.getElementById('asof').textContent = D._meta.fetched_at.slice(0, 10);
+const rows = D.models.map(m => ({ ...m,
+  caps: Object.entries(m.caps).filter(([, v]) => v).map(([k]) => k) }));
+const N = n => n == null ? '' : n >= 1000 ? (n / 1000) + 'K' : String(n);
+const $ = v => v == null ? '' : '$' + (v < 0.01 && v > 0 ? v.toFixed(4) : v.toFixed(3).replace(/\.?0+$/, ''));
+const CAPS = { vision: 'V', tools: 'T', reasoning: 'R', structured: 'S', audio: 'A' };
+
+const vendors = [...new Set(rows.map(r => r.vendor))].sort();
+const vsel = document.getElementById('vendor');
+for (const v of vendors) {
+  const o = document.createElement('option');
+  o.value = v; o.textContent = rows.find(r => r.vendor === v).vendor_display + ' (' + v + ')';
+  vsel.append(o);
+}
+
+let sortK = 'id', sortDir = 1;
+function val(r, k) {
+  if (k === 'caps') return r.caps.join(',');
+  const v = r[k];
+  return typeof v === 'number' ? v : String(v ?? '').toLowerCase();
+}
+function render() {
+  const q = document.getElementById('q').value.toLowerCase();
+  const vnd = vsel.value;
+  const want = {
+    vision: document.getElementById('f_vision').checked,
+    tools: document.getElementById('f_tools').checked,
+    reasoning: document.getElementById('f_reasoning').checked,
+  };
+  const free = document.getElementById('f_free').checked;
+  const open = document.getElementById('f_open').checked;
+  let out = rows.filter(r =>
+    (!q || (r.name + ' ' + r.id).toLowerCase().includes(q)) &&
+    (!vnd || r.vendor === vnd) &&
+    (!free || r.free) && (!open || r.open_weights) &&
+    Object.entries(want).every(([k, w]) => !w || r.caps.includes(k))
+  );
+  out.sort((a, b) => {
+    const va = val(a, sortK), vb = val(b, sortK);
+    return (typeof va === 'number' && typeof vb === 'number'
+      ? va - vb : String(va).localeCompare(String(vb))) * sortDir;
+  });
+  const tb = document.querySelector('#t tbody');
+  tb.innerHTML = out.map(r =>
+    `<tr><td class="name">${r.name} <a href="https://openrouter.ai/${r.id}" rel="nofollow">${r.id}</a>${r.variant ? ' <span class="chip">' + r.variant + '</span>' : ''}</td>` +
+    `<td>${r.vendor_display}</td>` +
+    `<td class="num">${N(r.context)}</td>` +
+    `<td class="num">${$(r.in_1m)}</td>` +
+    `<td class="num">${$(r.out_1m)}</td>` +
+    `<td class="num">${r.cache_read_1m ? $(r.cache_read_1m) : ''}</td>` +
+    `<td>${r.caps.map(c => `<span class="chip" title="${c}">${CAPS[c] || c}</span>`).join('')}` +
+    `${r.cache_read_1m != null ? ' <span class="chip" title="cache-read pricing">cached</span>' : ''}` +
+    `${r.open_weights ? ' <span class="chip" title="open weights">open</span>' : ''}` +
+    `${r.free ? ' <span class="chip free" title="free tier on OpenRouter">free</span>' : ''}</td></tr>`
+  ).join('');
+  document.getElementById('count').textContent =
+    out.length + ' of ' + rows.length + ' models';
+}
+document.getElementById('q').addEventListener('input', render);
+for (const id of ['vendor', 'f_vision', 'f_tools', 'f_reasoning', 'f_open', 'f_free'])
+  document.getElementById(id).addEventListener('change', render);
+for (const th of document.querySelectorAll('#t thead th'))
+  th.addEventListener('click', () => {
+    const k = th.dataset.k;
+    sortDir = sortK === k ? -sortDir : 1;
+    sortK = k;
+    render();
+  });
+sortK = 'in_1m';
+render();
+</script>
+</body>
+</html>
