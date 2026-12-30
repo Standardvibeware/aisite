@@ -2,7 +2,7 @@
   "providers": [
     {"name": "Anthropic", "url": "https://claude.com/pricing"},
     {"name": "OpenAI", "url": "https://chatgpt.com/pricing"},
-    {"name": "Google", "url": "https://one.google.com/about/ai-plans"},
+    {"name": "Google", "url": "https://one.google.com/about/google-ai-plans"},
     {"name": "GitHub Copilot", "url": "https://github.com/features/copilot/plans"},
     {"name": "Cursor", "url": "https://cursor.com/pricing"},
     {"name": "Perplexity", "url": "https://www.perplexity.ai/hub/pricing"},

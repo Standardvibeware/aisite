@@ -52,6 +52,18 @@ LLM_FREE_TIMEOUT = 150  # nemotron needs ~140s/call; fail fast past that
 ROBOTS: "dict[str, urllib.robotparser.RobotFileParser | None]" = {}
 _last_net = 0.0
 
+
+class _Redirect308(urllib.request.HTTPRedirectHandler):
+    """urllib has no handler for 308 and raises HTTPError; route it through
+    the 301 handler so permanent redirects (http->https, locale prefixes)
+    are followed."""
+    def http_error_308(self, req, fp, code, msg, headers):
+        return self.http_error_301(req, fp, 301, msg, headers)
+
+
+urllib.request.install_opener(
+    urllib.request.build_opener(_Redirect308()))
+
 LLM_PROMPT = """You extract the CURRENTLY-SOLD consumer subscription plans of one AI provider from its webpage text. Return ONLY a JSON array (no prose, no markdown). One element per plan:
 {{"name": "<the plan's own name, short>", "price_monthly_usd": <number, 0 if free>, "annual_only": <true if billed annually with no monthly option>, "api_credits_monthly_usd": <number of included monthly API credits in USD, or null>, "limit_unit": "<tokens|requests|messages|credits|multiplier|fair-use>", "limit_value": <number ONLY if the page states an explicit numeric allowance in that unit, else null>, "limit_window": "<'5-hour'|'daily'|'weekly'|'monthly'|null, as stated>", "limit_reference": "<plan name the multiplier refers to, else null>", "limits_detail": "<=140 chars: when the page publishes per-model usage limits for the plan, summarize them with the provider's OWN numbers verbatim (e.g. 'per-model req/5h: GLM-5.3-Flash 6,320, Kimi K3 98; monthly $15-$60 equiv'), else empty>", "models_note": "<=80 chars: which models/tiers are included or restricted>", "note": "<=90 chars: key conditions (intro price, seat minimums, ads, etc.)>", "quote": "<=25 words, VERBATIM from the page: the sentence stating the usage limit, or if none, the closest statement about usage>"}
 STRICT RULES:
@@ -380,11 +392,18 @@ def main() -> None:
         name, url = src["name"], src["url"]
         if only and only not in name:
             continue
+        text = ""
+        fresh = False
         try:
-            html, fresh = fetch(url, ua=BROWSER_UA)
-            text = page_text(html)
+            try:
+                html, fresh = fetch(url, ua=BROWSER_UA)
+                text = page_text(html)
+            except Exception as e:
+                warns.append(f"{name}: static fetch failed ({e}); trying render")
+                print(f"WARN: {name}: static fetch failed ({e}); trying render",
+                      file=sys.stderr)
             if len(text) < 400:
-                text = render_fetch(url)  # JS-rendered page
+                text = render_fetch(url)  # JS-rendered / bot-blocked page
                 html = ""
             window = price_window(text)
             plans = llm_extract(window)
