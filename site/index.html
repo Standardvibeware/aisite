@@ -101,7 +101,7 @@ td.empty { color:var(--muted); padding:16px 10px; white-space:normal; }
 </div>
 <div id="legend">chips: V vision &middot; T tool calling &middot; R reasoning &middot; S structured output
 &middot; cached = cache-read pricing available &middot; prices &amp; links via OpenRouter
-&middot; "served by" = connector endpoints behind the price &middot; numeric filters accept K/M/B (e.g. 1000K, 1M) &middot; filter row under the headers &middot; sort: click a column header</div>
+&middot; "served by" = connector providers with their own rates; the row price is OpenRouter's &middot; numeric filters accept K/M/B (e.g. 1000K, 1M) &middot; filter row under the headers &middot; sort: click a column header</div>
 <div id="count"></div>
 <div id="wrap">
 <table id="t">
@@ -221,7 +221,7 @@ function render() {
   const body = out.map(r =>
     `<tr><td class="name">${r.name} <a href="https://openrouter.ai/${r.id}" rel="nofollow" title="view on OpenRouter (pricing source)">${r.id}</a>${r.variant ? ' <span class="chip">' + r.variant + '</span>' : ''}</td>` +
     `<td>${r.vendor_display}${r.eps ? `<div class="via">served by: ${r.eps.map(e =>
-      `<span class="chip" title="${e.name}: in ${$(e.in_1m)} / out ${$(e.out_1m)}${e.ctx ? ' · ctx ' + N(e.ctx) : ''}">${e.name}</span>`).join('')}` +
+      `<span class="chip" title="${e.name}: own rate in ${$(e.in_1m)} / out ${$(e.out_1m)}${e.ctx ? ' · ctx ' + N(e.ctx) : ''}${e.n > 1 ? ' · ' + e.n + ' endpoints' : ''}${e.in_max ? ' · up to in ' + $(e.in_max) : ''} — OpenRouter's listed price may differ">${e.name}</span>`).join('')}` +
     (r.eps_n > r.eps.length ? ` <span class="chip" title="additional connectors">+${r.eps_n - r.eps.length}</span>` : '') + `</div>` : ''}</td>` +
     `<td class="num">${N(r.context)}</td>` +
     `<td class="num">${$(r.in_1m)}</td>` +

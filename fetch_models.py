@@ -26,7 +26,7 @@ LITELLM_URL = ("https://raw.githubusercontent.com/BerriAI/litellm/main/"
 UA = "aisite/0.1 (model price survey)"
 CACHE_DIR = "data/cache/endpoints"     # gitignored; hash-gated, 7-day TTL
 CACHE_TTL_DAYS = 7
-EPS_SHOW = 10                          # providers listed per row (rest counted)
+EPS_SHOW = 25                          # providers listed per row (rest counted)
 
 VENDOR_DISPLAY = {
     "anthropic": "Anthropic", "openai": "OpenAI", "google": "Google",
@@ -83,6 +83,27 @@ def fetch_endpoints(or_id: str) -> list[dict]:
         })
     eps.sort(key=lambda e: (e["in_1m"], e["out_1m"] or 0))
     return eps
+
+
+def agg_providers(eps: list[dict]) -> list[dict]:
+    """One entry per serving provider: its cheapest endpoint plus the range
+    and endpoint count. Multiple endpoints per provider are quantization /
+    service tiers, not distinct vendors."""
+    by: dict[str, dict] = {}
+    for e in eps:
+        b = by.setdefault(e["name"], {
+            "name": e["name"], "in_1m": e["in_1m"], "out_1m": e["out_1m"],
+            "ctx": e["ctx"], "n": 0, "in_max": e["in_1m"]})
+        b["n"] += 1
+        if e["in_1m"] < b["in_1m"]:
+            b["in_1m"], b["out_1m"], b["ctx"] = e["in_1m"], e["out_1m"], e["ctx"]
+        if e["in_1m"] > b["in_max"]:
+            b["in_max"] = e["in_1m"]
+    out = sorted(by.values(), key=lambda b: (b["in_1m"], b["out_1m"] or 0))
+    for b in out:
+        if b["in_max"] <= b["in_1m"]:
+            del b["in_max"]  # single price: no range to show
+    return out
 
 
 def load_endpoints(or_id: str, m: dict, only_live: bool) -> tuple[list | None, bool]:
@@ -273,9 +294,10 @@ def main() -> None:
         else:
             cached += 1
         if eps:
-            r["eps"] = eps[:EPS_SHOW]
-            if len(eps) > EPS_SHOW:
-                r["eps_n"] = len(eps)
+            provs = agg_providers(eps)
+            r["eps"] = provs[:EPS_SHOW]
+            if len(provs) > EPS_SHOW:
+                r["eps_n"] = len(provs)
 
     matched = sum(1 for r in rows if r["litellm"]["matched"])
     data = {

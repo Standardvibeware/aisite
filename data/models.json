@@ -5,7 +5,7 @@
    "litellm": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
    "litellm_entries": 7950
   },
-  "fetched_at": "2026-12-30T22:38:36+00:00",
+  "fetched_at": "2026-12-30T22:45:55+00:00",
   "counts": {
    "models": 482,
    "skipped_no_pricing": 9,
@@ -56,7 +56,8 @@
      "name": "AionLabs",
      "in_1m": 0.8,
      "out_1m": 1.6,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -96,7 +97,8 @@
      "name": "AionLabs",
      "in_1m": 3.0,
      "out_1m": 6.0,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -136,7 +138,8 @@
      "name": "AionLabs",
      "in_1m": 0.7,
      "out_1m": 1.4,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -176,7 +179,8 @@
      "name": "AionLabs",
      "in_1m": 3.0,
      "out_1m": 6.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -216,7 +220,8 @@
      "name": "AionLabs",
      "in_1m": 0.7,
      "out_1m": 1.4,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -256,7 +261,8 @@
      "name": "AionLabs",
      "in_1m": 0.8,
      "out_1m": 1.6,
-     "ctx": 32768
+     "ctx": 32768,
+     "n": 1
     }
    ]
   },
@@ -296,64 +302,60 @@
      "name": "InferenceNet",
      "in_1m": 0.9,
      "out_1m": 2.1,
-     "ctx": 1048576
-    },
-    {
-     "name": "InferenceNet",
-     "in_1m": 0.9,
-     "out_1m": 2.1,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2
     },
     {
      "name": "Doubleword",
      "in_1m": 0.9,
      "out_1m": 2.7,
-     "ctx": 1048576
-    },
-    {
-     "name": "Doubleword",
-     "in_1m": 0.9,
-     "out_1m": 2.7,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2
     },
     {
      "name": "Morph",
      "in_1m": 0.915,
      "out_1m": 2.676,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Wafer",
      "in_1m": 1.0,
      "out_1m": 3.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "AkashML",
      "in_1m": 1.0,
      "out_1m": 3.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Reka",
      "in_1m": 1.0,
      "out_1m": 3.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 1.0,
      "out_1m": 3.0,
-     "ctx": 1048568
+     "ctx": 1048568,
+     "n": 2,
+     "in_max": 1.1
     },
     {
-     "name": "Amazon Bedrock",
-     "in_1m": 1.1,
-     "out_1m": 3.3,
-     "ctx": 1048568
+     "name": "Chutes",
+     "in_1m": 1.6,
+     "out_1m": 5.05,
+     "ctx": 1048576,
+     "n": 1
     }
-   ],
-   "eps_n": 11
+   ]
   },
   {
    "id": "amazon/ergo-1.0:batch",
@@ -391,7 +393,8 @@
      "name": "Morph",
      "in_1m": 0.458,
      "out_1m": 1.338,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -431,7 +434,8 @@
      "name": "Chutes",
      "in_1m": 1.6,
      "out_1m": 5.05,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -474,7 +478,8 @@
      "name": "Amazon Bedrock",
      "in_1m": 0.33,
      "out_1m": 2.75,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -515,7 +520,8 @@
      "name": "Amazon Bedrock",
      "in_1m": 0.06,
      "out_1m": 0.24,
-     "ctx": 300000
+     "ctx": 300000,
+     "n": 1
     }
    ]
   },
@@ -555,7 +561,8 @@
      "name": "Amazon Bedrock",
      "in_1m": 0.035,
      "out_1m": 0.14,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -596,7 +603,8 @@
      "name": "Amazon Bedrock",
      "in_1m": 0.8,
      "out_1m": 3.2,
-     "ctx": 300000
+     "ctx": 300000,
+     "n": 1
     }
    ]
   },
@@ -646,25 +654,29 @@
      "name": "Claude Platform on AWS",
      "in_1m": 10.0,
      "out_1m": 50.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 10.0,
      "out_1m": 50.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Google",
      "in_1m": 10.0,
      "out_1m": 50.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Anthropic",
      "in_1m": 10.0,
      "out_1m": 50.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -714,19 +726,22 @@
      "name": "Azure",
      "in_1m": 10.0,
      "out_1m": 50.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Anthropic",
      "in_1m": 10.0,
      "out_1m": 50.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Google",
      "in_1m": 10.0,
      "out_1m": 50.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -776,7 +791,8 @@
      "name": "Anthropic",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -826,25 +842,23 @@
      "name": "Google",
      "in_1m": 8.0,
      "out_1m": 40.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 8.0,
      "out_1m": 40.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Anthropic",
      "in_1m": 8.0,
      "out_1m": 40.0,
-     "ctx": 1000000
-    },
-    {
-     "name": "Anthropic",
-     "in_1m": 16.0,
-     "out_1m": 80.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 2,
+     "in_max": 16.0
     }
    ]
   },
@@ -894,7 +908,8 @@
      "name": "Anthropic",
      "in_1m": 4.0,
      "out_1m": 20.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -986,25 +1001,29 @@
      "name": "Azure",
      "in_1m": 1.0,
      "out_1m": 5.0,
-     "ctx": 200000
+     "ctx": 200000,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 1.0,
      "out_1m": 5.0,
-     "ctx": 200000
+     "ctx": 200000,
+     "n": 1
     },
     {
      "name": "Google",
      "in_1m": 1.0,
      "out_1m": 5.0,
-     "ctx": 200000
+     "ctx": 200000,
+     "n": 1
     },
     {
      "name": "Anthropic",
      "in_1m": 1.0,
      "out_1m": 5.0,
-     "ctx": 200000
+     "ctx": 200000,
+     "n": 1
     }
    ]
   },
@@ -1096,31 +1115,36 @@
      "name": "Google",
      "in_1m": 0.1,
      "out_1m": 0.5,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Claude Platform on AWS",
      "in_1m": 0.1,
      "out_1m": 0.5,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 0.1,
      "out_1m": 0.5,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Anthropic",
      "in_1m": 0.1,
      "out_1m": 0.5,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 0.1,
      "out_1m": 0.5,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -1170,7 +1194,8 @@
      "name": "Anthropic",
      "in_1m": 0.05,
      "out_1m": 0.25,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -1338,7 +1363,8 @@
      "name": "Amazon Bedrock",
      "in_1m": 15.0,
      "out_1m": 75.0,
-     "ctx": 200000
+     "ctx": 200000,
+     "n": 1
     }
    ]
   },
@@ -1388,31 +1414,36 @@
      "name": "Claude Platform on AWS",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 200000
+     "ctx": 200000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 200000
+     "ctx": 200000,
+     "n": 1
     },
     {
      "name": "Google",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 200000
+     "ctx": 200000,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 200000
+     "ctx": 200000,
+     "n": 1
     },
     {
      "name": "Anthropic",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 200000
+     "ctx": 200000,
+     "n": 1
     }
    ]
   },
@@ -1504,31 +1535,36 @@
      "name": "Claude Platform on AWS",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Google",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Anthropic",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -1620,31 +1656,36 @@
      "name": "Claude Platform on AWS",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Google",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Anthropic",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -1736,31 +1777,36 @@
      "name": "Claude Platform on AWS",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Google",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Anthropic",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -1852,37 +1898,37 @@
      "name": "Claude Platform on AWS",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Google",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Anthropic",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1000000
-    },
-    {
-     "name": "Anthropic",
-     "in_1m": 10.0,
-     "out_1m": 50.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 2,
+     "in_max": 10.0
     }
    ]
   },
@@ -1932,37 +1978,37 @@
      "name": "Amazon Bedrock",
      "in_1m": 4.0,
      "out_1m": 20.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 4.0,
      "out_1m": 20.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Google",
      "in_1m": 4.0,
      "out_1m": 20.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Claude Platform on AWS",
      "in_1m": 4.0,
      "out_1m": 20.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Anthropic",
      "in_1m": 4.0,
      "out_1m": 20.0,
-     "ctx": 1000000
-    },
-    {
-     "name": "Anthropic",
-     "in_1m": 8.0,
-     "out_1m": 40.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 2,
+     "in_max": 8.0
     }
    ]
   },
@@ -2012,7 +2058,8 @@
      "name": "Anthropic",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -2062,25 +2109,29 @@
      "name": "Google",
      "in_1m": 4.0,
      "out_1m": 20.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Claude Platform on AWS",
      "in_1m": 4.0,
      "out_1m": 20.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 4.0,
      "out_1m": 20.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Anthropic",
      "in_1m": 4.0,
      "out_1m": 20.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -2130,7 +2181,8 @@
      "name": "Anthropic",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -2180,7 +2232,8 @@
      "name": "Anthropic",
      "in_1m": 2.5,
      "out_1m": 12.5,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -2230,7 +2283,8 @@
      "name": "Amazon Bedrock",
      "in_1m": 3.0,
      "out_1m": 15.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -2280,31 +2334,36 @@
      "name": "Claude Platform on AWS",
      "in_1m": 3.0,
      "out_1m": 15.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 3.0,
      "out_1m": 15.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Anthropic",
      "in_1m": 3.0,
      "out_1m": 15.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 3.0,
      "out_1m": 15.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Google",
      "in_1m": 3.0,
      "out_1m": 15.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -2396,31 +2455,36 @@
      "name": "Claude Platform on AWS",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Google",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Anthropic",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -2470,31 +2534,36 @@
      "name": "Google",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Claude Platform on AWS",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Anthropic",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -2544,7 +2613,8 @@
      "name": "Anthropic",
      "in_1m": 1.0,
      "out_1m": 5.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -2594,31 +2664,36 @@
      "name": "Google",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Claude Platform on AWS",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Anthropic",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -2668,7 +2743,8 @@
      "name": "Anthropic",
      "in_1m": 1.0,
      "out_1m": 5.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -2750,7 +2826,8 @@
      "name": "Baidu",
      "in_1m": 0.28,
      "out_1m": 1.13,
-     "ctx": 1024000
+     "ctx": 1024000,
+     "n": 1
     }
    ]
   },
@@ -2790,7 +2867,8 @@
      "name": "Baidu",
      "in_1m": 1.13,
      "out_1m": 3.94,
-     "ctx": 1024000
+     "ctx": 1024000,
+     "n": 1
     }
    ]
   },
@@ -2832,7 +2910,8 @@
      "name": "Seed",
      "in_1m": 0.5,
      "out_1m": 2.5,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -2874,7 +2953,8 @@
      "name": "Seed",
      "in_1m": 0.25,
      "out_1m": 2.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -2916,7 +2996,8 @@
      "name": "Seed",
      "in_1m": 0.1,
      "out_1m": 0.4,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -2957,7 +3038,8 @@
      "name": "Parasail",
      "in_1m": 0.1,
      "out_1m": 0.2,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -2997,7 +3079,8 @@
      "name": "Venice",
      "in_1m": 0.1,
      "out_1m": 0.45,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -3037,7 +3120,8 @@
      "name": "Cohere",
      "in_1m": 2.5,
      "out_1m": 10.0,
-     "ctx": 256000
+     "ctx": 256000,
+     "n": 1
     }
    ]
   },
@@ -3078,7 +3162,8 @@
      "name": "Cohere",
      "in_1m": 0.3,
      "out_1m": 1.5,
-     "ctx": 192000
+     "ctx": 192000,
+     "n": 1
     }
    ]
   },
@@ -3126,7 +3211,8 @@
      "name": "Cohere",
      "in_1m": 0.15,
      "out_1m": 0.6,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -3174,7 +3260,8 @@
      "name": "Cohere",
      "in_1m": 2.5,
      "out_1m": 10.0,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -3222,7 +3309,8 @@
      "name": "Cohere",
      "in_1m": 0.0375,
      "out_1m": 0.15,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -3270,19 +3358,16 @@
      "name": "DeepInfra",
      "in_1m": 0.256,
      "out_1m": 0.712,
-     "ctx": 163840
+     "ctx": 163840,
+     "n": 2,
+     "in_max": 0.32
     },
     {
      "name": "StreamLake",
      "in_1m": 0.2574,
      "out_1m": 1.0287,
-     "ctx": 128000
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.32,
-     "out_1m": 0.89,
-     "ctx": 163840
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -3322,13 +3407,15 @@
      "name": "SiliconFlow",
      "in_1m": 0.25,
      "out_1m": 1.0,
-     "ctx": 163840
+     "ctx": 163840,
+     "n": 1
     },
     {
      "name": "Featherless",
      "in_1m": 0.67,
      "out_1m": 1.75875,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -3368,13 +3455,15 @@
      "name": "DeepInfra",
      "in_1m": 0.25,
      "out_1m": 0.95,
-     "ctx": 163840
+     "ctx": 163840,
+     "n": 1
     },
     {
      "name": "SiliconFlow",
      "in_1m": 0.27,
      "out_1m": 1.0,
-     "ctx": 163840
+     "ctx": 163840,
+     "n": 1
     }
    ]
   },
@@ -3414,31 +3503,30 @@
      "name": "DeepInfra",
      "in_1m": 0.4,
      "out_1m": 1.72,
-     "ctx": 163840
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.5,
-     "out_1m": 2.15,
-     "ctx": 163840
+     "ctx": 163840,
+     "n": 2,
+     "in_max": 0.5
     },
     {
      "name": "SiliconFlow",
      "in_1m": 0.5,
      "out_1m": 2.18,
-     "ctx": 163840
+     "ctx": 163840,
+     "n": 1
     },
     {
      "name": "StreamLake",
      "in_1m": 0.571,
      "out_1m": 2.286,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     },
     {
      "name": "Featherless",
      "in_1m": 1.0,
      "out_1m": 2.625,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -3478,7 +3566,8 @@
      "name": "SiliconFlow",
      "in_1m": 0.27,
      "out_1m": 1.0,
-     "ctx": 163840
+     "ctx": 163840,
+     "n": 1
     }
    ]
   },
@@ -3526,31 +3615,36 @@
      "name": "SiliconFlow",
      "in_1m": 0.259,
      "out_1m": 0.8,
-     "ctx": 163840
+     "ctx": 163840,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.26,
      "out_1m": 0.38,
-     "ctx": 163840
+     "ctx": 163840,
+     "n": 1
     },
     {
      "name": "Baidu",
      "in_1m": 0.28,
      "out_1m": 0.42,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "Featherless",
      "in_1m": 0.63,
      "out_1m": 1.12,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "Chutes",
      "in_1m": 1.42,
      "out_1m": 4.7,
-     "ctx": 163840
+     "ctx": 163840,
+     "n": 1
     }
    ]
   },
@@ -3590,7 +3684,8 @@
      "name": "SiliconFlow",
      "in_1m": 0.27,
      "out_1m": 0.41,
-     "ctx": 163840
+     "ctx": 163840,
+     "n": 1
     }
    ]
   },
@@ -3638,7 +3733,8 @@
      "name": "Chutes",
      "in_1m": 1.42,
      "out_1m": 4.7,
-     "ctx": 163840
+     "ctx": 163840,
+     "n": 1
     }
    ]
   },
@@ -3686,55 +3782,51 @@
      "name": "Cohere",
      "in_1m": 0.07,
      "out_1m": 0.14,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.072,
      "out_1m": 0.144,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 0.135
     },
     {
      "name": "StreamLake",
      "in_1m": 0.0826,
      "out_1m": 0.1652,
-     "ctx": 1024000
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.09,
-     "out_1m": 0.18,
-     "ctx": 1048576
+     "ctx": 1024000,
+     "n": 1
     },
     {
      "name": "SiliconFlow",
      "in_1m": 0.13,
      "out_1m": 0.28,
-     "ctx": 1048576
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.135,
-     "out_1m": 0.27,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Baidu",
      "in_1m": 0.14,
      "out_1m": 0.28,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Parasail",
      "in_1m": 0.14,
      "out_1m": 0.28,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 0.21,
      "out_1m": 0.56,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -3774,64 +3866,90 @@
      "name": "Wafer",
      "in_1m": 0.0458,
      "out_1m": 0.27,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 0.14
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.048,
      "out_1m": 0.144,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 0.09
     },
     {
      "name": "CoreWeave",
      "in_1m": 0.06,
      "out_1m": 0.18,
-     "ctx": 262144
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.06,
-     "out_1m": 0.18,
-     "ctx": 1048576
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Cohere",
      "in_1m": 0.08,
      "out_1m": 0.27,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Doubleword",
      "in_1m": 0.09,
      "out_1m": 0.22,
-     "ctx": 1048576
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.09,
-     "out_1m": 0.27,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "BaseTen",
      "in_1m": 0.13,
      "out_1m": 0.26,
-     "ctx": 1048576
-    },
-    {
-     "name": "BaseTen",
-     "in_1m": 0.13,
-     "out_1m": 0.26,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2
     },
     {
      "name": "StreamLake",
      "in_1m": 0.132,
      "out_1m": 0.396,
-     "ctx": 1024000
+     "ctx": 1024000,
+     "n": 1
+    },
+    {
+     "name": "Relace",
+     "in_1m": 0.14,
+     "out_1m": 0.14,
+     "ctx": 1048576,
+     "n": 2
+    },
+    {
+     "name": "Parasail",
+     "in_1m": 0.14,
+     "out_1m": 0.28,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Sail Research",
+     "in_1m": 0.15,
+     "out_1m": 0.3,
+     "ctx": 1048576,
+     "n": 2
+    },
+    {
+     "name": "Alibaba",
+     "in_1m": 0.176,
+     "out_1m": 0.528,
+     "ctx": 1000000,
+     "n": 2,
+     "in_max": 0.187
+    },
+    {
+     "name": "SiliconFlow",
+     "in_1m": 0.22,
+     "out_1m": 0.66,
+     "ctx": 1048576,
+     "n": 1
     }
-   ],
-   "eps_n": 19
+   ]
   },
   {
    "id": "deepseek/deepseek-v4-flash-0731:batch",
@@ -3869,7 +3987,8 @@
      "name": "DeepInfra",
      "in_1m": 0.048,
      "out_1m": 0.144,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -3918,19 +4037,9 @@
      "name": "DeepInfra",
      "in_1m": 0.1725,
      "out_1m": 0.5174,
-     "ctx": 1048576
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.2156,
-     "out_1m": 0.6468,
-     "ctx": 1048576
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.3234,
-     "out_1m": 0.9702,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 0.3234
     }
    ]
   },
@@ -3978,55 +4087,45 @@
      "name": "Baidu",
      "in_1m": 0.89908,
      "out_1m": 1.79816,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "SiliconFlow",
      "in_1m": 0.9,
      "out_1m": 1.7,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 1.04,
      "out_1m": 2.08,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 1.95
     },
     {
      "name": "Inworld",
      "in_1m": 1.3,
      "out_1m": 2.6,
-     "ctx": 1048576
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 1.3,
-     "out_1m": 2.6,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Alibaba",
      "in_1m": 1.416,
      "out_1m": 2.832,
-     "ctx": 1000000
-    },
-    {
-     "name": "Alibaba",
-     "in_1m": 1.56,
-     "out_1m": 3.12,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 2,
+     "in_max": 1.56
     },
     {
      "name": "Azure",
      "in_1m": 1.91,
      "out_1m": 3.83,
-     "ctx": 1048576
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 1.95,
-     "out_1m": 3.9,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -4066,64 +4165,91 @@
      "name": "Baidu",
      "in_1m": 0.57948,
      "out_1m": 1.73844,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Alibaba",
      "in_1m": 0.5808,
      "out_1m": 1.7424,
-     "ctx": 1000000
-    },
-    {
-     "name": "Alibaba",
-     "in_1m": 0.66,
-     "out_1m": 1.98,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 2,
+     "in_max": 0.66
     },
     {
      "name": "DeepSeek",
      "in_1m": 0.66,
      "out_1m": 1.98,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Wafer",
      "in_1m": 0.77,
      "out_1m": 4.3,
-     "ctx": 1048576
-    },
-    {
-     "name": "Wafer",
-     "in_1m": 0.9,
-     "out_1m": 2.6,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 0.9
     },
     {
      "name": "DeepInfra",
      "in_1m": 1.04,
      "out_1m": 2.08,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 1.95
     },
     {
      "name": "Pearl Research",
      "in_1m": 1.05,
      "out_1m": 3.2,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "CoreWeave",
      "in_1m": 1.27,
      "out_1m": 3.96,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
-     "name": "DeepInfra",
-     "in_1m": 1.3,
-     "out_1m": 2.6,
-     "ctx": 1048576
+     "name": "Inworld",
+     "in_1m": 1.32,
+     "out_1m": 3.96,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "BaseTen",
+     "in_1m": 1.32,
+     "out_1m": 3.96,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Parasail",
+     "in_1m": 1.32,
+     "out_1m": 3.96,
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 1.98
+    },
+    {
+     "name": "DigitalOcean",
+     "in_1m": 1.32,
+     "out_1m": 3.96,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "SiliconFlow",
+     "in_1m": 1.32,
+     "out_1m": 3.96,
+     "ctx": 1048576,
+     "n": 1
     }
-   ],
-   "eps_n": 17
+   ]
   },
   {
    "id": "deepseek/deepseek-v4.1-flash",
@@ -4162,64 +4288,142 @@
      "name": "Wafer",
      "in_1m": 0.05,
      "out_1m": 0.24,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 0.19
     },
     {
      "name": "Alibaba",
      "in_1m": 0.09,
      "out_1m": 0.36,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "InferenceNet",
      "in_1m": 0.103,
      "out_1m": 0.6,
-     "ctx": 1040000
-    },
-    {
-     "name": "InferenceNet",
-     "in_1m": 0.103,
-     "out_1m": 0.6,
-     "ctx": 1040000
+     "ctx": 1040000,
+     "n": 2
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.112,
      "out_1m": 0.336,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 0.21
     },
     {
      "name": "River",
      "in_1m": 0.12,
      "out_1m": 0.48,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Reka",
      "in_1m": 0.12,
      "out_1m": 0.64,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "PrimeIntellect",
      "in_1m": 0.128,
      "out_1m": 0.51,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "CoreWeave",
      "in_1m": 0.13,
      "out_1m": 0.59,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
-     "name": "DeepInfra",
-     "in_1m": 0.14,
-     "out_1m": 0.42,
-     "ctx": 1048576
+     "name": "Relace",
+     "in_1m": 0.15,
+     "out_1m": 0.2,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Fireworks",
+     "in_1m": 0.15,
+     "out_1m": 0.6,
+     "ctx": 1048576,
+     "n": 4,
+     "in_max": 0.45
+    },
+    {
+     "name": "Cohere",
+     "in_1m": 0.195,
+     "out_1m": 0.66,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "DigitalOcean",
+     "in_1m": 0.195,
+     "out_1m": 0.78,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Crusoe",
+     "in_1m": 0.2117,
+     "out_1m": 0.876,
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 0.58
+    },
+    {
+     "name": "Google",
+     "in_1m": 0.3,
+     "out_1m": 1.2,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "BaseTen",
+     "in_1m": 0.3,
+     "out_1m": 1.2,
+     "ctx": 1048576,
+     "n": 2
+    },
+    {
+     "name": "Together",
+     "in_1m": 0.3,
+     "out_1m": 1.2,
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 0.375
+    },
+    {
+     "name": "SiliconFlow",
+     "in_1m": 0.3,
+     "out_1m": 1.2,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Modal",
+     "in_1m": 0.3,
+     "out_1m": 1.2,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Parasail",
+     "in_1m": 0.3,
+     "out_1m": 1.2,
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 0.45
     }
-   ],
-   "eps_n": 30
+   ]
   },
   {
    "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -4258,64 +4462,183 @@
      "name": "Wafer",
      "in_1m": 0.04,
      "out_1m": 0.3,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 0.066
     },
     {
      "name": "Ambient",
      "in_1m": 0.045,
      "out_1m": 0.25,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Cohere",
      "in_1m": 0.045,
      "out_1m": 0.27,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "PrimaLabs",
      "in_1m": 0.05,
      "out_1m": 0.3,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Pearl Research",
      "in_1m": 0.05,
      "out_1m": 0.3,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Particle AI",
      "in_1m": 0.05,
      "out_1m": 0.9,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 0.6
     },
     {
      "name": "ModelRun",
      "in_1m": 0.06,
      "out_1m": 0.28,
-     "ctx": 1048576
-    },
-    {
-     "name": "Wafer",
-     "in_1m": 0.066,
-     "out_1m": 0.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Hyperbolic",
      "in_1m": 0.07,
      "out_1m": 0.28,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "InferenceNet",
      "in_1m": 0.07,
      "out_1m": 0.567,
-     "ctx": 1040000
+     "ctx": 1040000,
+     "n": 2
+    },
+    {
+     "name": "Fireworks",
+     "in_1m": 0.075,
+     "out_1m": 0.3,
+     "ctx": 1048576,
+     "n": 7,
+     "in_max": 1.2
+    },
+    {
+     "name": "StepFun",
+     "in_1m": 0.075,
+     "out_1m": 0.3,
+     "ctx": 1000000,
+     "n": 1
+    },
+    {
+     "name": "DeepInfra",
+     "in_1m": 0.0784,
+     "out_1m": 0.2352,
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 0.098
+    },
+    {
+     "name": "Sail Research",
+     "in_1m": 0.09,
+     "out_1m": 0.3,
+     "ctx": 1048576,
+     "n": 2
+    },
+    {
+     "name": "StreamLake",
+     "in_1m": 0.09,
+     "out_1m": 0.36,
+     "ctx": 1024000,
+     "n": 1
+    },
+    {
+     "name": "Alibaba",
+     "in_1m": 0.09,
+     "out_1m": 0.36,
+     "ctx": 1000000,
+     "n": 1
+    },
+    {
+     "name": "Baidu",
+     "in_1m": 0.09772,
+     "out_1m": 0.39437,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Reka",
+     "in_1m": 0.1,
+     "out_1m": 0.5,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Doubleword",
+     "in_1m": 0.11,
+     "out_1m": 0.44,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "River",
+     "in_1m": 0.12,
+     "out_1m": 0.48,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Relace",
+     "in_1m": 0.135,
+     "out_1m": 0.23,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "PrimeIntellect",
+     "in_1m": 0.1358,
+     "out_1m": 0.7,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Anyscale",
+     "in_1m": 0.144,
+     "out_1m": 0.576,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Makora",
+     "in_1m": 0.15,
+     "out_1m": 0.6,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "DigitalOcean",
+     "in_1m": 0.195,
+     "out_1m": 0.78,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Inceptron",
+     "in_1m": 0.2,
+     "out_1m": 0.45,
+     "ctx": 1048576,
+     "n": 1
     }
    ],
-   "eps_n": 54
+   "eps_n": 35
   },
   {
    "id": "deepseek/deepseek-v4.1-flash-1017:batch",
@@ -4354,19 +4677,22 @@
      "name": "Together",
      "in_1m": 0.035,
      "out_1m": 0.149,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Ambient",
      "in_1m": 0.045,
      "out_1m": 0.25,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Sail Research",
      "in_1m": 0.05,
      "out_1m": 0.15,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -4407,7 +4733,8 @@
      "name": "Near AI",
      "in_1m": 0.3,
      "out_1m": 1.2,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -4448,64 +4775,184 @@
      "name": "PrimaLabs",
      "in_1m": 0.028,
      "out_1m": 0.15,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Baidu",
      "in_1m": 0.03,
      "out_1m": 0.12,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "ModelRun",
      "in_1m": 0.035,
      "out_1m": 0.22,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "DekaLLM",
      "in_1m": 0.036,
      "out_1m": 0.3,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Wafer",
      "in_1m": 0.036,
      "out_1m": 0.35,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 0.066
     },
     {
      "name": "Fireworks",
      "in_1m": 0.0375,
      "out_1m": 0.3,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 7,
+     "in_max": 0.375
     },
     {
      "name": "Pearl Research",
      "in_1m": 0.05,
      "out_1m": 0.3,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Tenstorrent",
      "in_1m": 0.05,
      "out_1m": 0.8,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Pareto Inference",
      "in_1m": 0.0549,
      "out_1m": 0.2196,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Doubleword",
      "in_1m": 0.06,
      "out_1m": 0.08,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 5,
+     "in_max": 0.7
+    },
+    {
+     "name": "Sail Research",
+     "in_1m": 0.0684,
+     "out_1m": 0.228,
+     "ctx": 1048576,
+     "n": 2
+    },
+    {
+     "name": "Hyperbolic",
+     "in_1m": 0.069878,
+     "out_1m": 0.27951,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "SiliconFlow",
+     "in_1m": 0.075,
+     "out_1m": 0.3,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Together",
+     "in_1m": 0.075,
+     "out_1m": 0.3,
+     "ctx": 1048576,
+     "n": 4,
+     "in_max": 0.48
+    },
+    {
+     "name": "StreamLake",
+     "in_1m": 0.075,
+     "out_1m": 0.3,
+     "ctx": 1024000,
+     "n": 1
+    },
+    {
+     "name": "StepFun",
+     "in_1m": 0.075,
+     "out_1m": 0.3,
+     "ctx": 1000000,
+     "n": 1
+    },
+    {
+     "name": "Parasail",
+     "in_1m": 0.075,
+     "out_1m": 0.3,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Nex AGI",
+     "in_1m": 0.0825,
+     "out_1m": 0.33,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Particle AI",
+     "in_1m": 0.09,
+     "out_1m": 0.3,
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 0.65
+    },
+    {
+     "name": "Alchemy",
+     "in_1m": 0.09,
+     "out_1m": 0.36,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "DeepInfra",
+     "in_1m": 0.098,
+     "out_1m": 0.294,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Cohere",
+     "in_1m": 0.1,
+     "out_1m": 0.375,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Relace",
+     "in_1m": 0.1,
+     "out_1m": 0.4,
+     "ctx": 1048576,
+     "n": 2
+    },
+    {
+     "name": "Reka",
+     "in_1m": 0.1,
+     "out_1m": 0.4,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Makora",
+     "in_1m": 0.1,
+     "out_1m": 0.4,
+     "ctx": 1048576,
+     "n": 1
     }
    ],
-   "eps_n": 71
+   "eps_n": 47
   },
   {
    "id": "deepseek/deepseek-v4.1-flash-1214:batch",
@@ -4544,13 +4991,15 @@
      "name": "Sail Research",
      "in_1m": 0.05,
      "out_1m": 0.15,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Morph",
      "in_1m": 0.06,
      "out_1m": 0.135,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -4591,19 +5040,22 @@
      "name": "Confidential AI",
      "in_1m": 0.21,
      "out_1m": 1.1,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Tinfoil",
      "in_1m": 0.6,
      "out_1m": 1.45,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Chutes",
      "in_1m": 0.65,
      "out_1m": 3.35,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -4644,19 +5096,22 @@
      "name": "Sail Research",
      "in_1m": 0.05,
      "out_1m": 0.15,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Together",
      "in_1m": 0.111,
      "out_1m": 0.335,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.112,
      "out_1m": 0.336,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -4698,7 +5153,8 @@
      "name": "Together",
      "in_1m": 0.6,
      "out_1m": 3.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -4739,7 +5195,8 @@
      "name": "Fireworks",
      "in_1m": 3.0,
      "out_1m": 15.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -4781,7 +5238,8 @@
      "name": "Google",
      "in_1m": 0.3,
      "out_1m": 2.5,
-     "ctx": 32768
+     "ctx": 32768,
+     "n": 1
     }
    ]
   },
@@ -4833,19 +5291,9 @@
      "name": "Google AI Studio",
      "in_1m": 0.05,
      "out_1m": 0.2,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 0.1,
-     "out_1m": 0.4,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 0.18,
-     "out_1m": 0.72,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 0.18
     }
    ]
   },
@@ -4897,37 +5345,17 @@
      "name": "Google",
      "in_1m": 0.25,
      "out_1m": 1.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 0.9
     },
     {
      "name": "Google AI Studio",
      "in_1m": 0.25,
      "out_1m": 1.5,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 0.5,
-     "out_1m": 3.0,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 0.5,
-     "out_1m": 3.0,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 0.9,
-     "out_1m": 5.4,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 0.9,
-     "out_1m": 5.4,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 0.9
     }
    ]
   },
@@ -4979,7 +5407,8 @@
      "name": "Google",
      "in_1m": 0.25,
      "out_1m": 1.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -5021,13 +5450,15 @@
      "name": "Google AI Studio",
      "in_1m": 2.0,
      "out_1m": 12.0,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "Google",
      "in_1m": 2.0,
      "out_1m": 12.0,
-     "ctx": 65536
+     "ctx": 65536,
+     "n": 1
     }
    ]
   },
@@ -5069,13 +5500,15 @@
      "name": "Google AI Studio",
      "in_1m": 0.5,
      "out_1m": 3.0,
-     "ctx": 65536
+     "ctx": 65536,
+     "n": 1
     },
     {
      "name": "Google",
      "in_1m": 0.5,
      "out_1m": 3.0,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -5127,37 +5560,17 @@
      "name": "Google",
      "in_1m": 0.125,
      "out_1m": 0.75,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 0.45
     },
     {
      "name": "Google AI Studio",
      "in_1m": 0.125,
      "out_1m": 0.75,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 0.25,
-     "out_1m": 1.5,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 0.25,
-     "out_1m": 1.5,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 0.45,
-     "out_1m": 2.7,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 0.45,
-     "out_1m": 2.7,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 0.45
     }
    ]
   },
@@ -5199,13 +5612,15 @@
      "name": "Google",
      "in_1m": 0.25,
      "out_1m": 1.5,
-     "ctx": 65536
+     "ctx": 65536,
+     "n": 1
     },
     {
      "name": "Google AI Studio",
      "in_1m": 0.25,
      "out_1m": 1.5,
-     "ctx": 65536
+     "ctx": 65536,
+     "n": 1
     }
    ]
   },
@@ -5247,7 +5662,8 @@
      "name": "Google AI Studio",
      "in_1m": 0.125,
      "out_1m": 0.75,
-     "ctx": 65536
+     "ctx": 65536,
+     "n": 1
     }
    ]
   },
@@ -5299,7 +5715,8 @@
      "name": "Google",
      "in_1m": 0.125,
      "out_1m": 0.75,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -5351,37 +5768,17 @@
      "name": "Google",
      "in_1m": 1.0,
      "out_1m": 6.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 3.6
     },
     {
      "name": "Google AI Studio",
      "in_1m": 1.0,
      "out_1m": 6.0,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 2.0,
-     "out_1m": 12.0,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 2.0,
-     "out_1m": 12.0,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 3.6,
-     "out_1m": 21.6,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 3.6,
-     "out_1m": 21.6,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 3.6
     }
    ]
   },
@@ -5433,7 +5830,8 @@
      "name": "Google AI Studio",
      "in_1m": 2.0,
      "out_1m": 12.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -5485,7 +5883,8 @@
      "name": "Google",
      "in_1m": 1.0,
      "out_1m": 6.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -5537,37 +5936,17 @@
      "name": "Google",
      "in_1m": 0.75,
      "out_1m": 4.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 2.7
     },
     {
      "name": "Google AI Studio",
      "in_1m": 0.75,
      "out_1m": 4.5,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 1.5,
-     "out_1m": 9.0,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 1.5,
-     "out_1m": 9.0,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 2.7,
-     "out_1m": 16.2,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 2.7,
-     "out_1m": 16.2,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 2.7
     }
    ]
   },
@@ -5619,37 +5998,17 @@
      "name": "Google",
      "in_1m": 0.15,
      "out_1m": 1.25,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 0.54
     },
     {
      "name": "Google AI Studio",
      "in_1m": 0.15,
      "out_1m": 1.25,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 0.3,
-     "out_1m": 2.5,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 0.3,
-     "out_1m": 2.5,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 0.54,
-     "out_1m": 4.5,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 0.54,
-     "out_1m": 4.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 0.54
     }
    ]
   },
@@ -5701,7 +6060,8 @@
      "name": "Google",
      "in_1m": 0.15,
      "out_1m": 1.25,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -5753,7 +6113,8 @@
      "name": "Google",
      "in_1m": 0.75,
      "out_1m": 4.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -5805,37 +6166,17 @@
      "name": "Google",
      "in_1m": 0.375,
      "out_1m": 1.875,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 1.35
     },
     {
      "name": "Google AI Studio",
      "in_1m": 0.375,
      "out_1m": 1.875,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 0.75,
-     "out_1m": 3.75,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 0.75,
-     "out_1m": 3.75,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 1.35,
-     "out_1m": 6.75,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 1.35,
-     "out_1m": 6.75,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 1.35
     }
    ]
   },
@@ -5887,7 +6228,8 @@
      "name": "Google",
      "in_1m": 0.375,
      "out_1m": 1.875,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -5939,37 +6281,17 @@
      "name": "Google",
      "in_1m": 0.375,
      "out_1m": 1.875,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 1.35
     },
     {
      "name": "Google AI Studio",
      "in_1m": 0.375,
      "out_1m": 1.875,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 0.75,
-     "out_1m": 3.75,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 0.75,
-     "out_1m": 3.75,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 1.35,
-     "out_1m": 6.75,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 1.35,
-     "out_1m": 6.75,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 1.35
     }
    ]
   },
@@ -6021,7 +6343,8 @@
      "name": "Google",
      "in_1m": 0.375,
      "out_1m": 1.875,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -6073,37 +6396,17 @@
      "name": "Google AI Studio",
      "in_1m": 0.375,
      "out_1m": 1.875,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 1.35
     },
     {
      "name": "Google",
      "in_1m": 0.375,
      "out_1m": 1.875,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 0.75,
-     "out_1m": 3.75,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 0.75,
-     "out_1m": 3.75,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 1.35,
-     "out_1m": 6.75,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 1.35,
-     "out_1m": 6.75,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 1.35
     }
    ]
   },
@@ -6155,7 +6458,8 @@
      "name": "Google",
      "in_1m": 0.375,
      "out_1m": 1.875,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -6199,13 +6503,9 @@
      "name": "Google",
      "in_1m": 4.0,
      "out_1m": 20.0,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 7.2,
-     "out_1m": 36.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 7.2
     }
    ]
   },
@@ -6249,7 +6549,8 @@
      "name": "Google",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -6293,31 +6594,17 @@
      "name": "Google AI Studio",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 7.2
     },
     {
      "name": "Google",
      "in_1m": 4.0,
      "out_1m": 20.0,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 4.0,
-     "out_1m": 20.0,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 7.2,
-     "out_1m": 36.0,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 7.2,
-     "out_1m": 36.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 7.2
     }
    ]
   },
@@ -6361,7 +6648,8 @@
      "name": "Google",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -6405,31 +6693,17 @@
      "name": "Google AI Studio",
      "in_1m": 0.75,
      "out_1m": 3.75,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 2.7
     },
     {
      "name": "Google",
      "in_1m": 1.5,
      "out_1m": 7.5,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 1.5,
-     "out_1m": 7.5,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 2.7,
-     "out_1m": 13.5,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 2.7,
-     "out_1m": 13.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 2.7
     }
    ]
   },
@@ -6473,7 +6747,8 @@
      "name": "Google",
      "in_1m": 0.75,
      "out_1m": 3.75,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -6517,31 +6792,17 @@
      "name": "Google AI Studio",
      "in_1m": 1.5,
      "out_1m": 7.5,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 3.0,
-     "out_1m": 15.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 5.4
     },
     {
      "name": "Google",
      "in_1m": 3.0,
      "out_1m": 15.0,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 5.4,
-     "out_1m": 27.0,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 5.4,
-     "out_1m": 27.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 5.4
     }
    ]
   },
@@ -6585,7 +6846,8 @@
      "name": "Google",
      "in_1m": 1.5,
      "out_1m": 7.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -6629,31 +6891,17 @@
      "name": "Google AI Studio",
      "in_1m": 0.75,
      "out_1m": 3.75,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 2.7
     },
     {
      "name": "Google",
      "in_1m": 1.5,
      "out_1m": 7.5,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 1.5,
-     "out_1m": 7.5,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google",
-     "in_1m": 2.7,
-     "out_1m": 13.5,
-     "ctx": 1048576
-    },
-    {
-     "name": "Google AI Studio",
-     "in_1m": 2.7,
-     "out_1m": 13.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 2.7
     }
    ]
   },
@@ -6697,7 +6945,8 @@
      "name": "Google",
      "in_1m": 0.75,
      "out_1m": 3.75,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -6739,13 +6988,15 @@
      "name": "Google",
      "in_1m": 1.5,
      "out_1m": 7.5,
-     "ctx": 65536
+     "ctx": 65536,
+     "n": 1
     },
     {
      "name": "Google AI Studio",
      "in_1m": 1.5,
      "out_1m": 7.5,
-     "ctx": 65536
+     "ctx": 65536,
+     "n": 1
     }
    ]
   },
@@ -6787,7 +7038,8 @@
      "name": "Google AI Studio",
      "in_1m": 0.75,
      "out_1m": 3.75,
-     "ctx": 65536
+     "ctx": 65536,
+     "n": 1
     }
    ]
   },
@@ -6829,13 +7081,15 @@
      "name": "Google",
      "in_1m": 1.5,
      "out_1m": 7.5,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "Google AI Studio",
      "in_1m": 1.5,
      "out_1m": 7.5,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -6877,7 +7131,8 @@
      "name": "Google AI Studio",
      "in_1m": 0.75,
      "out_1m": 3.75,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -6920,7 +7175,8 @@
      "name": "Google AI Studio",
      "in_1m": 1.5,
      "out_1m": 9.0,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -6963,7 +7219,8 @@
      "name": "Google AI Studio",
      "in_1m": 1.5,
      "out_1m": 9.0,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -7003,7 +7260,8 @@
      "name": "NextBit",
      "in_1m": 0.65,
      "out_1m": 0.65,
-     "ctx": 8192
+     "ctx": 8192,
+     "n": 1
     }
    ]
   },
@@ -7044,25 +7302,16 @@
      "name": "DeepInfra",
      "in_1m": 0.04,
      "out_1m": 0.12,
-     "ctx": 131072
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.05,
-     "out_1m": 0.15,
-     "ctx": 131072
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.075,
-     "out_1m": 0.225,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 3,
+     "in_max": 0.075
     },
     {
      "name": "NextBit",
      "in_1m": 0.35,
      "out_1m": 0.45,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -7103,25 +7352,16 @@
      "name": "DeepInfra",
      "in_1m": 0.064,
      "out_1m": 0.128,
-     "ctx": 131072
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.08,
-     "out_1m": 0.16,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 3,
+     "in_max": 0.12
     },
     {
      "name": "Parasail",
      "in_1m": 0.08,
      "out_1m": 0.45,
-     "ctx": 131072
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.12,
-     "out_1m": 0.24,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -7162,25 +7402,16 @@
      "name": "Parasail",
      "in_1m": 0.04,
      "out_1m": 0.05,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.04,
      "out_1m": 0.08,
-     "ctx": 131072
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.05,
-     "out_1m": 0.1,
-     "ctx": 131072
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.075,
-     "out_1m": 0.15,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 3,
+     "in_max": 0.075
     }
    ]
   },
@@ -7222,64 +7453,115 @@
      "name": "Darkbloom",
      "in_1m": 0.032878,
      "out_1m": 0.120553,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Chutes",
      "in_1m": 0.04,
      "out_1m": 0.146,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Inworld",
      "in_1m": 0.0455,
      "out_1m": 0.221,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "PrimeIntellect",
      "in_1m": 0.046,
      "out_1m": 0.167,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Makora",
      "in_1m": 0.06,
      "out_1m": 0.22,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Io Net",
      "in_1m": 0.06,
      "out_1m": 0.26,
-     "ctx": 262142
+     "ctx": 262142,
+     "n": 1
     },
     {
      "name": "NextBit",
      "in_1m": 0.06375,
      "out_1m": 0.19125,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "AkashML",
      "in_1m": 0.07,
      "out_1m": 0.24,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.07,
      "out_1m": 0.34,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Inferact vLLM",
      "in_1m": 0.08,
      "out_1m": 0.24,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "CoreWeave",
+     "in_1m": 0.1,
+     "out_1m": 0.3,
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "Cloudflare",
+     "in_1m": 0.1,
+     "out_1m": 0.3,
+     "ctx": 256000,
+     "n": 1
+    },
+    {
+     "name": "Amazon Bedrock",
+     "in_1m": 0.13,
+     "out_1m": 0.4,
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "Parasail",
+     "in_1m": 0.13,
+     "out_1m": 0.4,
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "SiliconFlow",
+     "in_1m": 0.14,
+     "out_1m": 0.4,
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "Google",
+     "in_1m": 0.15,
+     "out_1m": 0.6,
+     "ctx": 262144,
+     "n": 1
     }
-   ],
-   "eps_n": 16
+   ]
   },
   {
    "id": "google/gemma-4-26b-a4b-it:free",
@@ -7319,7 +7601,8 @@
      "name": "Google AI Studio",
      "in_1m": 0.0,
      "out_1m": 0.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -7361,13 +7644,15 @@
      "name": "Cohere",
      "in_1m": 0.032,
      "out_1m": 0.117,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Chutes",
      "in_1m": 0.04,
      "out_1m": 0.146,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -7409,64 +7694,130 @@
      "name": "PrimeIntellect",
      "in_1m": 0.087,
      "out_1m": 0.146,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Chutes",
      "in_1m": 0.095,
      "out_1m": 0.29,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "KT",
      "in_1m": 0.1,
      "out_1m": 0.34,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "CoreWeave",
      "in_1m": 0.1,
      "out_1m": 0.34,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Featherless",
      "in_1m": 0.108,
      "out_1m": 0.324,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Inworld",
      "in_1m": 0.1105,
      "out_1m": 0.323,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "NextBit",
      "in_1m": 0.125,
      "out_1m": 0.34,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "ModelRun",
      "in_1m": 0.125,
      "out_1m": 0.34,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.135,
      "out_1m": 0.51,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 4,
+     "in_max": 0.3
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 0.14,
      "out_1m": 0.4,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "Crusoe",
+     "in_1m": 0.14,
+     "out_1m": 0.4,
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "Friendli",
+     "in_1m": 0.14,
+     "out_1m": 0.4,
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "Parasail",
+     "in_1m": 0.15,
+     "out_1m": 0.4,
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "AkashML",
+     "in_1m": 0.2,
+     "out_1m": 0.335,
+     "ctx": 131072,
+     "n": 1
+    },
+    {
+     "name": "Inferact vLLM",
+     "in_1m": 0.2,
+     "out_1m": 0.55,
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "Modal",
+     "in_1m": 0.34,
+     "out_1m": 0.1,
+     "ctx": 131072,
+     "n": 1
+    },
+    {
+     "name": "SambaNova",
+     "in_1m": 0.38,
+     "out_1m": 1.15,
+     "ctx": 131072,
+     "n": 1
+    },
+    {
+     "name": "SiliconFlow",
+     "in_1m": 0.75,
+     "out_1m": 1.0,
+     "ctx": 262144,
+     "n": 1
     }
-   ],
-   "eps_n": 21
+   ]
   },
   {
    "id": "google/gemma-4-31b-it:free",
@@ -7506,7 +7857,8 @@
      "name": "Google AI Studio",
      "in_1m": 0.0,
      "out_1m": 0.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -7548,19 +7900,22 @@
      "name": "Chutes",
      "in_1m": 0.095,
      "out_1m": 0.29,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "Cohere",
      "in_1m": 0.096,
      "out_1m": 0.296,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Tinfoil",
      "in_1m": 0.4,
      "out_1m": 1.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -7602,7 +7957,8 @@
      "name": "Google AI Studio",
      "in_1m": 0.0,
      "out_1m": 0.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -7644,7 +8000,8 @@
      "name": "Google AI Studio",
      "in_1m": 0.0,
      "out_1m": 0.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -7686,7 +8043,8 @@
      "name": "Google AI Studio",
      "in_1m": 0.0,
      "out_1m": 0.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -7726,7 +8084,8 @@
      "name": "Parasail",
      "in_1m": 0.08,
      "out_1m": 0.11,
-     "ctx": 4096
+     "ctx": 4096,
+     "n": 1
     }
    ]
   },
@@ -7766,7 +8125,8 @@
      "name": "CoreWeave",
      "in_1m": 0.06,
      "out_1m": 0.15,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -7806,7 +8166,8 @@
      "name": "Ant Digital",
      "in_1m": 0.4,
      "out_1m": 1.2,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -7847,7 +8208,8 @@
      "name": "Featherless",
      "in_1m": 0.5,
      "out_1m": 1.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -7888,7 +8250,8 @@
      "name": "DeepInfra",
      "in_1m": 0.3,
      "out_1m": 0.9,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -7929,7 +8292,8 @@
      "name": "DeepInfra",
      "in_1m": 0.12,
      "out_1m": 0.36,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -7969,13 +8333,8 @@
      "name": "InferenceNet",
      "in_1m": 0.05,
      "out_1m": 0.23,
-     "ctx": 128000
-    },
-    {
-     "name": "InferenceNet",
-     "in_1m": 0.05,
-     "out_1m": 0.23,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 2
     }
    ]
   },
@@ -8015,13 +8374,8 @@
      "name": "InferenceNet",
      "in_1m": 0.03,
      "out_1m": 0.15,
-     "ctx": 128000
-    },
-    {
-     "name": "InferenceNet",
-     "in_1m": 0.03,
-     "out_1m": 0.15,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 2
     }
    ]
   },
@@ -8062,7 +8416,8 @@
      "name": "Juice",
      "in_1m": 4.0,
      "out_1m": 22.0,
-     "ctx": 32000
+     "ctx": 32000,
+     "n": 1
     }
    ]
   },
@@ -8102,7 +8457,8 @@
      "name": "KT",
      "in_1m": 0.2,
      "out_1m": 0.8,
-     "ctx": 261795
+     "ctx": 261795,
+     "n": 1
     }
    ]
   },
@@ -8142,7 +8498,8 @@
      "name": "Liquid",
      "in_1m": 0.05,
      "out_1m": 0.7,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -8182,7 +8539,8 @@
      "name": "Liquid",
      "in_1m": 0.08,
      "out_1m": 0.2,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -8222,7 +8580,8 @@
      "name": "Liquid",
      "in_1m": 0.0,
      "out_1m": 0.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -8262,7 +8621,8 @@
      "name": "Amazon Bedrock",
      "in_1m": 0.72,
      "out_1m": 0.72,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -8302,25 +8662,29 @@
      "name": "DeepInfra",
      "in_1m": 0.02,
      "out_1m": 0.04,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "Groq",
      "in_1m": 0.05,
      "out_1m": 0.08,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 0.22,
      "out_1m": 0.22,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "CoreWeave",
      "in_1m": 0.22,
      "out_1m": 0.22,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -8360,7 +8724,8 @@
      "name": "Parasail",
      "in_1m": 0.05,
      "out_1m": 0.33,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -8400,43 +8765,50 @@
      "name": "DeepInfra",
      "in_1m": 0.1,
      "out_1m": 0.32,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "AkashML",
      "in_1m": 0.2,
      "out_1m": 0.52,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "Parasail",
      "in_1m": 0.22,
      "out_1m": 0.5,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "Cloudflare",
      "in_1m": 0.293,
      "out_1m": 2.253,
-     "ctx": 24000
+     "ctx": 24000,
+     "n": 1
     },
     {
      "name": "Groq",
      "in_1m": 0.59,
      "out_1m": 0.79,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "CoreWeave",
      "in_1m": 0.71,
      "out_1m": 0.71,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 0.72,
      "out_1m": 0.72,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -8477,7 +8849,8 @@
      "name": "Parasail",
      "in_1m": 0.35,
      "out_1m": 1.0,
-     "ctx": 524288
+     "ctx": 524288,
+     "n": 1
     }
    ]
   },
@@ -8518,19 +8891,9 @@
      "name": "DeepInfra",
      "in_1m": 0.08,
      "out_1m": 0.24,
-     "ctx": 327680
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.1,
-     "out_1m": 0.3,
-     "ctx": 327680
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.15,
-     "out_1m": 0.45,
-     "ctx": 327680
+     "ctx": 327680,
+     "n": 3,
+     "in_max": 0.15
     }
    ]
   },
@@ -8571,19 +8934,9 @@
      "name": "DeepInfra",
      "in_1m": 0.144,
      "out_1m": 0.144,
-     "ctx": 163840
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.18,
-     "out_1m": 0.18,
-     "ctx": 163840
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.27,
-     "out_1m": 0.27,
-     "ctx": 163840
+     "ctx": 163840,
+     "n": 3,
+     "in_max": 0.27
     }
    ]
   },
@@ -8627,13 +8980,15 @@
      "name": "Google",
      "in_1m": 0.1,
      "out_1m": 0.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Meta",
      "in_1m": 0.1,
      "out_1m": 0.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -8677,19 +9032,22 @@
      "name": "Azure",
      "in_1m": 0.07,
      "out_1m": 0.35,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Meta",
      "in_1m": 0.07,
      "out_1m": 0.35,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Google",
      "in_1m": 0.07,
      "out_1m": 0.35,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -8731,37 +9089,43 @@
      "name": "Io Net",
      "in_1m": 0.26,
      "out_1m": 1.08,
-     "ctx": 524288
+     "ctx": 524288,
+     "n": 1
     },
     {
      "name": "NextBit",
      "in_1m": 0.27,
      "out_1m": 1.08,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Chutes",
      "in_1m": 0.3,
      "out_1m": 1.2,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "PrimeIntellect",
      "in_1m": 0.3,
      "out_1m": 1.2,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.3,
      "out_1m": 1.2,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Inworld",
      "in_1m": 0.3,
      "out_1m": 1.2,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -8803,7 +9167,8 @@
      "name": "Chutes",
      "in_1m": 0.3,
      "out_1m": 1.2,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -8844,19 +9209,16 @@
      "name": "DeepInfra",
      "in_1m": 0.3,
      "out_1m": 1.2,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "Together",
      "in_1m": 0.35,
      "out_1m": 1.5,
-     "ctx": 131072
-    },
-    {
-     "name": "Together",
-     "in_1m": 0.4375,
-     "out_1m": 1.875,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 2,
+     "in_max": 0.4375
     }
    ]
   },
@@ -8897,7 +9259,8 @@
      "name": "DeepInfra",
      "in_1m": 0.24,
      "out_1m": 0.96,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -8940,7 +9303,8 @@
      "name": "Meta",
      "in_1m": 1.25,
      "out_1m": 4.25,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -8983,7 +9347,8 @@
      "name": "Meta",
      "in_1m": 1.25,
      "out_1m": 4.25,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -9026,19 +9391,22 @@
      "name": "Azure",
      "in_1m": 1.25,
      "out_1m": 4.25,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Google",
      "in_1m": 1.25,
      "out_1m": 4.25,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Meta",
      "in_1m": 1.25,
      "out_1m": 4.25,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -9082,31 +9450,30 @@
      "name": "Modal",
      "in_1m": 1.25,
      "out_1m": 4.25,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Together",
      "in_1m": 1.25,
      "out_1m": 4.25,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 1.5625
     },
     {
      "name": "Fireworks",
      "in_1m": 1.25,
      "out_1m": 4.25,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "BaseTen",
      "in_1m": 1.25,
      "out_1m": 4.25,
-     "ctx": 1048576
-    },
-    {
-     "name": "Together",
-     "in_1m": 1.5625,
-     "out_1m": 5.3125,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -9150,19 +9517,22 @@
      "name": "Azure",
      "in_1m": 4.0,
      "out_1m": 20.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Google",
      "in_1m": 4.0,
      "out_1m": 20.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Meta",
      "in_1m": 4.0,
      "out_1m": 20.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -9202,13 +9572,9 @@
      "name": "DeepInfra",
      "in_1m": 0.056,
      "out_1m": 0.112,
-     "ctx": 16384
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.07,
-     "out_1m": 0.14,
-     "ctx": 16384
+     "ctx": 16384,
+     "n": 2,
+     "in_max": 0.07
     }
    ]
   },
@@ -9248,7 +9614,8 @@
      "name": "DigitalOcean",
      "in_1m": 0.3,
      "out_1m": 1.2,
-     "ctx": 65536
+     "ctx": 65536,
+     "n": 1
     }
    ]
   },
@@ -9288,7 +9655,8 @@
      "name": "Groq",
      "in_1m": 0.6,
      "out_1m": 1.8,
-     "ctx": 196608
+     "ctx": 196608,
+     "n": 1
     }
    ]
   },
@@ -9330,37 +9698,31 @@
      "name": "DeepInfra",
      "in_1m": 0.224,
      "out_1m": 0.88,
-     "ctx": 524288
+     "ctx": 524288,
+     "n": 2,
+     "in_max": 0.28
     },
     {
      "name": "CoreWeave",
      "in_1m": 0.23,
      "out_1m": 0.96,
-     "ctx": 262144
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.28,
-     "out_1m": 1.1,
-     "ctx": 524288
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Parasail",
      "in_1m": 0.3,
      "out_1m": 1.2,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 0.45
     },
     {
      "name": "Minimax",
      "in_1m": 0.3,
      "out_1m": 1.2,
-     "ctx": 524288
-    },
-    {
-     "name": "Parasail",
-     "in_1m": 0.45,
-     "out_1m": 1.8,
-     "ctx": 1048576
+     "ctx": 524288,
+     "n": 1
     }
    ]
   },
@@ -9402,64 +9764,73 @@
      "name": "Minimax",
      "in_1m": 0.075,
      "out_1m": 0.3,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Doubleword",
      "in_1m": 0.09,
      "out_1m": 0.38,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "ModelRun",
      "in_1m": 0.09,
      "out_1m": 0.45,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Venice",
      "in_1m": 0.0975,
      "out_1m": 0.39,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Fireworks",
      "in_1m": 0.15,
      "out_1m": 0.6,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "InferenceNet",
      "in_1m": 0.15,
      "out_1m": 0.6,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 2
     },
     {
      "name": "DigitalOcean",
      "in_1m": 0.15,
      "out_1m": 0.6,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "SambaNova",
      "in_1m": 0.15,
      "out_1m": 0.6,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Parasail",
      "in_1m": 0.15,
      "out_1m": 0.6,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
-     "name": "InferenceNet",
+     "name": "Together",
      "in_1m": 0.15,
      "out_1m": 0.6,
-     "ctx": 1000000
+     "ctx": 1048576,
+     "n": 1
     }
-   ],
-   "eps_n": 11
+   ]
   },
   {
    "id": "minimax/minimax-m3:batch",
@@ -9499,7 +9870,8 @@
      "name": "DeepInfra",
      "in_1m": 0.224,
      "out_1m": 0.88,
-     "ctx": 524288
+     "ctx": 524288,
+     "n": 1
     }
    ]
   },
@@ -9541,19 +9913,22 @@
      "name": "Modal",
      "in_1m": 0.8,
      "out_1m": 3.1,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Fireworks",
      "in_1m": 0.8,
      "out_1m": 3.1,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Minimax",
      "in_1m": 0.8,
      "out_1m": 3.1,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -9594,7 +9969,8 @@
      "name": "Mistral",
      "in_1m": 0.3,
      "out_1m": 0.9,
-     "ctx": 256000
+     "ctx": 256000,
+     "n": 1
     }
    ]
   },
@@ -9635,7 +10011,8 @@
      "name": "Mistral",
      "in_1m": 0.15,
      "out_1m": 0.45,
-     "ctx": 256000
+     "ctx": 256000,
+     "n": 1
     }
    ]
   },
@@ -9676,7 +10053,8 @@
      "name": "Mistral",
      "in_1m": 0.2,
      "out_1m": 0.2,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -9717,7 +10095,8 @@
      "name": "Mistral",
      "in_1m": 0.1,
      "out_1m": 0.1,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -9758,7 +10137,8 @@
      "name": "Mistral",
      "in_1m": 0.15,
      "out_1m": 0.15,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -9799,7 +10179,8 @@
      "name": "Mistral",
      "in_1m": 0.075,
      "out_1m": 0.075,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -9840,13 +10221,9 @@
      "name": "Mistral",
      "in_1m": 0.084,
      "out_1m": 0.24,
-     "ctx": 1048576
-    },
-    {
-     "name": "Mistral",
-     "in_1m": 0.105,
-     "out_1m": 0.3,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 0.105
     }
    ]
   },
@@ -9887,13 +10264,9 @@
      "name": "Mistral",
      "in_1m": 0.042,
      "out_1m": 0.12,
-     "ctx": 1048576
-    },
-    {
-     "name": "Mistral",
-     "in_1m": 0.0525,
-     "out_1m": 0.15,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 0.0525
     }
    ]
   },
@@ -9935,19 +10308,16 @@
      "name": "Amazon Bedrock",
      "in_1m": 0.5,
      "out_1m": 1.5,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Mistral",
      "in_1m": 0.5,
      "out_1m": 1.5,
-     "ctx": 262144
-    },
-    {
-     "name": "Mistral",
-     "in_1m": 0.55,
-     "out_1m": 1.65,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 2,
+     "in_max": 0.55
     }
    ]
   },
@@ -9989,7 +10359,8 @@
      "name": "Mistral",
      "in_1m": 0.25,
      "out_1m": 0.75,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -10030,7 +10401,8 @@
      "name": "Mistral",
      "in_1m": 0.7,
      "out_1m": 2.1,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -10072,7 +10444,8 @@
      "name": "Mistral",
      "in_1m": 1.5,
      "out_1m": 7.5,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -10114,7 +10487,8 @@
      "name": "Mistral",
      "in_1m": 0.75,
      "out_1m": 3.75,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -10154,37 +10528,37 @@
      "name": "DeepInfra",
      "in_1m": 0.0232,
      "out_1m": 0.024,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 2,
+     "in_max": 0.029
     },
     {
      "name": "Io Net",
      "in_1m": 0.028,
      "out_1m": 0.03,
-     "ctx": 131072
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.029,
-     "out_1m": 0.03,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "Chutes",
      "in_1m": 0.03,
      "out_1m": 0.03,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "NextBit",
      "in_1m": 0.03,
      "out_1m": 0.03,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "Parasail",
      "in_1m": 0.03,
      "out_1m": 0.03,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -10224,7 +10598,8 @@
      "name": "Chutes",
      "in_1m": 0.03,
      "out_1m": 0.03,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -10264,13 +10639,9 @@
      "name": "DeepInfra",
      "in_1m": 0.04,
      "out_1m": 0.064,
-     "ctx": 32768
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.05,
-     "out_1m": 0.08,
-     "ctx": 32768
+     "ctx": 32768,
+     "n": 2,
+     "in_max": 0.05
     }
    ]
   },
@@ -10311,7 +10682,8 @@
      "name": "Mistral",
      "in_1m": 0.15,
      "out_1m": 0.6,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -10352,7 +10724,8 @@
      "name": "Mistral",
      "in_1m": 0.075,
      "out_1m": 0.3,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -10393,7 +10766,8 @@
      "name": "Cloudflare",
      "in_1m": 0.351,
      "out_1m": 0.555,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -10434,25 +10808,16 @@
      "name": "DeepInfra",
      "in_1m": 0.06,
      "out_1m": 0.16,
-     "ctx": 128000
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.075,
-     "out_1m": 0.2,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 3,
+     "in_max": 0.1125
     },
     {
      "name": "Parasail",
      "in_1m": 0.09,
      "out_1m": 0.3,
-     "ctx": 131072
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.1125,
-     "out_1m": 0.3,
-     "ctx": 128000
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -10493,7 +10858,8 @@
      "name": "Amazon Bedrock",
      "in_1m": 2.0,
      "out_1m": 6.0,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -10535,7 +10901,8 @@
      "name": "Mistral",
      "in_1m": 0.1,
      "out_1m": 0.3,
-     "ctx": 32768
+     "ctx": 32768,
+     "n": 1
     }
    ]
   },
@@ -10576,19 +10943,22 @@
      "name": "SiliconFlow",
      "in_1m": 0.5,
      "out_1m": 2.5,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 0.6,
      "out_1m": 3.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 0.6,
      "out_1m": 3.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -10629,64 +10999,67 @@
      "name": "DigitalOcean",
      "in_1m": 0.57,
      "out_1m": 2.4,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Inceptron",
      "in_1m": 0.57,
      "out_1m": 3.41,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.6,
      "out_1m": 2.8,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 3,
+     "in_max": 1.125
     },
     {
      "name": "CoreWeave",
      "in_1m": 0.65,
      "out_1m": 3.41,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Crusoe",
      "in_1m": 0.7,
      "out_1m": 3.5,
-     "ctx": 262144
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.75,
-     "out_1m": 3.5,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Parasail",
      "in_1m": 0.75,
      "out_1m": 3.5,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "SiliconFlow",
      "in_1m": 0.77,
      "out_1m": 3.4,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 0.95,
      "out_1m": 4.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Moonshot AI",
      "in_1m": 0.95,
      "out_1m": 4.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
-   ],
-   "eps_n": 11
+   ]
   },
   {
    "id": "moonshotai/kimi-k2.7-code",
@@ -10725,43 +11098,44 @@
      "name": "CoreWeave",
      "in_1m": 0.6,
      "out_1m": 3.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Inceptron",
      "in_1m": 0.63,
      "out_1m": 3.5,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "SiliconFlow",
      "in_1m": 0.85916,
      "out_1m": 3.8,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 0.95,
      "out_1m": 4.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Alibaba",
      "in_1m": 0.95,
      "out_1m": 4.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Moonshot AI",
      "in_1m": 0.95,
      "out_1m": 4.0,
-     "ctx": 262144
-    },
-    {
-     "name": "Moonshot AI",
-     "in_1m": 1.9,
-     "out_1m": 8.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 2,
+     "in_max": 1.9
     }
    ]
   },
@@ -10803,64 +11177,128 @@
      "name": "Wafer",
      "in_1m": 0.153,
      "out_1m": 16.0,
-     "ctx": 1048576
-    },
-    {
-     "name": "Wafer",
-     "in_1m": 0.192,
-     "out_1m": 15.9,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 0.517
     },
     {
      "name": "Sail Research",
      "in_1m": 0.345,
      "out_1m": 16.58,
-     "ctx": 1048576
-    },
-    {
-     "name": "Wafer",
-     "in_1m": 0.517,
-     "out_1m": 10.656,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Inferact vLLM",
      "in_1m": 1.09,
      "out_1m": 11.8,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "InferenceNet",
      "in_1m": 1.18,
      "out_1m": 15.75,
-     "ctx": 1048576
-    },
-    {
-     "name": "InferenceNet",
-     "in_1m": 1.18,
-     "out_1m": 15.75,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 4,
+     "in_max": 1.87
     },
     {
      "name": "Fireworks",
      "in_1m": 1.5,
      "out_1m": 7.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 4,
+     "in_max": 4.5
     },
     {
-     "name": "InferenceNet",
-     "in_1m": 1.87,
-     "out_1m": 18.0,
-     "ctx": 1048576
+     "name": "KT",
+     "in_1m": 2.0,
+     "out_1m": 15.0,
+     "ctx": 1048576,
+     "n": 1
     },
     {
-     "name": "InferenceNet",
-     "in_1m": 1.87,
-     "out_1m": 18.0,
-     "ctx": 1048576
+     "name": "Particle AI",
+     "in_1m": 2.28,
+     "out_1m": 11.39,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "DigitalOcean",
+     "in_1m": 2.55,
+     "out_1m": 12.95,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "DeepInfra",
+     "in_1m": 2.85,
+     "out_1m": 14.25,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "River",
+     "in_1m": 3.0,
+     "out_1m": 15.0,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Amazon Bedrock",
+     "in_1m": 3.0,
+     "out_1m": 15.0,
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 3.3
+    },
+    {
+     "name": "Parasail",
+     "in_1m": 3.0,
+     "out_1m": 15.0,
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 4.5
+    },
+    {
+     "name": "Modal",
+     "in_1m": 3.0,
+     "out_1m": 15.0,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Together",
+     "in_1m": 3.0,
+     "out_1m": 15.0,
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 3.75
+    },
+    {
+     "name": "BaseTen",
+     "in_1m": 3.0,
+     "out_1m": 15.0,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Moonshot AI",
+     "in_1m": 3.0,
+     "out_1m": 15.0,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Alibaba",
+     "in_1m": 3.45,
+     "out_1m": 17.25,
+     "ctx": 1000000,
+     "n": 1
     }
-   ],
-   "eps_n": 28
+   ]
   },
   {
    "id": "moonshotai/kimi-k3.1-pro",
@@ -10900,64 +11338,185 @@
      "name": "KT",
      "in_1m": 0.3,
      "out_1m": 8.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Sail Research",
      "in_1m": 0.54,
      "out_1m": 6.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 1.2
     },
     {
      "name": "Wafer",
      "in_1m": 0.54,
      "out_1m": 6.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 1.8
     },
     {
      "name": "Thinking Machines",
      "in_1m": 0.65,
      "out_1m": 8.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Nex AGI",
      "in_1m": 0.65,
      "out_1m": 8.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Ornn",
      "in_1m": 0.66,
      "out_1m": 4.01,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Relace",
      "in_1m": 0.7,
      "out_1m": 8.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 1.5
     },
     {
      "name": "Fireworks",
      "in_1m": 1.0,
      "out_1m": 5.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 5,
+     "in_max": 5.0
     },
     {
      "name": "Morph",
      "in_1m": 1.046,
      "out_1m": 6.768,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
-     "name": "Sail Research",
-     "in_1m": 1.2,
-     "out_1m": 8.5,
-     "ctx": 1048576
+     "name": "PrimaLabs",
+     "in_1m": 1.4,
+     "out_1m": 8.0,
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 1.6
+    },
+    {
+     "name": "InferenceNet",
+     "in_1m": 1.41,
+     "out_1m": 7.087,
+     "ctx": 1048576,
+     "n": 4,
+     "in_max": 2.1
+    },
+    {
+     "name": "Doubleword",
+     "in_1m": 1.65,
+     "out_1m": 8.25,
+     "ctx": 1048576,
+     "n": 2
+    },
+    {
+     "name": "Io Net",
+     "in_1m": 1.7,
+     "out_1m": 8.0,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "AkashML",
+     "in_1m": 1.75,
+     "out_1m": 10.0,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "DeepInfra",
+     "in_1m": 1.9,
+     "out_1m": 9.5,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "DigitalOcean",
+     "in_1m": 1.9,
+     "out_1m": 9.5,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Tenstorrent",
+     "in_1m": 2.0,
+     "out_1m": 10.0,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Featherless",
+     "in_1m": 2.0,
+     "out_1m": 10.0,
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "Inferact vLLM",
+     "in_1m": 2.0,
+     "out_1m": 10.0,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Reka",
+     "in_1m": 2.0,
+     "out_1m": 10.0,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "River",
+     "in_1m": 2.0,
+     "out_1m": 10.0,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Parasail",
+     "in_1m": 2.0,
+     "out_1m": 10.0,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Modal",
+     "in_1m": 2.0,
+     "out_1m": 10.0,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "BaseTen",
+     "in_1m": 2.0,
+     "out_1m": 10.0,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Together",
+     "in_1m": 2.0,
+     "out_1m": 10.0,
+     "ctx": 1048576,
+     "n": 1
     }
    ],
-   "eps_n": 47
+   "eps_n": 31
   },
   {
    "id": "moonshotai/kimi-k3.1-pro:batch",
@@ -10997,13 +11556,15 @@
      "name": "Morph",
      "in_1m": 0.372,
      "out_1m": 5.583,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Sail Research",
      "in_1m": 0.7,
      "out_1m": 6.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -11045,13 +11606,15 @@
      "name": "Chutes",
      "in_1m": 2.7,
      "out_1m": 13.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Tinfoil",
      "in_1m": 4.0,
      "out_1m": 20.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -11093,13 +11656,15 @@
      "name": "Modal",
      "in_1m": 0.3,
      "out_1m": 1.2,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Moonshot AI",
      "in_1m": 0.3,
      "out_1m": 1.2,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -11141,7 +11706,8 @@
      "name": "DeepInfra",
      "in_1m": 2.28,
      "out_1m": 11.4,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -11181,7 +11747,8 @@
      "name": "Morph",
      "in_1m": 0.8,
      "out_1m": 1.2,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -11221,7 +11788,8 @@
      "name": "Morph",
      "in_1m": 0.9,
      "out_1m": 1.9,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -11261,7 +11829,8 @@
      "name": "Morph",
      "in_1m": 0.45,
      "out_1m": 0.95,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -11301,7 +11870,8 @@
      "name": "KT",
      "in_1m": 0.3,
      "out_1m": 1.2,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -11342,7 +11912,8 @@
      "name": "Nex AGI",
      "in_1m": 0.6,
      "out_1m": 2.4,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -11385,7 +11956,8 @@
      "name": "Nvidia",
      "in_1m": 0.0,
      "out_1m": 0.0,
-     "ctx": 256000
+     "ctx": 256000,
+     "n": 1
     }
    ]
   },
@@ -11425,19 +11997,9 @@
      "name": "DeepInfra",
      "in_1m": 0.06,
      "out_1m": 0.32,
-     "ctx": 262144
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.075,
-     "out_1m": 0.4,
-     "ctx": 262144
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.1125,
-     "out_1m": 0.6,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 3,
+     "in_max": 0.1125
     }
    ]
   },
@@ -11477,43 +12039,31 @@
      "name": "KT",
      "in_1m": 0.25,
      "out_1m": 2.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Fireworks",
      "in_1m": 0.3,
      "out_1m": 1.2,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 2,
+     "in_max": 0.6
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.4,
      "out_1m": 1.76,
-     "ctx": 262144
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.5,
-     "out_1m": 2.2,
-     "ctx": 262144
-    },
-    {
-     "name": "Fireworks",
-     "in_1m": 0.6,
-     "out_1m": 2.4,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 3,
+     "in_max": 0.75
     },
     {
      "name": "BaseTen",
      "in_1m": 0.6,
      "out_1m": 2.4,
-     "ctx": 202800
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.75,
-     "out_1m": 3.3,
-     "ctx": 262144
+     "ctx": 202800,
+     "n": 1
     }
    ]
   },
@@ -11553,7 +12103,8 @@
      "name": "Nvidia",
      "in_1m": 0.0,
      "out_1m": 0.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -11593,31 +12144,30 @@
      "name": "Darkbloom",
      "in_1m": 0.02,
      "out_1m": 0.096,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Fireworks",
      "in_1m": 0.025,
      "out_1m": 0.1,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 2,
+     "in_max": 0.05
     },
     {
      "name": "CoreWeave",
      "in_1m": 0.05,
      "out_1m": 0.16,
-     "ctx": 262144
-    },
-    {
-     "name": "Fireworks",
-     "in_1m": 0.05,
-     "out_1m": 0.2,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.06,
      "out_1m": 0.16,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -11657,7 +12207,8 @@
      "name": "Nvidia",
      "in_1m": 0.0,
      "out_1m": 0.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -11699,61 +12250,65 @@
      "name": "Darkbloom",
      "in_1m": 0.06,
      "out_1m": 0.35,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Crusoe",
      "in_1m": 0.1,
      "out_1m": 0.4,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "River",
      "in_1m": 0.15,
      "out_1m": 0.45,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "CoreWeave",
      "in_1m": 0.15,
      "out_1m": 0.47,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "PrimaLabs",
      "in_1m": 0.15,
      "out_1m": 0.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Together",
      "in_1m": 0.15,
      "out_1m": 0.5,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 2,
+     "in_max": 0.1875
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.15,
      "out_1m": 0.5,
-     "ctx": 262144
-    },
-    {
-     "name": "Together",
-     "in_1m": 0.1875,
-     "out_1m": 0.625,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Fireworks",
      "in_1m": 0.2,
      "out_1m": 0.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "BaseTen",
      "in_1m": 0.2,
      "out_1m": 0.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -11795,7 +12350,8 @@
      "name": "Nvidia",
      "in_1m": 0.0,
      "out_1m": 0.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -11845,13 +12401,15 @@
      "name": "Azure",
      "in_1m": 2.0,
      "out_1m": 8.0,
-     "ctx": 1047576
+     "ctx": 1047576,
+     "n": 1
     },
     {
      "name": "OpenAI",
      "in_1m": 2.0,
      "out_1m": 8.0,
-     "ctx": 1047576
+     "ctx": 1047576,
+     "n": 1
     }
    ]
   },
@@ -11901,13 +12459,15 @@
      "name": "Azure",
      "in_1m": 0.4,
      "out_1m": 1.6,
-     "ctx": 1047576
+     "ctx": 1047576,
+     "n": 1
     },
     {
      "name": "OpenAI",
      "in_1m": 0.4,
      "out_1m": 1.6,
-     "ctx": 1047576
+     "ctx": 1047576,
+     "n": 1
     }
    ]
   },
@@ -11999,7 +12559,8 @@
      "name": "Azure",
      "in_1m": 0.1,
      "out_1m": 0.4,
-     "ctx": 1047576
+     "ctx": 1047576,
+     "n": 1
     }
    ]
   },
@@ -12091,13 +12652,15 @@
      "name": "Azure",
      "in_1m": 2.5,
      "out_1m": 10.0,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     },
     {
      "name": "OpenAI",
      "in_1m": 2.5,
      "out_1m": 10.0,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -12147,7 +12710,8 @@
      "name": "Azure",
      "in_1m": 5.0,
      "out_1m": 15.0,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -12197,13 +12761,15 @@
      "name": "Azure",
      "in_1m": 2.5,
      "out_1m": 10.0,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     },
     {
      "name": "OpenAI",
      "in_1m": 2.5,
      "out_1m": 10.0,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -12253,7 +12819,8 @@
      "name": "OpenAI",
      "in_1m": 2.5,
      "out_1m": 10.0,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -12303,13 +12870,15 @@
      "name": "Azure",
      "in_1m": 0.15,
      "out_1m": 0.6,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     },
     {
      "name": "OpenAI",
      "in_1m": 0.15,
      "out_1m": 0.6,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -12359,7 +12928,8 @@
      "name": "OpenAI",
      "in_1m": 0.15,
      "out_1m": 0.6,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -12493,7 +13063,8 @@
      "name": "Azure",
      "in_1m": 1.25,
      "out_1m": 10.0,
-     "ctx": 400000
+     "ctx": 400000,
+     "n": 1
     }
    ]
   },
@@ -12543,7 +13114,8 @@
      "name": "Azure",
      "in_1m": 0.25,
      "out_1m": 2.0,
-     "ctx": 400000
+     "ctx": 400000,
+     "n": 1
     }
    ]
   },
@@ -12593,7 +13165,8 @@
      "name": "Azure",
      "in_1m": 0.05,
      "out_1m": 0.4,
-     "ctx": 400000
+     "ctx": 400000,
+     "n": 1
     }
    ]
   },
@@ -12643,25 +13216,16 @@
      "name": "OpenAI",
      "in_1m": 0.625,
      "out_1m": 5.0,
-     "ctx": 400000
+     "ctx": 400000,
+     "n": 3,
+     "in_max": 2.5
     },
     {
      "name": "Azure",
      "in_1m": 1.25,
      "out_1m": 10.0,
-     "ctx": 400000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 1.25,
-     "out_1m": 10.0,
-     "ctx": 400000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 2.5,
-     "out_1m": 20.0,
-     "ctx": 400000
+     "ctx": 400000,
+     "n": 1
     }
    ]
   },
@@ -12702,7 +13266,8 @@
      "name": "Azure",
      "in_1m": 1.25,
      "out_1m": 10.0,
-     "ctx": 400000
+     "ctx": 400000,
+     "n": 1
     }
    ]
   },
@@ -12743,7 +13308,8 @@
      "name": "Azure",
      "in_1m": 1.25,
      "out_1m": 10.0,
-     "ctx": 400000
+     "ctx": 400000,
+     "n": 1
     }
    ]
   },
@@ -12784,7 +13350,8 @@
      "name": "Azure",
      "in_1m": 0.25,
      "out_1m": 2.0,
-     "ctx": 400000
+     "ctx": 400000,
+     "n": 1
     }
    ]
   },
@@ -12876,25 +13443,16 @@
      "name": "OpenAI",
      "in_1m": 0.875,
      "out_1m": 7.0,
-     "ctx": 400000
+     "ctx": 400000,
+     "n": 3,
+     "in_max": 3.5
     },
     {
      "name": "Azure",
      "in_1m": 1.75,
      "out_1m": 14.0,
-     "ctx": 400000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 1.75,
-     "out_1m": 14.0,
-     "ctx": 400000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 3.5,
-     "out_1m": 28.0,
-     "ctx": 400000
+     "ctx": 400000,
+     "n": 1
     }
    ]
   },
@@ -12969,7 +13527,8 @@
      "name": "Azure",
      "in_1m": 1.75,
      "out_1m": 14.0,
-     "ctx": 400000
+     "ctx": 400000,
+     "n": 1
     }
    ]
   },
@@ -13011,7 +13570,8 @@
      "name": "OpenAI",
      "in_1m": 21.0,
      "out_1m": 168.0,
-     "ctx": 400000
+     "ctx": 400000,
+     "n": 1
     }
    ]
   },
@@ -13129,19 +13689,16 @@
      "name": "Azure",
      "in_1m": 1.75,
      "out_1m": 14.0,
-     "ctx": 400000
+     "ctx": 400000,
+     "n": 1
     },
     {
      "name": "OpenAI",
      "in_1m": 1.75,
      "out_1m": 14.0,
-     "ctx": 400000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 3.5,
-     "out_1m": 28.0,
-     "ctx": 400000
+     "ctx": 400000,
+     "n": 2,
+     "in_max": 3.5
     }
    ]
   },
@@ -13191,25 +13748,16 @@
      "name": "OpenAI",
      "in_1m": 1.25,
      "out_1m": 7.5,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 3,
+     "in_max": 5.0
     },
     {
      "name": "Azure",
      "in_1m": 2.5,
      "out_1m": 15.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 2.5,
-     "out_1m": 15.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 5.0,
-     "out_1m": 30.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -13252,7 +13800,8 @@
      "name": "OpenAI",
      "in_1m": 8.0,
      "out_1m": 15.0,
-     "ctx": 272000
+     "ctx": 272000,
+     "n": 1
     }
    ]
   },
@@ -13302,25 +13851,16 @@
      "name": "OpenAI",
      "in_1m": 0.375,
      "out_1m": 2.25,
-     "ctx": 400000
+     "ctx": 400000,
+     "n": 3,
+     "in_max": 1.5
     },
     {
      "name": "Azure",
      "in_1m": 0.75,
      "out_1m": 4.5,
-     "ctx": 400000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 0.75,
-     "out_1m": 4.5,
-     "ctx": 400000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 1.5,
-     "out_1m": 9.0,
-     "ctx": 400000
+     "ctx": 400000,
+     "n": 1
     }
    ]
   },
@@ -13412,19 +13952,16 @@
      "name": "OpenAI",
      "in_1m": 0.1,
      "out_1m": 0.625,
-     "ctx": 400000
+     "ctx": 400000,
+     "n": 2,
+     "in_max": 0.2
     },
     {
      "name": "Azure",
      "in_1m": 0.2,
      "out_1m": 1.25,
-     "ctx": 400000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 0.2,
-     "out_1m": 1.25,
-     "ctx": 400000
+     "ctx": 400000,
+     "n": 1
     }
    ]
   },
@@ -13508,13 +14045,15 @@
      "name": "Azure",
      "in_1m": 30.0,
      "out_1m": 180.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     },
     {
      "name": "OpenAI",
      "in_1m": 30.0,
      "out_1m": 180.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -13640,25 +14179,16 @@
      "name": "OpenAI",
      "in_1m": 2.5,
      "out_1m": 15.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 3,
+     "in_max": 12.5
     },
     {
      "name": "Azure",
      "in_1m": 5.0,
      "out_1m": 30.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 5.0,
-     "out_1m": 30.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 12.5,
-     "out_1m": 75.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -13700,7 +14230,8 @@
      "name": "OpenAI",
      "in_1m": 30.0,
      "out_1m": 180.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -13867,31 +14398,23 @@
      "name": "OpenAI",
      "in_1m": 0.1,
      "out_1m": 0.6,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 3,
+     "in_max": 0.4
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 0.2,
      "out_1m": 1.2,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 0.2,
      "out_1m": 1.2,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 0.2,
-     "out_1m": 1.2,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 0.4,
-     "out_1m": 2.4,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -13933,25 +14456,16 @@
      "name": "OpenAI",
      "in_1m": 0.1,
      "out_1m": 0.6,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 3,
+     "in_max": 0.4
     },
     {
      "name": "Azure",
      "in_1m": 0.2,
      "out_1m": 1.2,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 0.2,
-     "out_1m": 1.2,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 0.4,
-     "out_1m": 2.4,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -13993,7 +14507,8 @@
      "name": "OpenAI",
      "in_1m": 0.1,
      "out_1m": 0.6,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -14043,7 +14558,8 @@
      "name": "OpenAI",
      "in_1m": 0.1,
      "out_1m": 0.6,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -14093,31 +14609,23 @@
      "name": "OpenAI",
      "in_1m": 2.5,
      "out_1m": 15.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 3,
+     "in_max": 10.0
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 5.0,
      "out_1m": 30.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 5.0,
      "out_1m": 30.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 5.0,
-     "out_1m": 30.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 10.0,
-     "out_1m": 60.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -14159,25 +14667,16 @@
      "name": "OpenAI",
      "in_1m": 2.5,
      "out_1m": 15.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 3,
+     "in_max": 10.0
     },
     {
      "name": "Azure",
      "in_1m": 5.0,
      "out_1m": 30.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 5.0,
-     "out_1m": 30.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 10.0,
-     "out_1m": 60.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -14219,7 +14718,8 @@
      "name": "OpenAI",
      "in_1m": 2.5,
      "out_1m": 15.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -14269,7 +14769,8 @@
      "name": "OpenAI",
      "in_1m": 2.5,
      "out_1m": 15.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -14319,25 +14820,16 @@
      "name": "OpenAI",
      "in_1m": 1.0,
      "out_1m": 6.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 3,
+     "in_max": 4.0
     },
     {
      "name": "Azure",
      "in_1m": 2.0,
      "out_1m": 12.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 2.0,
-     "out_1m": 12.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 4.0,
-     "out_1m": 24.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -14379,25 +14871,16 @@
      "name": "OpenAI",
      "in_1m": 1.0,
      "out_1m": 6.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 3,
+     "in_max": 4.0
     },
     {
      "name": "Azure",
      "in_1m": 2.0,
      "out_1m": 12.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 2.0,
-     "out_1m": 12.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 4.0,
-     "out_1m": 24.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -14439,7 +14922,8 @@
      "name": "OpenAI",
      "in_1m": 1.0,
      "out_1m": 6.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -14489,7 +14973,8 @@
      "name": "OpenAI",
      "in_1m": 1.0,
      "out_1m": 6.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -14539,37 +15024,23 @@
      "name": "OpenAI",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 4,
+     "in_max": 60.0
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 10.0,
      "out_1m": 50.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 10.0,
      "out_1m": 50.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 10.0,
-     "out_1m": 50.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 20.0,
-     "out_1m": 100.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 60.0,
-     "out_1m": 300.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -14611,31 +15082,16 @@
      "name": "OpenAI",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 4,
+     "in_max": 60.0
     },
     {
      "name": "Azure",
      "in_1m": 10.0,
      "out_1m": 50.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 10.0,
-     "out_1m": 50.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 20.0,
-     "out_1m": 100.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 60.0,
-     "out_1m": 300.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -14677,7 +15133,8 @@
      "name": "OpenAI",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -14727,7 +15184,8 @@
      "name": "OpenAI",
      "in_1m": 5.0,
      "out_1m": 25.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -14777,37 +15235,30 @@
      "name": "OpenAI",
      "in_1m": 0.05,
      "out_1m": 0.25,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 3,
+     "in_max": 0.2
     },
     {
      "name": "Google",
      "in_1m": 0.1,
      "out_1m": 0.5,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 0.1,
      "out_1m": 0.5,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 0.1,
-     "out_1m": 0.5,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 0.1,
      "out_1m": 0.5,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 0.2,
-     "out_1m": 1.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -14849,25 +15300,16 @@
      "name": "OpenAI",
      "in_1m": 0.05,
      "out_1m": 0.25,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 0.1,
-     "out_1m": 0.5,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 3,
+     "in_max": 0.2
     },
     {
      "name": "Azure",
      "in_1m": 0.1,
      "out_1m": 0.5,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 0.2,
-     "out_1m": 1.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -14909,7 +15351,8 @@
      "name": "OpenAI",
      "in_1m": 0.05,
      "out_1m": 0.25,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -14959,7 +15402,8 @@
      "name": "OpenAI",
      "in_1m": 0.05,
      "out_1m": 0.25,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -15009,31 +15453,23 @@
      "name": "OpenAI",
      "in_1m": 1.0,
      "out_1m": 5.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 3,
+     "in_max": 4.0
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 2.0,
-     "out_1m": 10.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 4.0,
-     "out_1m": 20.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -15075,25 +15511,16 @@
      "name": "OpenAI",
      "in_1m": 1.0,
      "out_1m": 5.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 2.0,
-     "out_1m": 10.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 3,
+     "in_max": 4.0
     },
     {
      "name": "Azure",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 4.0,
-     "out_1m": 20.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -15135,7 +15562,8 @@
      "name": "OpenAI",
      "in_1m": 1.0,
      "out_1m": 5.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -15185,7 +15613,8 @@
      "name": "OpenAI",
      "in_1m": 1.0,
      "out_1m": 5.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -15235,37 +15664,23 @@
      "name": "OpenAI",
      "in_1m": 1.0,
      "out_1m": 5.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 4,
+     "in_max": 12.0
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 2.0,
-     "out_1m": 10.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 4.0,
-     "out_1m": 20.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 12.0,
-     "out_1m": 60.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -15307,31 +15722,16 @@
      "name": "OpenAI",
      "in_1m": 1.0,
      "out_1m": 5.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 4,
+     "in_max": 12.0
     },
     {
      "name": "Azure",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 2.0,
-     "out_1m": 10.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 4.0,
-     "out_1m": 20.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 12.0,
-     "out_1m": 60.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -15373,7 +15773,8 @@
      "name": "OpenAI",
      "in_1m": 1.0,
      "out_1m": 5.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -15423,7 +15824,8 @@
      "name": "OpenAI",
      "in_1m": 1.0,
      "out_1m": 5.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -15473,31 +15875,23 @@
      "name": "OpenAI",
      "in_1m": 0.5,
      "out_1m": 2.5,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 3,
+     "in_max": 2.0
     },
     {
      "name": "Google",
      "in_1m": 1.0,
      "out_1m": 5.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 1.0,
      "out_1m": 5.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 1.0,
-     "out_1m": 5.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 2.0,
-     "out_1m": 10.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -15539,25 +15933,16 @@
      "name": "OpenAI",
      "in_1m": 0.5,
      "out_1m": 2.5,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 3,
+     "in_max": 2.0
     },
     {
      "name": "Azure",
      "in_1m": 1.0,
      "out_1m": 5.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 1.0,
-     "out_1m": 5.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 2.0,
-     "out_1m": 10.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -15599,7 +15984,8 @@
      "name": "OpenAI",
      "in_1m": 0.5,
      "out_1m": 2.5,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -15649,7 +16035,8 @@
      "name": "OpenAI",
      "in_1m": 0.5,
      "out_1m": 2.5,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -15699,37 +16086,30 @@
      "name": "Google",
      "in_1m": 8.0,
      "out_1m": 40.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     },
     {
      "name": "OpenAI",
      "in_1m": 8.0,
      "out_1m": 40.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 3,
+     "in_max": 24.0
     },
     {
      "name": "Azure",
      "in_1m": 8.0,
      "out_1m": 40.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 8.0,
      "out_1m": 40.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 16.0,
-     "out_1m": 80.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 24.0,
-     "out_1m": 120.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -15771,25 +16151,16 @@
      "name": "OpenAI",
      "in_1m": 8.0,
      "out_1m": 40.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 3,
+     "in_max": 24.0
     },
     {
      "name": "Azure",
      "in_1m": 8.0,
      "out_1m": 40.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 16.0,
-     "out_1m": 80.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 24.0,
-     "out_1m": 120.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -15831,7 +16202,8 @@
      "name": "OpenAI",
      "in_1m": 4.0,
      "out_1m": 20.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -15881,7 +16253,8 @@
      "name": "OpenAI",
      "in_1m": 4.0,
      "out_1m": 20.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -15963,37 +16336,30 @@
      "name": "Google",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     },
     {
      "name": "OpenAI",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 3,
+     "in_max": 6.0
     },
     {
      "name": "Azure",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 4.0,
-     "out_1m": 20.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 6.0,
-     "out_1m": 30.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -16035,25 +16401,16 @@
      "name": "OpenAI",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 3,
+     "in_max": 6.0
     },
     {
      "name": "Azure",
      "in_1m": 2.0,
      "out_1m": 10.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 4.0,
-     "out_1m": 20.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 6.0,
-     "out_1m": 30.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -16095,7 +16452,8 @@
      "name": "OpenAI",
      "in_1m": 1.0,
      "out_1m": 5.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -16145,7 +16503,8 @@
      "name": "OpenAI",
      "in_1m": 1.0,
      "out_1m": 5.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -16196,31 +16555,30 @@
      "name": "Google",
      "in_1m": 8.0,
      "out_1m": 40.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 8.0,
      "out_1m": 40.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     },
     {
      "name": "Azure",
      "in_1m": 8.0,
      "out_1m": 40.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     },
     {
      "name": "OpenAI",
      "in_1m": 8.0,
      "out_1m": 40.0,
-     "ctx": 1050000
-    },
-    {
-     "name": "OpenAI",
-     "in_1m": 16.0,
-     "out_1m": 80.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 2,
+     "in_max": 16.0
     }
    ]
   },
@@ -16271,7 +16629,8 @@
      "name": "OpenAI",
      "in_1m": 4.0,
      "out_1m": 20.0,
-     "ctx": 1050000
+     "ctx": 1050000,
+     "n": 1
     }
    ]
   },
@@ -16321,7 +16680,8 @@
      "name": "OpenAI",
      "in_1m": 2.5,
      "out_1m": 10.0,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -16371,7 +16731,8 @@
      "name": "OpenAI",
      "in_1m": 0.6,
      "out_1m": 2.4,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -16413,7 +16774,8 @@
      "name": "OpenAI",
      "in_1m": 5.0,
      "out_1m": 30.0,
-     "ctx": 400000
+     "ctx": 400000,
+     "n": 1
     }
    ]
   },
@@ -16453,64 +16815,117 @@
      "name": "Near AI",
      "in_1m": 0.03,
      "out_1m": 0.15,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "CoreWeave",
      "in_1m": 0.03,
      "out_1m": 0.17,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "AkashML",
      "in_1m": 0.03,
      "out_1m": 0.187,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.037,
      "out_1m": 0.17,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "Crusoe",
      "in_1m": 0.05,
      "out_1m": 0.25,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "DigitalOcean",
      "in_1m": 0.06,
      "out_1m": 0.42,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     },
     {
      "name": "Google",
      "in_1m": 0.09,
      "out_1m": 0.36,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "Parasail",
      "in_1m": 0.1,
      "out_1m": 0.75,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 2,
+     "in_max": 0.15
     },
     {
      "name": "PrimeIntellect",
      "in_1m": 0.105,
      "out_1m": 0.225,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "Chutes",
      "in_1m": 0.12,
      "out_1m": 0.5,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
+    },
+    {
+     "name": "BaseTen",
+     "in_1m": 0.13,
+     "out_1m": 0.65,
+     "ctx": 128072,
+     "n": 2
+    },
+    {
+     "name": "SambaNova",
+     "in_1m": 0.14,
+     "out_1m": 0.95,
+     "ctx": 131072,
+     "n": 1
+    },
+    {
+     "name": "Amazon Bedrock",
+     "in_1m": 0.15,
+     "out_1m": 0.6,
+     "ctx": 131072,
+     "n": 2,
+     "in_max": 0.18
+    },
+    {
+     "name": "SiliconFlow",
+     "in_1m": 0.15,
+     "out_1m": 0.6,
+     "ctx": 131072,
+     "n": 1
+    },
+    {
+     "name": "Groq",
+     "in_1m": 0.33,
+     "out_1m": 0.71,
+     "ctx": 131072,
+     "n": 1
+    },
+    {
+     "name": "Cerebras",
+     "in_1m": 0.35,
+     "out_1m": 0.75,
+     "ctx": 131072,
+     "n": 1
     }
-   ],
-   "eps_n": 19
+   ]
   },
   {
    "id": "openai/gpt-oss-120b:batch",
@@ -16548,7 +16963,8 @@
      "name": "DeepInfra",
      "in_1m": 0.0296,
      "out_1m": 0.136,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -16588,7 +17004,8 @@
      "name": "Chutes",
      "in_1m": 0.12,
      "out_1m": 0.5,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -16628,64 +17045,68 @@
      "name": "Darkbloom",
      "in_1m": 0.017,
      "out_1m": 0.085,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "AkashML",
      "in_1m": 0.018,
      "out_1m": 0.09,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.024,
      "out_1m": 0.112,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 2,
+     "in_max": 0.03
     },
     {
      "name": "CoreWeave",
      "in_1m": 0.03,
      "out_1m": 0.13,
-     "ctx": 131072
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.03,
-     "out_1m": 0.14,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "Parasail",
      "in_1m": 0.03,
      "out_1m": 0.15,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "SiliconFlow",
      "in_1m": 0.04,
      "out_1m": 0.18,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 0.07,
      "out_1m": 0.3,
-     "ctx": 131072
-    },
-    {
-     "name": "Amazon Bedrock",
-     "in_1m": 0.08,
-     "out_1m": 0.35,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 2,
+     "in_max": 0.08
     },
     {
      "name": "Groq",
      "in_1m": 0.17,
      "out_1m": 0.36,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
+    },
+    {
+     "name": "PrimeIntellect",
+     "in_1m": 0.2,
+     "out_1m": 0.3,
+     "ctx": 131072,
+     "n": 1
     }
-   ],
-   "eps_n": 11
+   ]
   },
   {
    "id": "openai/gpt-oss-20b:batch",
@@ -16723,7 +17144,8 @@
      "name": "DeepInfra",
      "in_1m": 0.024,
      "out_1m": 0.112,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -16763,13 +17185,15 @@
      "name": "Amazon Bedrock",
      "in_1m": 0.07,
      "out_1m": 0.2,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "Groq",
      "in_1m": 0.17,
      "out_1m": 0.36,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -16843,7 +17267,8 @@
      "name": "Particle AI",
      "in_1m": 0.07,
      "out_1m": 0.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -16884,7 +17309,8 @@
      "name": "Particle AI",
      "in_1m": 0.0,
      "out_1m": 0.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -16926,7 +17352,8 @@
      "name": "Perceptron",
      "in_1m": 0.15,
      "out_1m": 1.5,
-     "ctx": 32768
+     "ctx": 32768,
+     "n": 1
     }
    ]
   },
@@ -16969,7 +17396,8 @@
      "name": "Perceptron",
      "in_1m": 0.15,
      "out_1m": 1.5,
-     "ctx": 36864
+     "ctx": 36864,
+     "n": 1
     }
    ]
   },
@@ -17010,7 +17438,8 @@
      "name": "Perplexity",
      "in_1m": 1.0,
      "out_1m": 1.0,
-     "ctx": 127072
+     "ctx": 127072,
+     "n": 1
     }
    ]
   },
@@ -17050,7 +17479,8 @@
      "name": "Perplexity",
      "in_1m": 2.0,
      "out_1m": 8.0,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -17091,7 +17521,8 @@
      "name": "Perplexity",
      "in_1m": 3.0,
      "out_1m": 15.0,
-     "ctx": 200000
+     "ctx": 200000,
+     "n": 1
     }
    ]
   },
@@ -17132,7 +17563,8 @@
      "name": "Perplexity",
      "in_1m": 3.0,
      "out_1m": 15.0,
-     "ctx": 200000
+     "ctx": 200000,
+     "n": 1
     }
    ]
   },
@@ -17173,7 +17605,8 @@
      "name": "Perplexity",
      "in_1m": 2.0,
      "out_1m": 8.0,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -17213,7 +17646,8 @@
      "name": "PrimeIntellect",
      "in_1m": 0.1,
      "out_1m": 0.4,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -17253,7 +17687,8 @@
      "name": "PrimeIntellect",
      "in_1m": 0.0,
      "out_1m": 0.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -17294,7 +17729,8 @@
      "name": "Darkbloom",
      "in_1m": 0.075,
      "out_1m": 0.5,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -17335,7 +17771,8 @@
      "name": "Darkbloom",
      "in_1m": 0.08,
      "out_1m": 0.13,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -17375,13 +17812,9 @@
      "name": "DeepInfra",
      "in_1m": 0.288,
      "out_1m": 0.32,
-     "ctx": 32768
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.36,
-     "out_1m": 0.4,
-     "ctx": 32768
+     "ctx": 32768,
+     "n": 2,
+     "in_max": 0.36
     }
    ]
   },
@@ -17421,7 +17854,8 @@
      "name": "Cloudflare",
      "in_1m": 0.66,
      "out_1m": 1.0,
-     "ctx": 32768
+     "ctx": 32768,
+     "n": 1
     }
    ]
   },
@@ -17461,7 +17895,8 @@
      "name": "Alibaba",
      "in_1m": 0.26,
      "out_1m": 0.78,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -17502,7 +17937,8 @@
      "name": "Parasail",
      "in_1m": 0.8,
      "out_1m": 1.0,
-     "ctx": 128000
+     "ctx": 128000,
+     "n": 1
     }
    ]
   },
@@ -17542,25 +17978,16 @@
      "name": "DeepInfra",
      "in_1m": 0.096,
      "out_1m": 0.192,
-     "ctx": 40960
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.12,
-     "out_1m": 0.24,
-     "ctx": 40960
+     "ctx": 40960,
+     "n": 3,
+     "in_max": 0.18
     },
     {
      "name": "NextBit",
      "in_1m": 0.17,
      "out_1m": 0.34,
-     "ctx": 40960
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.18,
-     "out_1m": 0.36,
-     "ctx": 40960
+     "ctx": 40960,
+     "n": 1
     }
    ]
   },
@@ -17600,25 +18027,16 @@
      "name": "DeepInfra",
      "in_1m": 0.072,
      "out_1m": 0.44,
-     "ctx": 262144
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.09,
-     "out_1m": 0.55,
-     "ctx": 262144
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.135,
-     "out_1m": 0.825,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 3,
+     "in_max": 0.135
     },
     {
      "name": "Parasail",
      "in_1m": 0.14,
      "out_1m": 0.8,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -17658,19 +18076,9 @@
      "name": "DeepInfra",
      "in_1m": 0.096,
      "out_1m": 0.4,
-     "ctx": 40960
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.12,
-     "out_1m": 0.5,
-     "ctx": 40960
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.18,
-     "out_1m": 0.75,
-     "ctx": 40960
+     "ctx": 40960,
+     "n": 3,
+     "in_max": 0.18
     }
    ]
   },
@@ -17710,13 +18118,15 @@
      "name": "SiliconFlow",
      "in_1m": 0.09,
      "out_1m": 0.3,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Chutes",
      "in_1m": 0.1,
      "out_1m": 0.32,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -17756,7 +18166,8 @@
      "name": "Chutes",
      "in_1m": 0.1,
      "out_1m": 0.32,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -17796,31 +18207,23 @@
      "name": "DeepInfra",
      "in_1m": 0.064,
      "out_1m": 0.224,
-     "ctx": 40960
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.08,
-     "out_1m": 0.28,
-     "ctx": 40960
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.12,
-     "out_1m": 0.42,
-     "ctx": 40960
+     "ctx": 40960,
+     "n": 3,
+     "in_max": 0.12
     },
     {
      "name": "Tenstorrent",
      "in_1m": 0.14,
      "out_1m": 0.4,
-     "ctx": 20000
+     "ctx": 20000,
+     "n": 1
     },
     {
      "name": "SiliconFlow",
      "in_1m": 0.14,
      "out_1m": 0.57,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -17860,7 +18263,8 @@
      "name": "DeepInfra",
      "in_1m": 0.3,
      "out_1m": 1.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -17900,13 +18304,15 @@
      "name": "SiliconFlow",
      "in_1m": 0.07,
      "out_1m": 0.28,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 0.15,
      "out_1m": 0.6,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -17946,7 +18352,8 @@
      "name": "Alibaba",
      "in_1m": 0.195,
      "out_1m": 0.975,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -17986,13 +18393,15 @@
      "name": "Chutes",
      "in_1m": 0.11,
      "out_1m": 0.8,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Parasail",
      "in_1m": 0.12,
      "out_1m": 0.8,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -18032,7 +18441,8 @@
      "name": "Chutes",
      "in_1m": 0.11,
      "out_1m": 0.8,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -18072,25 +18482,16 @@
      "name": "DeepInfra",
      "in_1m": 0.072,
      "out_1m": 0.88,
-     "ctx": 262144
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.09,
-     "out_1m": 1.1,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 3,
+     "in_max": 0.135
     },
     {
      "name": "Parasail",
      "in_1m": 0.1,
      "out_1m": 1.1,
-     "ctx": 262144
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.135,
-     "out_1m": 1.65,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -18131,13 +18532,15 @@
      "name": "DeepInfra",
      "in_1m": 0.2,
      "out_1m": 0.88,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Parasail",
      "in_1m": 0.21,
      "out_1m": 1.9,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -18178,19 +18581,22 @@
      "name": "DeepInfra",
      "in_1m": 0.15,
      "out_1m": 0.6,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Chutes",
      "in_1m": 0.17,
      "out_1m": 0.65,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "SiliconFlow",
      "in_1m": 0.29,
      "out_1m": 1.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -18231,7 +18637,8 @@
      "name": "Chutes",
      "in_1m": 0.17,
      "out_1m": 0.65,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -18272,7 +18679,8 @@
      "name": "Parasail",
      "in_1m": 0.25,
      "out_1m": 0.75,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -18314,7 +18722,8 @@
      "name": "Alibaba",
      "in_1m": 0.26,
      "out_1m": 2.08,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -18356,37 +18765,30 @@
      "name": "Alibaba",
      "in_1m": 0.195,
      "out_1m": 1.56,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.208,
      "out_1m": 2.08,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 3,
+     "in_max": 0.39
     },
     {
      "name": "Chutes",
      "in_1m": 0.225,
      "out_1m": 1.88,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "SiliconFlow",
      "in_1m": 0.25,
      "out_1m": 2.0,
-     "ctx": 262144
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.26,
-     "out_1m": 2.6,
-     "ctx": 262144
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.39,
-     "out_1m": 3.9,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -18428,7 +18830,8 @@
      "name": "Chutes",
      "in_1m": 0.225,
      "out_1m": 1.88,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -18470,43 +18873,37 @@
      "name": "Darkbloom",
      "in_1m": 0.065,
      "out_1m": 0.75,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.112,
      "out_1m": 0.8,
-     "ctx": 262144
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.14,
-     "out_1m": 1.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 3,
+     "in_max": 0.21
     },
     {
      "name": "Parasail",
      "in_1m": 0.15,
      "out_1m": 1.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Alibaba",
      "in_1m": 0.1625,
      "out_1m": 1.3,
-     "ctx": 262144
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.21,
-     "out_1m": 1.5,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "SiliconFlow",
      "in_1m": 0.24,
      "out_1m": 1.8,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -18548,37 +18945,30 @@
      "name": "DeepInfra",
      "in_1m": 0.36,
      "out_1m": 2.4,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 3,
+     "in_max": 0.675
     },
     {
      "name": "Alibaba",
      "in_1m": 0.39,
      "out_1m": 2.34,
-     "ctx": 262144
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.45,
-     "out_1m": 3.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Parasail",
      "in_1m": 0.5,
      "out_1m": 3.6,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "StreamLake",
      "in_1m": 0.6,
      "out_1m": 3.6,
-     "ctx": 256000
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.675,
-     "out_1m": 4.5,
-     "ctx": 262144
+     "ctx": 256000,
+     "n": 1
     }
    ]
   },
@@ -18620,61 +19010,45 @@
      "name": "PrimeIntellect",
      "in_1m": 0.0425,
      "out_1m": 0.0625,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 3,
+     "in_max": 0.17
     },
     {
      "name": "Darkbloom",
      "in_1m": 0.07644,
      "out_1m": 0.11172,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.08,
      "out_1m": 0.12,
-     "ctx": 262144
-    },
-    {
-     "name": "PrimeIntellect",
-     "in_1m": 0.085,
-     "out_1m": 0.125,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 3,
+     "in_max": 0.15
     },
     {
      "name": "SiliconFlow",
      "in_1m": 0.1,
      "out_1m": 0.15,
-     "ctx": 262144
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.1,
-     "out_1m": 0.15,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Parasail",
      "in_1m": 0.1,
      "out_1m": 0.25,
-     "ctx": 262144
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.15,
-     "out_1m": 0.225,
-     "ctx": 262144
-    },
-    {
-     "name": "PrimeIntellect",
-     "in_1m": 0.17,
-     "out_1m": 0.25,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Together",
      "in_1m": 0.17,
      "out_1m": 0.25,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -18716,7 +19090,8 @@
      "name": "Alibaba",
      "in_1m": 0.065,
      "out_1m": 0.26,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -18758,7 +19133,8 @@
      "name": "Alibaba",
      "in_1m": 0.26,
      "out_1m": 1.56,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -18800,7 +19176,8 @@
      "name": "Alibaba",
      "in_1m": 0.3,
      "out_1m": 1.8,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -18842,43 +19219,37 @@
      "name": "DeepInfra",
      "in_1m": 0.256,
      "out_1m": 2.56,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 3,
+     "in_max": 0.48
     },
     {
      "name": "SiliconFlow",
      "in_1m": 0.3,
      "out_1m": 3.2,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Chutes",
      "in_1m": 0.31,
      "out_1m": 3.04,
-     "ctx": 262144
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.32,
-     "out_1m": 3.2,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Alibaba",
      "in_1m": 0.45,
      "out_1m": 2.7,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Reka",
      "in_1m": 0.45,
      "out_1m": 3.2,
-     "ctx": 262144
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.48,
-     "out_1m": 4.8,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -18920,7 +19291,8 @@
      "name": "Chutes",
      "in_1m": 0.31,
      "out_1m": 3.04,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -18962,64 +19334,61 @@
      "name": "Darkbloom",
      "in_1m": 0.05,
      "out_1m": 0.7,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "PrimeIntellect",
      "in_1m": 0.06,
      "out_1m": 0.45,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 3,
+     "in_max": 0.24
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.08,
      "out_1m": 0.76,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 3,
+     "in_max": 0.15
     },
     {
      "name": "Ambient",
      "in_1m": 0.1,
      "out_1m": 0.88,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "CoreWeave",
      "in_1m": 0.1,
      "out_1m": 0.89,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "AkashML",
      "in_1m": 0.1,
      "out_1m": 0.9,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Parasail",
      "in_1m": 0.1,
      "out_1m": 0.9,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
-     "name": "DeepInfra",
-     "in_1m": 0.1,
-     "out_1m": 0.95,
-     "ctx": 262144
-    },
-    {
-     "name": "PrimeIntellect",
-     "in_1m": 0.12,
-     "out_1m": 0.9,
-     "ctx": 262144
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.15,
-     "out_1m": 1.425,
-     "ctx": 262144
+     "name": "SiliconFlow",
+     "in_1m": 0.24,
+     "out_1m": 1.8,
+     "ctx": 262144,
+     "n": 1
     }
-   ],
-   "eps_n": 12
+   ]
   },
   {
    "id": "qwen/qwen3.6-flash",
@@ -19059,7 +19428,8 @@
      "name": "Alibaba",
      "in_1m": 0.1875,
      "out_1m": 1.125,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -19101,7 +19471,8 @@
      "name": "Alibaba",
      "in_1m": 0.325,
      "out_1m": 1.95,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -19143,7 +19514,8 @@
      "name": "Alibaba",
      "in_1m": 0.03,
      "out_1m": 0.13,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -19183,7 +19555,8 @@
      "name": "Alibaba",
      "in_1m": 1.475,
      "out_1m": 4.425,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -19224,13 +19597,9 @@
      "name": "Alibaba",
      "in_1m": 0.32,
      "out_1m": 1.28,
-     "ctx": 1000000
-    },
-    {
-     "name": "Alibaba",
-     "in_1m": 0.4,
-     "out_1m": 1.6,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 2,
+     "in_max": 0.4
     }
    ]
   },
@@ -19271,7 +19640,8 @@
      "name": "Alibaba",
      "in_1m": 0.23,
      "out_1m": 0.92,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -19311,19 +19681,22 @@
      "name": "Modal",
      "in_1m": 2.0,
      "out_1m": 6.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Fireworks",
      "in_1m": 2.0,
      "out_1m": 6.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Alibaba",
      "in_1m": 2.0,
      "out_1m": 6.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -19365,64 +19738,165 @@
      "name": "PrimeIntellect",
      "in_1m": 0.026,
      "out_1m": 0.844,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 3,
+     "in_max": 0.45
     },
     {
      "name": "Darkbloom",
      "in_1m": 0.035,
      "out_1m": 1.5,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Near AI",
      "in_1m": 0.04,
      "out_1m": 1.35,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Modal",
      "in_1m": 0.04,
      "out_1m": 2.3,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Wafer",
      "in_1m": 0.06,
      "out_1m": 1.96,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Chutes",
      "in_1m": 0.075,
      "out_1m": 1.56,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "River",
      "in_1m": 0.1,
      "out_1m": 2.0,
-     "ctx": 262144
-    },
-    {
-     "name": "PrimeIntellect",
-     "in_1m": 0.104,
-     "out_1m": 0.953,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Tenstorrent",
      "in_1m": 0.13,
      "out_1m": 1.4,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Inferact vLLM",
      "in_1m": 0.14,
      "out_1m": 1.6,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "DeepInfra",
+     "in_1m": 0.15,
+     "out_1m": 1.875,
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "StreamLake",
+     "in_1m": 0.175,
+     "out_1m": 1.05,
+     "ctx": 1024000,
+     "n": 1
+    },
+    {
+     "name": "Doubleword",
+     "in_1m": 0.18,
+     "out_1m": 1.8,
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "Inworld",
+     "in_1m": 0.2,
+     "out_1m": 1.1,
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "CoreWeave",
+     "in_1m": 0.2,
+     "out_1m": 1.25,
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "ModelRun",
+     "in_1m": 0.2,
+     "out_1m": 1.45,
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "Reka",
+     "in_1m": 0.2,
+     "out_1m": 1.5,
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "AkashML",
+     "in_1m": 0.225,
+     "out_1m": 1.98,
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "Parasail",
+     "in_1m": 0.24,
+     "out_1m": 2.2,
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "Crusoe",
+     "in_1m": 0.25,
+     "out_1m": 2.0,
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "SiliconFlow",
+     "in_1m": 0.425,
+     "out_1m": 2.55,
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "Alibaba",
+     "in_1m": 0.425,
+     "out_1m": 2.55,
+     "ctx": 1000000,
+     "n": 1
+    },
+    {
+     "name": "Cloudflare",
+     "in_1m": 0.45,
+     "out_1m": 3.2,
+     "ctx": 262144,
+     "n": 1
+    },
+    {
+     "name": "Cerebras",
+     "in_1m": 0.99,
+     "out_1m": 1.49,
+     "ctx": 65536,
+     "n": 1
     }
-   ],
-   "eps_n": 25
+   ]
   },
   {
    "id": "qwen/qwen3.8-27b:batch",
@@ -19462,7 +19936,8 @@
      "name": "DeepInfra",
      "in_1m": 0.16,
      "out_1m": 2.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -19504,13 +19979,15 @@
      "name": "Cohere",
      "in_1m": 0.04,
      "out_1m": 1.25,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Chutes",
      "in_1m": 0.075,
      "out_1m": 1.56,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -19552,13 +20029,8 @@
      "name": "Alibaba",
      "in_1m": 0.15,
      "out_1m": 0.47,
-     "ctx": 1000000
-    },
-    {
-     "name": "Alibaba",
-     "in_1m": 0.15,
-     "out_1m": 0.47,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 2
     }
    ]
   },
@@ -19600,13 +20072,8 @@
      "name": "Alibaba",
      "in_1m": 2.0,
      "out_1m": 6.0,
-     "ctx": 1000000
-    },
-    {
-     "name": "Alibaba",
-     "in_1m": 2.0,
-     "out_1m": 6.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 2
     }
    ]
   },
@@ -19648,7 +20115,8 @@
      "name": "Alibaba",
      "in_1m": 1.15,
      "out_1m": 3.45,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -19690,7 +20158,8 @@
      "name": "Alibaba",
      "in_1m": 4.0,
      "out_1m": 12.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -19733,7 +20202,8 @@
      "name": "Alibaba",
      "in_1m": 0.15,
      "out_1m": 0.47,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -19775,64 +20245,109 @@
      "name": "Venice",
      "in_1m": 0.02,
      "out_1m": 0.15,
-     "ctx": 500000
+     "ctx": 500000,
+     "n": 1
     },
     {
      "name": "Darkbloom",
      "in_1m": 0.024,
      "out_1m": 0.144,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Wafer",
      "in_1m": 0.03,
      "out_1m": 0.18,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "PrimeIntellect",
      "in_1m": 0.03,
      "out_1m": 0.18,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 0.12
     },
     {
      "name": "Pearl Research",
      "in_1m": 0.04,
      "out_1m": 0.3,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Featherless",
      "in_1m": 0.045,
      "out_1m": 0.27,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.048,
      "out_1m": 0.288,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Io Net",
      "in_1m": 0.06,
      "out_1m": 0.1,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "NextBit",
      "in_1m": 0.06,
      "out_1m": 0.35,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "CoreWeave",
      "in_1m": 0.06,
      "out_1m": 0.36,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Modal",
+     "in_1m": 0.06,
+     "out_1m": 0.36,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Morph",
+     "in_1m": 0.06,
+     "out_1m": 0.36,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "AkashML",
+     "in_1m": 0.06,
+     "out_1m": 0.36,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Alibaba",
+     "in_1m": 0.06,
+     "out_1m": 0.36,
+     "ctx": 1000000,
+     "n": 1
+    },
+    {
+     "name": "Chutes",
+     "in_1m": 0.06,
+     "out_1m": 0.37,
+     "ctx": 1048576,
+     "n": 1
     }
-   ],
-   "eps_n": 17
+   ]
   },
   {
    "id": "qwen/qwen4-35b-a3b:batch",
@@ -19872,7 +20387,8 @@
      "name": "Morph",
      "in_1m": 0.03,
      "out_1m": 0.18,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -19914,13 +20430,15 @@
      "name": "Cohere",
      "in_1m": 0.029,
      "out_1m": 0.175,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Chutes",
      "in_1m": 0.06,
      "out_1m": 0.37,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -19962,13 +20480,8 @@
      "name": "Alibaba",
      "in_1m": 1.425,
      "out_1m": 4.275,
-     "ctx": 1000000
-    },
-    {
-     "name": "Alibaba",
-     "in_1m": 1.425,
-     "out_1m": 4.275,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 2
     }
    ]
   },
@@ -20009,7 +20522,8 @@
      "name": "DeepInfra",
      "in_1m": 0.2,
      "out_1m": 2.5,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -20049,7 +20563,8 @@
      "name": "Recursive",
      "in_1m": 0.0,
      "out_1m": 0.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -20089,25 +20604,29 @@
      "name": "Reflection",
      "in_1m": 0.125,
      "out_1m": 0.4,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "CoreWeave",
      "in_1m": 0.26,
      "out_1m": 1.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "DigitalOcean",
      "in_1m": 0.4,
      "out_1m": 1.2,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "BaseTen",
      "in_1m": 0.4,
      "out_1m": 1.2,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -20149,7 +20668,8 @@
      "name": "Reka",
      "in_1m": 0.1,
      "out_1m": 0.1,
-     "ctx": 16384
+     "ctx": 16384,
+     "n": 1
     }
    ]
   },
@@ -20189,7 +20709,8 @@
      "name": "Reka",
      "in_1m": 0.1,
      "out_1m": 0.2,
-     "ctx": 65536
+     "ctx": 65536,
+     "n": 1
     }
    ]
   },
@@ -20229,7 +20750,8 @@
      "name": "Relace",
      "in_1m": 0.85,
      "out_1m": 1.25,
-     "ctx": 256000
+     "ctx": 256000,
+     "n": 1
     }
    ]
   },
@@ -20269,7 +20791,8 @@
      "name": "Relace",
      "in_1m": 1.0,
      "out_1m": 3.0,
-     "ctx": 256000
+     "ctx": 256000,
+     "n": 1
     }
    ]
   },
@@ -20309,7 +20832,8 @@
      "name": "Together",
      "in_1m": 0.2,
      "out_1m": 0.6,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -20351,7 +20875,8 @@
      "name": "Sakana AI",
      "in_1m": 2.0,
      "out_1m": 6.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -20392,7 +20917,8 @@
      "name": "Sakana AI",
      "in_1m": 5.0,
      "out_1m": 30.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -20434,7 +20960,8 @@
      "name": "Sakana AI",
      "in_1m": 5.0,
      "out_1m": 30.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -20476,7 +21003,8 @@
      "name": "Sakana AI",
      "in_1m": 1.9,
      "out_1m": 6.0,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -20516,7 +21044,8 @@
      "name": "Parasail",
      "in_1m": 0.04,
      "out_1m": 0.05,
-     "ctx": 8192
+     "ctx": 8192,
+     "n": 1
     }
    ]
   },
@@ -20558,7 +21087,8 @@
      "name": "ScaleDown",
      "in_1m": 0.04,
      "out_1m": 0.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -20600,7 +21130,8 @@
      "name": "ScaleDown",
      "in_1m": 0.04,
      "out_1m": 0.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -20640,7 +21171,8 @@
      "name": "ScaleDown",
      "in_1m": 0.04,
      "out_1m": 0.0,
-     "ctx": 100000
+     "ctx": 100000,
+     "n": 1
     }
    ]
   },
@@ -20680,7 +21212,8 @@
      "name": "ScaleDown",
      "in_1m": 0.0,
      "out_1m": 0.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -20722,7 +21255,8 @@
      "name": "StepFun",
      "in_1m": 0.2,
      "out_1m": 1.15,
-     "ctx": 256000
+     "ctx": 256000,
+     "n": 1
     }
    ]
   },
@@ -20764,13 +21298,15 @@
      "name": "Together",
      "in_1m": 1.0,
      "out_1m": 2.7,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "StepFun",
      "in_1m": 1.0,
      "out_1m": 2.7,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -20812,7 +21348,8 @@
      "name": "Subquadratic",
      "in_1m": 0.05,
      "out_1m": 0.25,
-     "ctx": 4194304
+     "ctx": 4194304,
+     "n": 1
     }
    ]
   },
@@ -20852,7 +21389,8 @@
      "name": "Tencent",
      "in_1m": 0.044,
      "out_1m": 0.177,
-     "ctx": 8192
+     "ctx": 8192,
+     "n": 1
     }
    ]
   },
@@ -20892,7 +21430,8 @@
      "name": "Tencent",
      "in_1m": 0.074,
      "out_1m": 0.295,
-     "ctx": 8192
+     "ctx": 8192,
+     "n": 1
     }
    ]
   },
@@ -20932,7 +21471,8 @@
      "name": "Tencent",
      "in_1m": 0.074,
      "out_1m": 0.295,
-     "ctx": 8192
+     "ctx": 8192,
+     "n": 1
     }
    ]
   },
@@ -20973,25 +21513,29 @@
      "name": "Venice",
      "in_1m": 0.417,
      "out_1m": 1.2505,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Tencent",
      "in_1m": 0.417,
      "out_1m": 1.2505,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.834,
      "out_1m": 2.501,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Together",
      "in_1m": 0.834,
      "out_1m": 2.501,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -21032,31 +21576,30 @@
      "name": "Fireworks",
      "in_1m": 0.035,
      "out_1m": 0.1405,
-     "ctx": 524288
+     "ctx": 524288,
+     "n": 2,
+     "in_max": 0.07
     },
     {
      "name": "Featherless",
      "in_1m": 0.039,
      "out_1m": 0.1435,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "Pearl Research",
      "in_1m": 0.05,
      "out_1m": 0.2,
-     "ctx": 1048576
-    },
-    {
-     "name": "Fireworks",
-     "in_1m": 0.07,
-     "out_1m": 0.281,
-     "ctx": 524288
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.07,
      "out_1m": 0.281,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -21097,31 +21640,36 @@
      "name": "Tencent",
      "in_1m": 0.035,
      "out_1m": 0.1405,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Featherless",
      "in_1m": 0.055,
      "out_1m": 0.165,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.056,
      "out_1m": 0.2248,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "SiliconFlow",
      "in_1m": 0.07,
      "out_1m": 0.281,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Chutes",
      "in_1m": 0.6,
      "out_1m": 2.4,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -21162,7 +21710,8 @@
      "name": "Chutes",
      "in_1m": 0.6,
      "out_1m": 2.4,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -21202,7 +21751,8 @@
      "name": "Parasail",
      "in_1m": 0.3,
      "out_1m": 0.5,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -21242,7 +21792,8 @@
      "name": "Parasail",
      "in_1m": 0.55,
      "out_1m": 0.8,
-     "ctx": 32768
+     "ctx": 32768,
+     "n": 1
     }
    ]
   },
@@ -21282,7 +21833,8 @@
      "name": "Parasail",
      "in_1m": 0.4,
      "out_1m": 0.4,
-     "ctx": 1024000
+     "ctx": 1024000,
+     "n": 1
     }
    ]
   },
@@ -21324,7 +21876,8 @@
      "name": "Modal",
      "in_1m": 1.2,
      "out_1m": 5.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -21365,49 +21918,44 @@
      "name": "Darkbloom",
      "in_1m": 0.02475,
      "out_1m": 0.099,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "PrimeIntellect",
      "in_1m": 0.0375,
      "out_1m": 0.15,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 0.15
     },
     {
      "name": "Chutes",
      "in_1m": 0.06,
      "out_1m": 0.24,
-     "ctx": 262144
-    },
-    {
-     "name": "PrimeIntellect",
-     "in_1m": 0.06,
-     "out_1m": 0.24,
-     "ctx": 1048576
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "NextBit",
      "in_1m": 0.075,
      "out_1m": 0.3,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.075,
      "out_1m": 0.3,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Inferact vLLM",
      "in_1m": 0.15,
      "out_1m": 0.5,
-     "ctx": 1048576
-    },
-    {
-     "name": "PrimeIntellect",
-     "in_1m": 0.15,
-     "out_1m": 0.6,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -21448,7 +21996,8 @@
      "name": "Chutes",
      "in_1m": 0.06,
      "out_1m": 0.24,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     }
    ]
   },
@@ -21489,64 +22038,74 @@
      "name": "PrimeIntellect",
      "in_1m": 0.15,
      "out_1m": 0.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 0.3
     },
     {
      "name": "Cerebras",
      "in_1m": 0.19,
      "out_1m": 1.5,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "CoreWeave",
      "in_1m": 0.3,
      "out_1m": 1.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Reka",
      "in_1m": 0.3,
      "out_1m": 1.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "DigitalOcean",
      "in_1m": 0.3,
      "out_1m": 1.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Fireworks",
      "in_1m": 0.3,
      "out_1m": 1.0,
-     "ctx": 1048576
-    },
-    {
-     "name": "PrimeIntellect",
-     "in_1m": 0.3,
-     "out_1m": 1.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.3,
      "out_1m": 1.0,
-     "ctx": 1048576
-    },
-    {
-     "name": "PrimeIntellect",
-     "in_1m": 0.3,
-     "out_1m": 1.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Modal",
      "in_1m": 0.3,
      "out_1m": 1.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Together",
+     "in_1m": 0.3,
+     "out_1m": 1.0,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Cloudflare",
+     "in_1m": 0.3,
+     "out_1m": 1.0,
+     "ctx": 1048576,
+     "n": 1
     }
-   ],
-   "eps_n": 12
+   ]
   },
   {
    "id": "thinkingmachines/inkling-2-small:tee",
@@ -21585,7 +22144,8 @@
      "name": "Tinfoil",
      "in_1m": 0.3,
      "out_1m": 1.0,
-     "ctx": 524288
+     "ctx": 524288,
+     "n": 1
     }
    ]
   },
@@ -21627,7 +22187,8 @@
      "name": "DeepInfra",
      "in_1m": 0.36,
      "out_1m": 0.96,
-     "ctx": 524288
+     "ctx": 524288,
+     "n": 1
     }
    ]
   },
@@ -21667,7 +22228,8 @@
      "name": "Featherless",
      "in_1m": 1.0,
      "out_1m": 2.625,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -21707,7 +22269,8 @@
      "name": "Upstage",
      "in_1m": 0.03,
      "out_1m": 0.12,
-     "ctx": 524288
+     "ctx": 524288,
+     "n": 1
     }
    ]
   },
@@ -21747,7 +22310,8 @@
      "name": "Upstage",
      "in_1m": 0.09,
      "out_1m": 0.36,
-     "ctx": 524288
+     "ctx": 524288,
+     "n": 1
     }
    ]
   },
@@ -21787,13 +22351,15 @@
      "name": "Upstage",
      "in_1m": 0.15,
      "out_1m": 0.6,
-     "ctx": 524288
+     "ctx": 524288,
+     "n": 1
     },
     {
      "name": "KT",
      "in_1m": 0.3,
      "out_1m": 1.2,
-     "ctx": 524288
+     "ctx": 524288,
+     "n": 1
     }
    ]
   },
@@ -21833,7 +22399,8 @@
      "name": "Amazon Bedrock",
      "in_1m": 0.6,
      "out_1m": 6.0,
-     "ctx": 1040000
+     "ctx": 1040000,
+     "n": 1
     }
    ]
   },
@@ -21875,25 +22442,9 @@
      "name": "xAI",
      "in_1m": 1.25,
      "out_1m": 2.5,
-     "ctx": 2000000
-    },
-    {
-     "name": "xAI",
-     "in_1m": 1.25,
-     "out_1m": 2.5,
-     "ctx": 2000000
-    },
-    {
-     "name": "xAI",
-     "in_1m": 2.5,
-     "out_1m": 5.0,
-     "ctx": 2000000
-    },
-    {
-     "name": "xAI",
-     "in_1m": 2.5,
-     "out_1m": 5.0,
-     "ctx": 2000000
+     "ctx": 2000000,
+     "n": 4,
+     "in_max": 2.5
     }
    ]
   },
@@ -21935,25 +22486,9 @@
      "name": "xAI",
      "in_1m": 1.25,
      "out_1m": 2.5,
-     "ctx": 2000000
-    },
-    {
-     "name": "xAI",
-     "in_1m": 1.25,
-     "out_1m": 2.5,
-     "ctx": 2000000
-    },
-    {
-     "name": "xAI",
-     "in_1m": 2.5,
-     "out_1m": 5.0,
-     "ctx": 2000000
-    },
-    {
-     "name": "xAI",
-     "in_1m": 2.5,
-     "out_1m": 5.0,
-     "ctx": 2000000
+     "ctx": 2000000,
+     "n": 4,
+     "in_max": 2.5
     }
    ]
   },
@@ -21995,25 +22530,9 @@
      "name": "xAI",
      "in_1m": 1.25,
      "out_1m": 2.5,
-     "ctx": 1000000
-    },
-    {
-     "name": "xAI",
-     "in_1m": 1.25,
-     "out_1m": 2.5,
-     "ctx": 1000000
-    },
-    {
-     "name": "xAI",
-     "in_1m": 2.5,
-     "out_1m": 5.0,
-     "ctx": 1000000
-    },
-    {
-     "name": "xAI",
-     "in_1m": 2.5,
-     "out_1m": 5.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 4,
+     "in_max": 2.5
     }
    ]
   },
@@ -22055,7 +22574,8 @@
      "name": "xAI",
      "in_1m": 1.0,
      "out_1m": 2.0,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -22097,25 +22617,9 @@
      "name": "xAI",
      "in_1m": 2.0,
      "out_1m": 6.0,
-     "ctx": 500000
-    },
-    {
-     "name": "xAI",
-     "in_1m": 2.0,
-     "out_1m": 6.0,
-     "ctx": 500000
-    },
-    {
-     "name": "xAI",
-     "in_1m": 4.0,
-     "out_1m": 12.0,
-     "ctx": 500000
-    },
-    {
-     "name": "xAI",
-     "in_1m": 4.0,
-     "out_1m": 12.0,
-     "ctx": 500000
+     "ctx": 500000,
+     "n": 4,
+     "in_max": 4.0
     }
    ]
   },
@@ -22157,25 +22661,9 @@
      "name": "xAI",
      "in_1m": 2.0,
      "out_1m": 6.0,
-     "ctx": 500000
-    },
-    {
-     "name": "xAI",
-     "in_1m": 2.0,
-     "out_1m": 6.0,
-     "ctx": 500000
-    },
-    {
-     "name": "xAI",
-     "in_1m": 4.0,
-     "out_1m": 12.0,
-     "ctx": 500000
-    },
-    {
-     "name": "xAI",
-     "in_1m": 4.0,
-     "out_1m": 12.0,
-     "ctx": 500000
+     "ctx": 500000,
+     "n": 4,
+     "in_max": 4.0
     }
    ]
   },
@@ -22217,7 +22705,8 @@
      "name": "xAI",
      "in_1m": 1.6,
      "out_1m": 4.8,
-     "ctx": 500000
+     "ctx": 500000,
+     "n": 1
     }
    ]
   },
@@ -22259,37 +22748,23 @@
      "name": "Google",
      "in_1m": 2.0,
      "out_1m": 6.0,
-     "ctx": 500000
+     "ctx": 500000,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 2.0,
      "out_1m": 6.0,
-     "ctx": 500000
+     "ctx": 500000,
+     "n": 1
     },
     {
      "name": "xAI",
      "in_1m": 2.0,
      "out_1m": 6.0,
-     "ctx": 500000
-    },
-    {
-     "name": "xAI",
-     "in_1m": 2.0,
-     "out_1m": 6.0,
-     "ctx": 500000
-    },
-    {
-     "name": "xAI",
-     "in_1m": 4.0,
-     "out_1m": 12.0,
-     "ctx": 500000
-    },
-    {
-     "name": "xAI",
-     "in_1m": 4.0,
-     "out_1m": 12.0,
-     "ctx": 500000
+     "ctx": 500000,
+     "n": 4,
+     "in_max": 4.0
     }
    ]
   },
@@ -22331,7 +22806,8 @@
      "name": "xAI",
      "in_1m": 1.6,
      "out_1m": 4.8,
-     "ctx": 500000
+     "ctx": 500000,
+     "n": 1
     }
    ]
   },
@@ -22374,25 +22850,29 @@
      "name": "Venice",
      "in_1m": 0.07,
      "out_1m": 0.14,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.14,
      "out_1m": 0.28,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Xiaomi",
      "in_1m": 0.14,
      "out_1m": 0.28,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Featherless",
      "in_1m": 0.25,
      "out_1m": 0.8,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -22435,7 +22915,8 @@
      "name": "Featherless",
      "in_1m": 0.5,
      "out_1m": 1.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -22478,25 +22959,29 @@
      "name": "Inworld",
      "in_1m": 0.3655,
      "out_1m": 0.7395,
-     "ctx": 524288
+     "ctx": 524288,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.387,
      "out_1m": 0.783,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Xiaomi",
      "in_1m": 0.435,
      "out_1m": 0.87,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "PrimaLabs",
      "in_1m": 0.792,
      "out_1m": 1.584,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -22539,7 +23024,8 @@
      "name": "Xiaomi",
      "in_1m": 4.35,
      "out_1m": 8.7,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -22579,13 +23065,15 @@
      "name": "SiliconFlow",
      "in_1m": 0.14,
      "out_1m": 0.86,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     },
     {
      "name": "Z.AI",
      "in_1m": 0.2,
      "out_1m": 1.1,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -22625,13 +23113,9 @@
      "name": "DeepInfra",
      "in_1m": 0.4,
      "out_1m": 1.6,
-     "ctx": 202752
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.5,
-     "out_1m": 2.0,
-     "ctx": 202752
+     "ctx": 202752,
+     "n": 2,
+     "in_max": 0.5
     }
    ]
   },
@@ -22673,7 +23157,8 @@
      "name": "Z.AI",
      "in_1m": 0.3,
      "out_1m": 0.9,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -22713,13 +23198,9 @@
      "name": "DeepInfra",
      "in_1m": 0.32,
      "out_1m": 1.4,
-     "ctx": 202752
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.4,
-     "out_1m": 1.75,
-     "ctx": 202752
+     "ctx": 202752,
+     "n": 2,
+     "in_max": 0.4
     }
    ]
   },
@@ -22759,7 +23240,8 @@
      "name": "Cloudflare",
      "in_1m": 0.0605,
      "out_1m": 0.4,
-     "ctx": 131072
+     "ctx": 131072,
+     "n": 1
     }
    ]
   },
@@ -22799,25 +23281,29 @@
      "name": "StreamLake",
      "in_1m": 0.6,
      "out_1m": 1.92,
-     "ctx": 198000
+     "ctx": 198000,
+     "n": 1
     },
     {
      "name": "Baidu",
      "in_1m": 0.7,
      "out_1m": 2.24,
-     "ctx": 202752
+     "ctx": 202752,
+     "n": 1
     },
     {
      "name": "SiliconFlow",
      "in_1m": 0.95,
      "out_1m": 2.55,
-     "ctx": 204800
+     "ctx": 204800,
+     "n": 1
     },
     {
      "name": "Amazon Bedrock",
      "in_1m": 1.0,
      "out_1m": 3.2,
-     "ctx": 202752
+     "ctx": 202752,
+     "n": 1
     }
    ]
   },
@@ -22857,31 +23343,36 @@
      "name": "StreamLake",
      "in_1m": 0.966,
      "out_1m": 3.036,
-     "ctx": 200000
+     "ctx": 200000,
+     "n": 1
     },
     {
      "name": "SiliconFlow",
      "in_1m": 1.19,
      "out_1m": 3.74,
-     "ctx": 204800
+     "ctx": 204800,
+     "n": 1
     },
     {
      "name": "Alibaba",
      "in_1m": 1.33,
      "out_1m": 4.18,
-     "ctx": 202745
+     "ctx": 202745,
+     "n": 1
     },
     {
      "name": "Baidu",
      "in_1m": 1.4,
      "out_1m": 4.4,
-     "ctx": 202752
+     "ctx": 202752,
+     "n": 1
     },
     {
      "name": "Chutes",
      "in_1m": 1.95,
      "out_1m": 6.2,
-     "ctx": 202752
+     "ctx": 202752,
+     "n": 1
     }
    ]
   },
@@ -22921,7 +23412,8 @@
      "name": "Chutes",
      "in_1m": 1.95,
      "out_1m": 6.2,
-     "ctx": 202752
+     "ctx": 202752,
+     "n": 1
     }
    ]
   },
@@ -22961,64 +23453,98 @@
      "name": "Wafer",
      "in_1m": 0.065,
      "out_1m": 5.2,
-     "ctx": 1048576
-    },
-    {
-     "name": "Wafer",
-     "in_1m": 0.19,
-     "out_1m": 5.8,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 0.19
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.45,
      "out_1m": 1.44,
-     "ctx": 1048576
-    },
-    {
-     "name": "DeepInfra",
-     "in_1m": 0.5625,
-     "out_1m": 1.8,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 0.8438
     },
     {
      "name": "StreamLake",
      "in_1m": 0.61306,
      "out_1m": 1.92676,
-     "ctx": 1024000
+     "ctx": 1024000,
+     "n": 1
     },
     {
      "name": "CoreWeave",
      "in_1m": 0.62,
      "out_1m": 2.42,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "SiliconFlow",
      "in_1m": 0.651,
      "out_1m": 2.046,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "DigitalOcean",
      "in_1m": 0.7,
      "out_1m": 2.2,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Doubleword",
      "in_1m": 0.75,
      "out_1m": 2.25,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
-     "name": "DeepInfra",
-     "in_1m": 0.8438,
-     "out_1m": 2.7,
-     "ctx": 1048576
+     "name": "Alibaba",
+     "in_1m": 0.966,
+     "out_1m": 3.036,
+     "ctx": 1000000,
+     "n": 3,
+     "in_max": 2.31
+    },
+    {
+     "name": "BaseTen",
+     "in_1m": 1.4,
+     "out_1m": 4.4,
+     "ctx": 1048576,
+     "n": 4,
+     "in_max": 2.1
+    },
+    {
+     "name": "Together",
+     "in_1m": 1.4,
+     "out_1m": 4.4,
+     "ctx": 1048575,
+     "n": 1
+    },
+    {
+     "name": "Baidu",
+     "in_1m": 1.4,
+     "out_1m": 4.4,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Parasail",
+     "in_1m": 1.4,
+     "out_1m": 4.4,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Z.AI",
+     "in_1m": 1.4,
+     "out_1m": 4.4,
+     "ctx": 1048576,
+     "n": 1
     }
-   ],
-   "eps_n": 21
+   ]
   },
   {
    "id": "z-ai/glm-5.3",
@@ -23056,64 +23582,187 @@
      "name": "Wafer",
      "in_1m": 0.0774,
      "out_1m": 1.554,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 0.1987
     },
     {
      "name": "AkashML",
      "in_1m": 0.19,
      "out_1m": 4.4,
-     "ctx": 1048576
-    },
-    {
-     "name": "Wafer",
-     "in_1m": 0.1987,
-     "out_1m": 1.554,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "InferenceNet",
      "in_1m": 0.336,
      "out_1m": 1.96,
-     "ctx": 1048576
-    },
-    {
-     "name": "InferenceNet",
-     "in_1m": 0.336,
-     "out_1m": 1.96,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2
     },
     {
      "name": "Fireworks",
      "in_1m": 0.35,
      "out_1m": 1.1,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 5,
+     "in_max": 2.1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.45,
      "out_1m": 2.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 0.5625
     },
     {
      "name": "Cloudflare",
      "in_1m": 0.45,
      "out_1m": 2.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Pearl Research",
      "in_1m": 0.5,
      "out_1m": 1.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Cohere",
      "in_1m": 0.5,
      "out_1m": 3.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Doubleword",
+     "in_1m": 0.54,
+     "out_1m": 2.1,
+     "ctx": 1048576,
+     "n": 2
+    },
+    {
+     "name": "Decart",
+     "in_1m": 0.56,
+     "out_1m": 1.79,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "ModelRun",
+     "in_1m": 0.6,
+     "out_1m": 1.8,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Tenstorrent",
+     "in_1m": 0.6,
+     "out_1m": 2.5,
+     "ctx": 1044480,
+     "n": 1
+    },
+    {
+     "name": "Inceptron",
+     "in_1m": 0.6,
+     "out_1m": 2.75,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "SiliconFlow",
+     "in_1m": 0.7,
+     "out_1m": 1.9,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Relace",
+     "in_1m": 0.75,
+     "out_1m": 2.4,
+     "ctx": 1048576,
+     "n": 2
+    },
+    {
+     "name": "CoreWeave",
+     "in_1m": 0.75,
+     "out_1m": 3.0,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Sail Research",
+     "in_1m": 0.75,
+     "out_1m": 3.0,
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 1.05
+    },
+    {
+     "name": "Reka",
+     "in_1m": 0.75,
+     "out_1m": 3.0,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "DigitalOcean",
+     "in_1m": 0.91,
+     "out_1m": 2.86,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Mistral",
+     "in_1m": 1.12,
+     "out_1m": 3.52,
+     "ctx": 1048576,
+     "n": 3,
+     "in_max": 1.54
+    },
+    {
+     "name": "Alibaba",
+     "in_1m": 1.19,
+     "out_1m": 3.74,
+     "ctx": 1000000,
+     "n": 2,
+     "in_max": 1.68
+    },
+    {
+     "name": "Together",
+     "in_1m": 1.26,
+     "out_1m": 3.96,
+     "ctx": 1048575,
+     "n": 2,
+     "in_max": 1.575
+    },
+    {
+     "name": "SambaNova",
+     "in_1m": 1.4,
+     "out_1m": 4.4,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Parasail",
+     "in_1m": 1.4,
+     "out_1m": 4.4,
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 2.1
+    },
+    {
+     "name": "Modal",
+     "in_1m": 1.4,
+     "out_1m": 4.4,
+     "ctx": 1048576,
+     "n": 1
     }
    ],
-   "eps_n": 47
+   "eps_n": 29
   },
   {
    "id": "z-ai/glm-5.3-flash",
@@ -23153,64 +23802,183 @@
      "name": "Fireworks",
      "in_1m": 0.0375,
      "out_1m": 0.125,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 6,
+     "in_max": 0.225
     },
     {
      "name": "Wafer",
      "in_1m": 0.042,
      "out_1m": 0.184,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 0.15
     },
     {
      "name": "Pareto Inference",
      "in_1m": 0.0585,
      "out_1m": 0.235,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Pearl Research",
      "in_1m": 0.07,
      "out_1m": 0.24,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Ionstream",
      "in_1m": 0.07,
      "out_1m": 0.25,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Cohere",
      "in_1m": 0.074,
      "out_1m": 0.24,
-     "ctx": 1048576
-    },
-    {
-     "name": "Fireworks",
-     "in_1m": 0.075,
-     "out_1m": 0.25,
-     "ctx": 1048576
-    },
-    {
-     "name": "Fireworks",
-     "in_1m": 0.075,
-     "out_1m": 0.25,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "KT",
      "in_1m": 0.075,
      "out_1m": 0.25,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "DekaLLM",
      "in_1m": 0.08,
      "out_1m": 0.4,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Near AI",
+     "in_1m": 0.08,
+     "out_1m": 0.5,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "StreamLake",
+     "in_1m": 0.0885,
+     "out_1m": 0.295,
+     "ctx": 1024000,
+     "n": 1
+    },
+    {
+     "name": "DigitalOcean",
+     "in_1m": 0.0975,
+     "out_1m": 0.325,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Doubleword",
+     "in_1m": 0.1,
+     "out_1m": 0.34,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "SiliconFlow",
+     "in_1m": 0.1,
+     "out_1m": 0.4,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "OpenInference",
+     "in_1m": 0.1,
+     "out_1m": 0.45,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Particle AI",
+     "in_1m": 0.11,
+     "out_1m": 0.6,
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 0.4
+    },
+    {
+     "name": "BaseTen",
+     "in_1m": 0.1155,
+     "out_1m": 0.385,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "CoreWeave",
+     "in_1m": 0.12,
+     "out_1m": 0.38,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Mistral",
+     "in_1m": 0.12,
+     "out_1m": 0.4,
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 0.15
+    },
+    {
+     "name": "Hyperbolic",
+     "in_1m": 0.12,
+     "out_1m": 0.4,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "River",
+     "in_1m": 0.12,
+     "out_1m": 0.4,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Crusoe",
+     "in_1m": 0.12,
+     "out_1m": 0.4,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Inworld",
+     "in_1m": 0.1275,
+     "out_1m": 0.425,
+     "ctx": 524288,
+     "n": 1
+    },
+    {
+     "name": "InferenceNet",
+     "in_1m": 0.13,
+     "out_1m": 0.4,
+     "ctx": 1048576,
+     "n": 2
+    },
+    {
+     "name": "Makora",
+     "in_1m": 0.14,
+     "out_1m": 0.29,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "ModelRun",
+     "in_1m": 0.15,
+     "out_1m": 0.5,
+     "ctx": 1048576,
+     "n": 1
     }
    ],
-   "eps_n": 48
+   "eps_n": 36
   },
   {
    "id": "z-ai/glm-5.3-flash:batch",
@@ -23250,19 +24018,22 @@
      "name": "Together",
      "in_1m": 0.023,
      "out_1m": 0.068,
-     "ctx": 1048575
+     "ctx": 1048575,
+     "n": 1
     },
     {
      "name": "Sail Research",
      "in_1m": 0.05,
      "out_1m": 0.18,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.12,
      "out_1m": 0.4,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -23304,7 +24075,8 @@
      "name": "Near AI",
      "in_1m": 0.08,
      "out_1m": 0.5,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -23346,7 +24118,8 @@
      "name": "Z.AI",
      "in_1m": 0.37,
      "out_1m": 1.25,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -23388,7 +24161,8 @@
      "name": "Z.AI",
      "in_1m": 0.37,
      "out_1m": 1.25,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -23428,7 +24202,8 @@
      "name": "Alibaba",
      "in_1m": 1.68,
      "out_1m": 5.28,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     }
    ]
   },
@@ -23468,13 +24243,15 @@
      "name": "Together",
      "in_1m": 0.28,
      "out_1m": 1.249,
-     "ctx": 1048575
+     "ctx": 1048575,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 0.45,
      "out_1m": 2.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -23514,7 +24291,8 @@
      "name": "Decart",
      "in_1m": 0.0,
      "out_1m": 0.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -23554,7 +24332,8 @@
      "name": "Tinfoil",
      "in_1m": 1.8,
      "out_1m": 5.75,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     }
    ]
   },
@@ -23596,64 +24375,160 @@
      "name": "Thinking Machines",
      "in_1m": 0.24,
      "out_1m": 2.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "InferenceNet",
      "in_1m": 0.9,
      "out_1m": 2.4,
-     "ctx": 1048576
-    },
-    {
-     "name": "InferenceNet",
-     "in_1m": 0.9,
-     "out_1m": 2.4,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2
     },
     {
      "name": "Pearl Research",
      "in_1m": 1.08,
      "out_1m": 3.4,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Morph",
      "in_1m": 1.12,
      "out_1m": 0.9,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 1.6
     },
     {
      "name": "River",
      "in_1m": 1.12,
      "out_1m": 3.52,
-     "ctx": 262144
+     "ctx": 262144,
+     "n": 1
     },
     {
      "name": "DeepInfra",
      "in_1m": 1.19,
      "out_1m": 3.74,
-     "ctx": 1000000
+     "ctx": 1000000,
+     "n": 1
     },
     {
      "name": "Friendli",
      "in_1m": 1.19,
      "out_1m": 3.74,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Reka",
      "in_1m": 1.2,
      "out_1m": 4.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Wafer",
      "in_1m": 1.2,
      "out_1m": 4.0,
-     "ctx": 1048576
+     "ctx": 1048576,
+     "n": 2
+    },
+    {
+     "name": "Inworld",
+     "in_1m": 1.2,
+     "out_1m": 4.0,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "PrimeIntellect",
+     "in_1m": 1.2,
+     "out_1m": 4.0,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Inferact vLLM",
+     "in_1m": 1.39,
+     "out_1m": 6.5,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Doubleword",
+     "in_1m": 1.4,
+     "out_1m": 4.4,
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 1.54
+    },
+    {
+     "name": "Venice",
+     "in_1m": 1.4,
+     "out_1m": 4.4,
+     "ctx": 1000000,
+     "n": 1
+    },
+    {
+     "name": "Parasail",
+     "in_1m": 1.4,
+     "out_1m": 4.4,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Amazon Bedrock",
+     "in_1m": 1.4,
+     "out_1m": 4.4,
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 1.54
+    },
+    {
+     "name": "Mistral",
+     "in_1m": 1.4,
+     "out_1m": 4.4,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Modal",
+     "in_1m": 1.4,
+     "out_1m": 4.4,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Crusoe",
+     "in_1m": 1.4,
+     "out_1m": 4.4,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "BaseTen",
+     "in_1m": 1.4,
+     "out_1m": 4.4,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Z.AI",
+     "in_1m": 1.4,
+     "out_1m": 4.4,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Alibaba",
+     "in_1m": 1.61,
+     "out_1m": 5.06,
+     "ctx": 1048576,
+     "n": 1
     }
-   ],
-   "eps_n": 27
+   ]
   },
   {
    "id": "z-ai/glm-5v-turbo",
@@ -23693,7 +24568,8 @@
      "name": "Z.AI",
      "in_1m": 1.2,
      "out_1m": 4.0,
-     "ctx": 202752
+     "ctx": 202752,
+     "n": 1
     }
    ]
   },
