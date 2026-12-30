@@ -47,19 +47,27 @@ header .meta { color:var(--muted); font-size:12px; }
   stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 #controls { display:flex; flex-wrap:wrap; gap:8px; padding:8px 20px;
   border-bottom:1px solid var(--line); align-items:center; }
-#controls input[type=search] { width:220px; padding:5px 8px; color:var(--fg);
-  background:var(--chip-bg); border:1px solid var(--line); border-radius:4px; }
-#controls select { padding:5px 6px; color:var(--fg); background:var(--chip-bg);
-  border:1px solid var(--line); border-radius:4px; }
 label.chk { white-space:nowrap; color:var(--muted); user-select:none; }
 label.chk input { vertical-align:-2px; margin-right:3px; }
+#reset { margin-left:auto; padding:4px 10px; font-size:12px; color:var(--fg);
+  background:var(--chip-bg); border:1px solid var(--line); border-radius:4px; cursor:pointer; }
+#reset:hover { border-color:var(--accent); }
 #legend { padding:4px 20px; color:var(--muted); font-size:12px; }
 #count { padding:2px 20px 6px; color:var(--muted); font-size:12px; }
 #wrap { overflow:auto; scrollbar-gutter:stable; max-height:calc(100vh - 148px);
   border-top:1px solid var(--line); }
 table { border-collapse:collapse; width:100%; }
-thead th { position:sticky; top:0; background:var(--thead); text-align:left; padding:6px 10px;
-  border-bottom:1px solid var(--line); white-space:nowrap; cursor:pointer; }
+thead th { position:sticky; top:0; z-index:2; background:var(--thead); text-align:left;
+  padding:6px 10px; border-bottom:1px solid var(--line); white-space:nowrap; cursor:pointer; }
+thead tr.filters th { top:var(--thead-h, 34px); z-index:2; padding:4px 6px; cursor:default; }
+thead tr.filters input, thead tr.filters select { width:100%; max-width:150px; font-size:12px;
+  padding:3px 6px; color:var(--fg); background:var(--chip-bg); border:1px solid var(--line);
+  border-radius:4px; }
+thead tr.filters input[type=number] { max-width:76px; }
+thead tr.filters input::placeholder { color:var(--muted); }
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+input[type=number] { -moz-appearance:textfield; appearance:textfield; }
 thead th[data-dir="asc"]::after { content:" ▲"; color:var(--accent); }
 thead th[data-dir="desc"]::after { content:" ▼"; color:var(--accent); }
 thead th.num, td.num { text-align:right; font-variant-numeric:tabular-nums; }
@@ -85,16 +93,15 @@ td.empty { color:var(--muted); padding:16px 10px; white-space:normal; }
   </button>
 </header>
 <div id="controls">
-  <input type="search" id="q" placeholder="filter models…" aria-label="Filter models by name">
-  <select id="vendor" aria-label="Filter by vendor"><option value="">all vendors</option></select>
   <label class="chk"><input type="checkbox" id="f_vision">vision</label>
   <label class="chk"><input type="checkbox" id="f_tools">tools</label>
   <label class="chk"><input type="checkbox" id="f_reasoning">reasoning</label>
   <label class="chk"><input type="checkbox" id="f_open">open weights</label>
   <label class="chk"><input type="checkbox" id="f_free">free</label>
+  <button id="reset" type="button">reset filters</button>
 </div>
 <div id="legend">chips: V vision &middot; T tool calling &middot; R reasoning &middot; S structured output
-&middot; cached = cache-read pricing available &middot; sort: click any column header</div>
+&middot; cached = cache-read pricing available &middot; filter row under the headers &middot; sort: click a column header</div>
 <div id="count"></div>
 <div id="wrap">
 <table id="t">
@@ -106,6 +113,15 @@ td.empty { color:var(--muted); padding:16px 10px; white-space:normal; }
   <th data-k="out_1m" class="num">$/1M out</th>
   <th data-k="cache_read_1m" class="num">$/1M cache read</th>
   <th data-k="caps">Caps</th>
+</tr>
+<tr class="filters">
+  <th><input type="search" id="f_name" placeholder="name or id…" aria-label="Filter by model name or id"></th>
+  <th><select id="vendor" aria-label="Filter by vendor"><option value="">all</option></select></th>
+  <th class="num"><input type="number" id="f_ctx" min="0" placeholder="min" aria-label="Minimum context window"></th>
+  <th class="num"><input type="number" id="f_in" min="0" step="any" placeholder="max" aria-label="Maximum input price per million tokens"></th>
+  <th class="num"><input type="number" id="f_out" min="0" step="any" placeholder="max" aria-label="Maximum output price per million tokens"></th>
+  <th class="num"><input type="number" id="f_cache" min="0" step="any" placeholder="max" aria-label="Maximum cache-read price per million tokens"></th>
+  <th></th>
 </tr></thead>
 <tbody></tbody>
 </table>
@@ -146,15 +162,31 @@ document.getElementById('theme').addEventListener('click', () => {
 });
 syncThemeIcon();
 
+/* keep the filter row stuck right below the header row */
+function syncHeadH() {
+  const tr = document.querySelector('#t thead tr');
+  document.documentElement.style.setProperty('--thead-h', tr.offsetHeight + 'px');
+}
+syncHeadH();
+addEventListener('resize', syncHeadH);
+
 let sortK = 'id', sortDir = 1;
+function numOrNull(el) {
+  const s = el.value.trim();
+  return s === '' ? null : parseFloat(s);
+}
 function val(r, k) {
   if (k === 'caps') return r.caps.join(',');
   const v = r[k];
   return typeof v === 'number' ? v : String(v ?? '').toLowerCase();
 }
 function render() {
-  const q = document.getElementById('q').value.toLowerCase();
+  const qName = document.getElementById('f_name').value.trim().toLowerCase();
   const vnd = vsel.value;
+  const ctxMin = numOrNull(document.getElementById('f_ctx'));
+  const inMax = numOrNull(document.getElementById('f_in'));
+  const outMax = numOrNull(document.getElementById('f_out'));
+  const cacheMax = numOrNull(document.getElementById('f_cache'));
   const want = {
     vision: document.getElementById('f_vision').checked,
     tools: document.getElementById('f_tools').checked,
@@ -163,8 +195,12 @@ function render() {
   const free = document.getElementById('f_free').checked;
   const open = document.getElementById('f_open').checked;
   let out = rows.filter(r =>
-    (!q || (r.name + ' ' + r.id).toLowerCase().includes(q)) &&
+    (!qName || (r.name + ' ' + r.id).toLowerCase().includes(qName)) &&
     (!vnd || r.vendor === vnd) &&
+    (ctxMin == null || r.context >= ctxMin) &&
+    (inMax == null || r.in_1m <= inMax) &&
+    (outMax == null || r.out_1m <= outMax) &&
+    (cacheMax == null || (r.cache_read_1m != null && r.cache_read_1m <= cacheMax)) &&
     (!free || r.free) && (!open || r.open_weights) &&
     Object.entries(want).every(([k, w]) => !w || r.caps.includes(k))
   );
@@ -187,10 +223,10 @@ function render() {
     `${r.free ? ' <span class="chip free" title="free tier on OpenRouter">free</span>' : ''}</td></tr>`
   ).join('');
   tb.innerHTML = out.length ? body :
-    `<tr><td class="empty" colspan="7">No models match those filters. Clear the search box or untick a checkbox.</td></tr>`;
+    `<tr><td class="empty" colspan="7">No models match those filters. Clear a filter box or untick a checkbox.</td></tr>`;
   document.getElementById('count').textContent =
     out.length + ' of ' + rows.length + ' models';
-  for (const th of document.querySelectorAll('#t thead th')) {
+  for (const th of document.querySelectorAll('#t thead tr:first-child th')) {
     if (th.dataset.k === sortK) {
       th.dataset.dir = sortDir === 1 ? 'asc' : 'desc';
       th.setAttribute('aria-sort', sortDir === 1 ? 'ascending' : 'descending');
@@ -200,10 +236,20 @@ function render() {
     }
   }
 }
-document.getElementById('q').addEventListener('input', render);
-for (const id of ['vendor', 'f_vision', 'f_tools', 'f_reasoning', 'f_open', 'f_free'])
+document.getElementById('f_name').addEventListener('input', render);
+for (const id of ['vendor', 'f_ctx', 'f_in', 'f_out', 'f_cache'])
+  document.getElementById(id).addEventListener('input', render);
+for (const id of ['f_vision', 'f_tools', 'f_reasoning', 'f_open', 'f_free'])
   document.getElementById(id).addEventListener('change', render);
-for (const th of document.querySelectorAll('#t thead th'))
+document.getElementById('reset').addEventListener('click', () => {
+  for (const id of ['f_name', 'f_ctx', 'f_in', 'f_out', 'f_cache'])
+    document.getElementById(id).value = '';
+  vsel.value = '';
+  for (const id of ['f_vision', 'f_tools', 'f_reasoning', 'f_open', 'f_free'])
+    document.getElementById(id).checked = false;
+  render();
+});
+for (const th of document.querySelectorAll('#t thead tr:first-child th'))
   th.addEventListener('click', () => {
     const k = th.dataset.k;
     sortDir = sortK === k ? -sortDir : 1;
