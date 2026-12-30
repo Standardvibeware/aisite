@@ -63,11 +63,8 @@ thead tr.filters th { top:var(--thead-h, 34px); z-index:2; padding:4px 6px; curs
 thead tr.filters input, thead tr.filters select { width:100%; max-width:150px; font-size:12px;
   padding:3px 6px; color:var(--fg); background:var(--chip-bg); border:1px solid var(--line);
   border-radius:4px; }
-thead tr.filters input[type=number] { max-width:76px; }
+thead tr.filters input.f-num { max-width:76px; }
 thead tr.filters input::placeholder { color:var(--muted); }
-input[type=number]::-webkit-outer-spin-button,
-input[type=number]::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
-input[type=number] { -moz-appearance:textfield; appearance:textfield; }
 thead th[data-dir="asc"]::after { content:" ▲"; color:var(--accent); }
 thead th[data-dir="desc"]::after { content:" ▼"; color:var(--accent); }
 thead th.num, td.num { text-align:right; font-variant-numeric:tabular-nums; }
@@ -104,7 +101,7 @@ td.empty { color:var(--muted); padding:16px 10px; white-space:normal; }
 </div>
 <div id="legend">chips: V vision &middot; T tool calling &middot; R reasoning &middot; S structured output
 &middot; cached = cache-read pricing available &middot; prices &amp; links via OpenRouter
-&middot; "served by" = connector endpoints behind the price &middot; filter row under the headers &middot; sort: click a column header</div>
+&middot; "served by" = connector endpoints behind the price &middot; numeric filters accept K/M/B (e.g. 1000K, 1M) &middot; filter row under the headers &middot; sort: click a column header</div>
 <div id="count"></div>
 <div id="wrap">
 <table id="t">
@@ -120,10 +117,10 @@ td.empty { color:var(--muted); padding:16px 10px; white-space:normal; }
 <tr class="filters">
   <th><input type="search" id="f_name" placeholder="name or id…" aria-label="Filter by model name or id"></th>
   <th><select id="vendor" aria-label="Filter by vendor"><option value="">all</option></select></th>
-  <th class="num"><input type="number" id="f_ctx" min="0" placeholder="min" aria-label="Minimum context window"></th>
-  <th class="num"><input type="number" id="f_in" min="0" step="any" placeholder="max" aria-label="Maximum input price per million tokens"></th>
-  <th class="num"><input type="number" id="f_out" min="0" step="any" placeholder="max" aria-label="Maximum output price per million tokens"></th>
-  <th class="num"><input type="number" id="f_cache" min="0" step="any" placeholder="max" aria-label="Maximum cache-read price per million tokens"></th>
+  <th class="num"><input type="text" inputmode="decimal" class="f-num" id="f_ctx" placeholder="min" aria-label="Minimum context window"></th>
+  <th class="num"><input type="text" inputmode="decimal" class="f-num" id="f_in" placeholder="max" aria-label="Maximum input price per million tokens"></th>
+  <th class="num"><input type="text" inputmode="decimal" class="f-num" id="f_out" placeholder="max" aria-label="Maximum output price per million tokens"></th>
+  <th class="num"><input type="text" inputmode="decimal" class="f-num" id="f_cache" placeholder="max" aria-label="Maximum cache-read price per million tokens"></th>
   <th></th>
 </tr></thead>
 <tbody></tbody>
@@ -175,8 +172,16 @@ addEventListener('resize', syncHeadH);
 
 let sortK = 'id', sortDir = 1;
 function numOrNull(el) {
-  const s = el.value.trim();
-  return s === '' ? null : parseFloat(s);
+  let s = el.value.trim().replace(/[$,]/g, '');
+  if (s === '') return null;
+  const m = s.match(/^([\d.]+)\s*([kKmMbB])?$/);
+  if (!m) return null;  // unparseable input is ignored, not treated as 0
+  let v = parseFloat(m[1]);
+  const suf = (m[2] || '').toLowerCase();
+  if (suf === 'k') v *= 1e3;
+  else if (suf === 'm') v *= 1e6;
+  else if (suf === 'b') v *= 1e9;
+  return isNaN(v) ? null : v;
 }
 function val(r, k) {
   if (k === 'caps') return r.caps.join(',');
