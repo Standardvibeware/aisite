@@ -13,7 +13,7 @@
    "source": "https://openrouter.ai/docs/api-reference/limits",
    "checked": "2026-12-30"
   },
-  "fetched_at": "2026-12-31T04:50:29+00:00",
+  "fetched_at": "2026-12-31T04:57:11+00:00",
   "counts": {
    "models": 482,
    "skipped_no_pricing": 9,
@@ -21,8 +21,8 @@
    "open_weights": 200,
    "litellm_matched": 118,
    "vendors": 65,
-   "endpoints_live": 482,
-   "endpoints_cached": 0,
+   "endpoints_live": 1,
+   "endpoints_cached": 481,
    "endpoints_failed": 1,
    "with_endpoints": 426
   }
