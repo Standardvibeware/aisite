@@ -13,3 +13,4 @@
 - 2026-12-30 — Site center of gravity = decision layer ("which plan should you buy": derived plan value, breakeven), with the API-price and plans tables kept as its evidence base. Reason: the API table alone mirrors OpenRouter's own UI (user's valid criticism); the decision layer is what no provider or competitor publishes, and it is also the shape AI answer engines want to cite (cellsite's visibility strategy). First slice shipped same day: "Derived value" column converting included API credits to tokens at the vendor's median listed API rates.
 - 2026-12-30 — xAI/Grok models included as passive listing data; no Grok model used anywhere in the pipeline.
 - 2026-12-30 — Working domain aiplanfilter.com (placeholder, not purchased; swap at deploy time).
+2026-12-30 — lanes.html added: worked lane-pricing + scoring page (verified 12-30 data, rubric v2), nav links added to both pages.

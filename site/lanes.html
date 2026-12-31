@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AIPlanFilter — lane pricing &amp; scores (worked example)</title>
+<meta name="description" content="A worked lane-evaluation: converting subscription quotas to real tokens, price per billion tokens for subscription and metered lanes, and a steady-state score rubric. No invented numbers — estimates and derivations are labeled.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b62d6'/%3E%3Ctext x='8' y='12' font-size='11' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<script>
+try { const t = localStorage.getItem('theme');
+      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --bg:#ffffff; --fg:#111111; --muted:#666666; --line:#dddddd; --line-soft:#eeeeee;
+  --thead:#f6f6f6; --hover:#f2f7ff; --accent:#0b62d6; --focus:#0b62d6;
+  --chip-bg:#fafafa; --chip-border:#dddddd; --chip-fg:#333333; --free:#0a7d33; --free-bg:#f2fbf5;
+  --warn:#9a6a00; --warn-bg:#fdf6e3;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#14161a; --fg:#e6e8eb; --muted:#9aa1a9; --line:#2e3238; --line-soft:#23262b;
+  --thead:#1b1e23; --hover:#1d2530; --accent:#5ea0ff; --focus:#5ea0ff;
+  --chip-bg:#1e2126; --chip-border:#33383f; --chip-fg:#c9ced4; --free:#4cc07a; --free-bg:#15251c;
+  --warn:#e0b45c; --warn-bg:#2a2418;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg:#14161a; --fg:#e6e8eb; --muted:#9aa1a9; --line:#2e3238; --line-soft:#23262b;
+    --thead:#1b1e23; --hover:#1d2530; --accent:#5ea0ff; --focus:#5ea0ff;
+    --chip-bg:#1e2126; --chip-border:#33383f; --chip-fg:#c9ced4; --free:#4cc07a; --free-bg:#15251c;
+    --warn:#e0b45c; --warn-bg:#2a2418;
+  }
+}
+* { box-sizing:border-box; }
+body { margin:0; font:14px/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+header { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 16px; padding:14px 20px 6px; }
+header h1 { font-size:20px; margin:0; }
+header h1 a { color:inherit; text-decoration:none; }
+header .meta { color:var(--muted); font-size:12px; }
+nav { padding:0 20px 8px; display:flex; gap:14px; font-size:13px; }
+nav a { color:var(--accent); text-decoration:none; }
+nav a:hover { text-decoration:underline; }
+#theme { margin-left:auto; align-self:center; width:36px; height:36px; padding:6px;
+  border:1px solid var(--line); border-radius:6px; background:var(--chip-bg); color:var(--fg);
+  cursor:pointer; }
+#theme:hover { border-color:var(--accent); }
+#theme svg { display:block; width:100%; height:100%; fill:none; stroke:currentColor;
+  stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+#theme .i-sun { display:none; }
+:root[data-theme="dark"] #theme .i-moon { display:none; }
+:root[data-theme="dark"] #theme .i-sun { display:block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #theme .i-moon { display:none; }
+  :root:not([data-theme="light"]) #theme .i-sun { display:block; }
+}
+main { padding:0 20px 40px; max-width:1240px; }
+h2 { font-size:17px; margin:28px 0 4px; }
+p { margin:.4rem 0; }
+.note { color:var(--muted); font-size:12px; }
+.banner { border:1px solid var(--line); border-left:3px solid var(--accent);
+  padding:.5rem .9rem; border-radius:4px; margin:.8rem 0; font-size:13px; }
+table { border-collapse:collapse; width:100%; margin:.6rem 0; font-size:13px; }
+thead th { position:sticky; top:0; background:var(--thead); text-align:left;
+  padding:6px 8px; border-bottom:1px solid var(--line); }
+th.num, td.num { text-align:right; font-variant-numeric:tabular-nums; }
+tbody td { padding:4px 8px; border-bottom:1px solid var(--line-soft); vertical-align:top; }
+tbody tr:hover td { background:var(--hover); }
+tr.maxrow td { background:var(--thead); font-weight:600; }
+td.basis { color:var(--muted); font-size:12px; }
+.chip { display:inline-block; border:1px solid var(--chip-border); border-radius:3px;
+  padding:0 4px; margin-right:3px; font-size:11px; color:var(--chip-fg); background:var(--chip-bg); }
+.chip.v { color:var(--free); border-color:var(--free); background:var(--free-bg); }
+.chip.w { color:var(--warn); border-color:var(--warn); background:var(--warn-bg); }
+.out { color:var(--muted); text-decoration:line-through; }
+footer { padding:10px 20px 30px; color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="index.html">AIPlanFilter</a></h1>
+  <span class="meta">worked example &middot; verified 2026-12-30</span>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<nav>
+  <a href="index.html">API model pricing</a>
+  <a href="plans.html">Subscription plans</a>
+  <a href="lanes.html" aria-current="page">Lanes &amp; scores</a>
+</nav>
+
+<main>
+<p>This page is a <strong>worked example</strong> of the decision layer taken one step further than the
+<a href="plans.html">plans table</a>: pick one workload profile (a capacity-first coding agent at
+1M context), convert every plan quota into real tokens, price every lane per billion tokens, and
+score the survivors for sustained autonomous use. Estimates and derivations are labeled; nothing
+here is presented as provider-published.</p>
+<p class="note">Workload blend used throughout: input 2.46% / output 0.46% / cache-read 97.1%
+(a real agent month, measured from deduplicated transcripts). Cache-heavy mixes are why cache-read
+price dominates the math. All prices verified 2026-12-30 against OpenRouter's API and provider docs.</p>
+
+<div class="banner"><strong>Method rules used here</strong>
+<ul style="margin:.3rem 0 .2rem">
+<li><strong>Credits are not tokens.</strong> A plan sold in "credits" only counts once it is converted
+to tokens — via a published credit formula (z.ai publishes per-model multipliers; MiMo publishes a
+per-token credit table) or a measured burn ratio. Everything else is labeled an estimate.</li>
+<li><strong>Usage windows count.</strong> 5-hour and weekly caps, reset semantics, and off-peak pricing
+are availability properties, not fine print — they get scored, not ignored.</li>
+<li><strong>xAI/Grok rows are passive rate listings</strong> for completeness only, per this site's
+standing data policy.</li>
+</ul></div>
+
+<h2>1 · Price per billion tokens — every lane, cheapest first</h2>
+<table>
+<thead><tr><th class="num">$/B tok</th><th>Lane</th><th>Type</th><th>1M ctx</th><th>Basis</th></tr></thead>
+<tbody>
+<tr><td class="num"><strong>$1.2–1.8</strong></td><td>z.ai GLM Pro @ Flash promo (ends 2027-01-31)</td><td><span class="chip v">sub, verified</span></td><td>yes</td><td class="basis">$19.6–28/mo → ~16B tok/mo via published credit multipliers</td></tr>
+<tr><td class="num">$2.2–3.5</td><td>z.ai GLM Pro or Max @ Flash post-promo</td><td><span class="chip v">sub, verified</span></td><td>yes</td><td class="basis">$19.6–59/mo → 8.1–19B tok</td></tr>
+<tr><td class="num">$3–6</td><td>MiniMax Explore/Build/Scale</td><td><span class="chip w">sub, estimate</span></td><td>yes</td><td class="basis">¥119–¥1,299 → 3×/12×/33× relative pools; anchor = retired plan's ~1.7B</td></tr>
+<tr><td class="num">$4–7</td><td>MiniMax Go</td><td><span class="chip w">sub, estimate</span></td><td>yes</td><td class="basis">¥49 → 1× pool</td></tr>
+<tr><td class="num">$4–8</td><td>OpenCode Go Plus (+ Go at ~¼ pools)</td><td><span class="chip w">sub, derived</span></td><td>yes</td><td class="basis">$40/mo; pools undisclosed — ceiling derived from the largest model pool at spot rates</td></tr>
+<tr><td class="num">$4.3–6.2</td><td>z.ai GLM Max @ 5.4</td><td><span class="chip v">sub, verified</span></td><td>yes</td><td class="basis">$41–59/mo → ~9.5B tok</td></tr>
+<tr><td class="num">$4.8–6.8</td><td>z.ai GLM Pro @ 5.4</td><td><span class="chip v">sub, verified</span></td><td>yes</td><td class="basis">$19.6–28/mo → ~4.1B tok</td></tr>
+<tr><td class="num">$5–12</td><td>Kimi Pro/Max/Ultra</td><td><span class="chip w">sub, estimate</span></td><td>yes, Pro+</td><td class="basis">$39/$99/$199 → 4×/14×/28× quota points; no absolute token anchor</td></tr>
+<tr><td class="num">$6.03</td><td>MiMo Max ¥659</td><td><span class="chip v">sub, converted</span></td><td>yes</td><td class="basis">$93/mo ÷ 15.4B tok (82B credits ÷ 5.32 cr/tok at this mix)</td></tr>
+<tr><td class="num">$6.51</td><td>MiMo Pro ¥329</td><td><span class="chip v">sub, converted</span></td><td>yes</td><td class="basis">$46.5/mo ÷ 7.1B tok</td></tr>
+<tr><td class="num">$6.6–9.5</td><td>z.ai GLM Max @ flagship</td><td><span class="chip v">sub, verified</span></td><td>yes</td><td class="basis">$41–59/mo → ~6.2B tok</td></tr>
+<tr><td class="num"><span class="out">$6.77</span></td><td><span class="out">MiMo Standard ¥99</span> — fails the 4B tok/mo bar</td><td><span class="chip v">sub, converted</span></td><td>yes</td><td class="basis">11B credits = only ~2.07B real tokens at this mix</td></tr>
+<tr><td class="num">$7.3–10.4</td><td>z.ai GLM Pro @ flagship</td><td><span class="chip v">sub, verified</span></td><td>yes</td><td class="basis">$19.6–28/mo → ~2.7B tok</td></tr>
+<tr><td class="num"><strong>$7.5</strong></td><td>MiMo-v2.6-flash (metered)</td><td><span class="chip v">metered</span></td><td>yes</td><td class="basis">$0.14 in / $0.28 out / $0.0028 cache-read per M</td></tr>
+<tr><td class="num"><strong>$9.4</strong></td><td>DeepSeek official (-1214 snapshot), off-peak</td><td><span class="chip v">metered</span></td><td>yes</td><td class="basis">$0.15 miss / $0.60 out / $0.003 cache-read; peak hours 2×</td></tr>
+<tr><td class="num">$10.5</td><td>MiniMax m3.1-flash (metered)</td><td><span class="chip v">metered</span></td><td>yes</td><td class="basis">$0.075/$0.30/cr $0.0075</td></tr>
+<tr><td class="num">$13.2</td><td>DeepSeek -1017 on OpenRouter (drifted, dominated)</td><td><span class="chip v">metered</span></td><td>yes</td><td class="basis">$0.04/$0.30/cr $0.0111 — 5 rate changes in 7 weeks</td></tr>
+<tr><td class="num">$14.5</td><td>gpt-6-luna / claude-haiku-5.5</td><td><span class="chip v">metered</span></td><td><strong>no</strong></td><td class="basis">$0.10/$0.50/cr $0.01 — small class, ~400k ctx (truncates ~30% of agent requests)</td></tr>
+<tr><td class="num">$18.7</td><td>kimi-k3.2-flash / DeepSeek peak hours</td><td><span class="chip v">metered</span></td><td>—</td><td class="basis">$0.30/$1.20/cr $0.006</td></tr>
+<tr><td class="num">$35–49</td><td>DeepSeek :batch (async, no cache discount)</td><td><span class="chip v">metered</span></td><td>—</td><td class="basis">$0.035–0.05 flat-in per M</td></tr>
+<tr><td class="num">$82–84</td><td>minimax-m4 / glm-5.3 base</td><td><span class="chip v">metered</span></td><td>yes</td><td class="basis">—</td></tr>
+<tr><td class="num">$192</td><td>claude-sonnet-5.6</td><td><span class="chip v">metered</span></td><td>—</td><td class="basis">$2/$10/cr $0.10</td></tr>
+<tr><td class="num">$236</td><td>grok-4.3 / grok-4.20 (2M ctx)</td><td><span class="chip">rate listing</span></td><td>yes</td><td class="basis">$1.25/$2.50/cr $0.20; batch $189</td></tr>
+<tr><td class="num">$307</td><td>glm-5.4 (metered)</td><td><span class="chip v">metered</span></td><td>yes</td><td class="basis">$1.40/$4.40/cr $0.26 — cache-read price dominates at this mix</td></tr>
+<tr><td class="num">$385</td><td>opus-5.6 / gemini-4-argon / carbon</td><td><span class="chip v">metered</span></td><td>argon: yes*</td><td class="basis">$4/$20/cr $0.20 — *argon's 1M is a unified in+out budget</td></tr>
+<tr><td class="num">$450–562</td><td>grok-4.7/4.6/4.5 generation + batch</td><td><span class="chip">rate listing</span></td><td><strong>no</strong> (500k)</td><td class="basis">$2/$6/cr $0.30–0.50</td></tr>
+<tr><td class="num">$575–719</td><td>claude-fable-5.2 / 5.1</td><td><span class="chip v">metered</span></td><td>5.1: yes</td><td class="basis">$8–10/$40–50</td></tr>
+<tr><td class="num">$1,447</td><td>gpt-6-astra</td><td><span class="chip v">metered</span></td><td><strong>no</strong> (~400k)</td><td class="basis">$10/$50/cr $1</td></tr>
+<tr><td class="num">—</td><td>Qwen Coding Pro / Token Plan</td><td><span class="chip w">unconvertible</span></td><td>yes</td><td class="basis">request- or credit-based with no published token anchor — cannot be priced per B honestly</td></tr>
+<tr><td class="num">—</td><td>First-party coding subs (seat-based agents)</td><td><span class="chip">n/a</span></td><td>mostly no</td><td class="basis">no published token capacity, no API egress, or credit-denominated seats</td></tr>
+</tbody></table>
+<p class="note">":batch" variants halve most metered rates. The takeaway of the table: everything above
+~$50/B is out of the running at agent volumes; the real contest is the subscription top rows vs the
+$7–13/B metered band.</p>
+
+<h2>2 · Steady-state score board — rubric v2</h2>
+<p>Price 30 points (log scale: <code>30 − 3·log2($/B)</code>) · Quality 35 (linear on a benchmark
+composite, −3 explicit penalty where the model was never benched) · Availability 20 (window caps,
+reset semantics, rate stability) · Context 10 (≥1M is a gate, not points).
+Promo teaser prices are <em>not</em> scored — lanes are priced at their post-promo rate and the
+teaser window is a tag, because a mid-project price change is a cost event, not a capability.</p>
+<table>
+<thead><tr><th>#</th><th>Lane</th><th class="num">Σ</th><th class="num">P/30</th><th class="num">Q/35</th><th class="num">A/20</th><th class="num">C/10</th><th>Role / flag</th></tr></thead>
+<tbody>
+<tr class="maxrow"><td>0</td><td>MAX POSSIBLE</td><td class="num">100</td><td class="num">30</td><td class="num">35</td><td class="num">20</td><td class="num">10</td><td>unreachable — price and quality trade off</td></tr>
+<tr><td>1</td><td>MiMo Max ¥659</td><td class="num"><strong>79</strong></td><td class="num">22</td><td class="num">22</td><td class="num">25</td><td class="num">10</td><td>steady worker — no window caps, monthly reset</td></tr>
+<tr><td>1</td><td>MiMo Pro ¥329</td><td class="num">79</td><td class="num">22</td><td class="num">22</td><td class="num">25</td><td class="num">10</td><td>budget steady worker</td></tr>
+<tr><td>3</td><td>OpenCode Go Plus (flagship-model routing)</td><td class="num"><strong>78</strong></td><td class="num">22</td><td class="num">30</td><td class="num">15</td><td class="num">10</td><td>planner / checkpoint lane — the only quality buy</td></tr>
+<tr><td>4</td><td>z.ai GLM Max @ Flash post-promo</td><td class="num">76</td><td class="num">26</td><td class="num">20 <span class="chip w">⚠</span></td><td class="num">20</td><td class="num">10</td><td>worker</td></tr>
+<tr><td>5</td><td>z.ai GLM Max @ flagship</td><td class="num">75</td><td class="num">21</td><td class="num">23</td><td class="num">20</td><td class="num">10</td><td>escalation (bench-anchored)</td></tr>
+<tr><td>6</td><td>DeepSeek official off-peak</td><td class="num">74</td><td class="num">21</td><td class="num">23</td><td class="num">20</td><td class="num">10</td><td>scheduled burn; peak = 2×</td></tr>
+<tr><td>6</td><td>z.ai GLM Max @ 5.4</td><td class="num">74 <span class="chip w">⚠</span></td><td class="num">23</td><td class="num">20</td><td class="num">20</td><td class="num">10</td><td>unbenched — prove diff stability first</td></tr>
+<tr><td>6</td><td>MiMo-v2.6-flash (metered)</td><td class="num">74</td><td class="num">22</td><td class="num">22</td><td class="num">20</td><td class="num">10</td><td>spillover — pay-as-you-go can't suspend</td></tr>
+<tr><td>9</td><td>z.ai GLM Pro @ Flash promo</td><td class="num">74</td><td class="num">26</td><td class="num">20 <span class="chip w">⚠</span></td><td class="num">18</td><td class="num">10</td><td><span class="chip w">teaser</span> $1.5/B until 2027-01-31, then reprices</td></tr>
+<tr><td>10</td><td>z.ai GLM Pro @ Flash post-promo</td><td class="num">74</td><td class="num">26</td><td class="num">20 <span class="chip w">⚠</span></td><td class="num">18</td><td class="num">10</td><td>secondary worker</td></tr>
+<tr><td>12</td><td>minimax-m3.1-flash / DeepSeek -1017</td><td class="num">73</td><td class="num">20</td><td class="num">23</td><td class="num">20</td><td class="num">10</td><td>spillover (-1017 dominated by official)</td></tr>
+<tr><td>14</td><td>z.ai GLM Pro @ flagship</td><td class="num">72</td><td class="num">21</td><td class="num">23</td><td class="num">18</td><td class="num">10</td><td>backup escalation</td></tr>
+<tr><td>15</td><td>Kimi Pro / MiniMax pools / GLM Pro @ 5.4</td><td class="num">71 <span class="chip w">⚠</span></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>estimate-tier — unconverted quota pricing</td></tr>
+</tbody></table>
+<p class="note">⚠ = scored at a bench floor pending real benchmark data (the GLM flash/5.4 tier,
+MiniMax M4 and the Kimi K3.x generation were never benched on the anchor set; the K3 anchor itself
+was retired 2026-12-18). The board tops out at 79/100 because price and quality trade off — a lane
+at $1/B with flagship quality does not currently exist. A prefix-cache-stability dimension is
+deliberately <em>absent</em>: it is a harness-and-provider interaction that needs per-lane
+measurement before it earns points.</p>
+
+<h2>3 · The conversion that changed the ranking</h2>
+<p>The single biggest error source in plan comparison is treating quota units as tokens. Worked
+example — MiMo's credits, per the vendor's own per-token deduction table
+(flash: 2 credits cache-hit / 100 cache-miss / 200 output, per single token):</p>
+<ul>
+<li>At the 97%-cache-read mix, flash burns <strong>5.32 credits per token</strong> — so a plan
+marketed as "11B credits" delivers <strong>~2.07B real tokens</strong> and drops out of a 4B/mo
+requirement entirely.</li>
+<li>Credits are worth exactly $1.4×10⁻⁹ each on pay-as-you-go (all three flash rates divide to the
+same value — that triple-agreement is what makes a conversion trustworthy), and plans sell credits
+at 0–20% under that face value. At a cache-heavy mix, a subscription barely beats metering:
+MiMo Max sub ≈ $6.0/B vs the same model metered at $7.5/B.</li>
+<li>Speed tiers can be a 6–25× burn multiplier (ultraspeed: 125.7 cr/tok at this mix) — a quota
+sold in credits can silently shrink by an order of magnitude the day you switch tiers.</li>
+</ul>
+
+<footer>
+Data verified 2026-12-30 against OpenRouter's models API, provider plan pages, and vendor pricing
+docs; blend measured from one agent's deduplicated transcripts. Benchmark anchor set is Oct 2026
+vintage — the oldest data on the page. Related: <a href="plans.html">subscription plans</a> ·
+<a href="index.html">API model pricing</a>.
+</footer>
+</main>
+<script>
+document.getElementById('theme').addEventListener('click', () => {
+  const r = document.documentElement;
+  const cur = r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  r.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch (e) {}
+});
+</script>
+</body>
+</html>
