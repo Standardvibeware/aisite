@@ -13,7 +13,7 @@
    "source": "https://openrouter.ai/docs/api-reference/limits",
    "checked": "2026-12-30"
   },
-  "fetched_at": "2026-12-31T04:57:11+00:00",
+  "fetched_at": "2026-12-31T04:59:01+00:00",
   "counts": {
    "models": 482,
    "skipped_no_pricing": 9,
