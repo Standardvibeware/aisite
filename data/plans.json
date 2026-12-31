@@ -38,12 +38,12 @@
     "url": "https://mistral.ai/pricing"
    }
   ],
-  "fetched_at": "2026-12-31T05:00:01+00:00",
+  "fetched_at": "2026-12-31T05:05:47+00:00",
   "counts": {
    "providers": 9,
-   "plans": 30,
-   "explicit": 7,
-   "relative": 10,
+   "plans": 33,
+   "explicit": 8,
+   "relative": 12,
    "undisclosed": 13
   }
  },
@@ -51,7 +51,7 @@
   {
    "provider": "Anthropic",
    "source_url": "https://claude.com/pricing",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "plans": [
     {
      "name": "Free",
@@ -148,7 +148,7 @@
   {
    "provider": "Cursor",
    "source_url": "https://cursor.com/pricing",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "plans": [
     {
      "name": "Free",
@@ -230,7 +230,7 @@
   {
    "provider": "GitHub Copilot",
    "source_url": "https://github.com/features/copilot/plans",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "plans": [
     {
      "name": "Free",
@@ -297,7 +297,7 @@
   {
    "provider": "Google",
    "source_url": "https://one.google.com/about/google-ai-plans",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "plans": [
     {
      "name": "Google AI Pro",
@@ -401,7 +401,7 @@
   {
    "provider": "OpenAI",
    "source_url": "https://chatgpt.com/pricing",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "plans": [
     {
      "name": "Free",
@@ -505,7 +505,7 @@
   {
    "provider": "Perplexity",
    "source_url": "https://www.perplexity.ai/hub/pricing",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "plans": [
     {
      "name": "Free",
@@ -558,7 +558,53 @@
    "provider": "Z.ai",
    "source_url": "https://z.ai/subscribe",
    "as_of": "2026-12-31",
-   "plans": []
+   "plans": [
+    {
+     "name": "Lite",
+     "price_monthly_usd": 18.0,
+     "annual_only": false,
+     "api_credits_monthly_usd": null,
+     "limit_unit": "credits",
+     "limit_value": 10000,
+     "limit_window": "weekly",
+     "limit_reference": null,
+     "limits_detail": null,
+     "models_note": "Rolling access to latest flagship models; supports 20+ agent tools",
+     "note": "Yearly billed $12.6/mo (30% off); prices exclude tax",
+     "quote": "10,000 Credits / week",
+     "clarity": "explicit"
+    },
+    {
+     "name": "Pro",
+     "price_monthly_usd": 80.0,
+     "annual_only": false,
+     "api_credits_monthly_usd": null,
+     "limit_unit": "multiplier",
+     "limit_value": 6,
+     "limit_window": null,
+     "limit_reference": "Lite",
+     "limits_detail": null,
+     "models_note": "Priority access to latest flagship models; curated MCP tools included",
+     "note": "Yearly billed $56/mo (30% off); faster generation; tax excluded",
+     "quote": "6\u00d7 Lite usage",
+     "clarity": "relative"
+    },
+    {
+     "name": "Max",
+     "price_monthly_usd": 168.0,
+     "annual_only": false,
+     "api_credits_monthly_usd": null,
+     "limit_unit": "multiplier",
+     "limit_value": 14,
+     "limit_window": null,
+     "limit_reference": "Lite",
+     "limits_detail": null,
+     "models_note": "First access to latest flagship models and features",
+     "note": "Yearly billed $117.6/mo (30% off); dedicated resources at peak; tax excluded",
+     "quote": "14\u00d7 Lite usage",
+     "clarity": "relative"
+    }
+   ]
   }
  ]
 }
