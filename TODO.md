@@ -6,6 +6,9 @@
 - SEO page generation (build_pages equivalent: p/, compare/, best/, sitemap)
 - prompt iteration: Anthropic Team seat plans missing from extraction; Google quote gates dropping AI Pro/Ultra quotes (model paraphrases — consider few-shot in prompt)
 - screen-reader pass + 320px reflow of filter row (outstanding UI verification debt)
+- 2026-12-31 — cron moved to Machine B (crond, Mon 05:00 ET; 124 entry removed); update.sh now runs build_lanes.py — lanes.html is a build product (data/lanes.json curated inputs + live OR rates)
+- 2026-12-31 — B deploy deps: python3-selenium + geckodriver 0.37.1 (/usr/local/bin); fetch_plans.py passes explicit firefox/geckodriver paths (Fedora has no Selenium Manager); render adds innerText settle-wait (z.ai/subscribe mounts pricing late — was capturing nav only)
+- 2026-12-31 — z.ai recovered on B: 3 plans (1 explicit), site total 33; push auth = repo-local store helper (gh keyring altpersona token lacks SV push)
 
 ## Decisions made unattended (veto by saying so — all reversible, git)
 
