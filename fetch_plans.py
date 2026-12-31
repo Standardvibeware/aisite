@@ -7,8 +7,9 @@ Per provider in data/sources.json:
      marketing pages) -> text; headless-Firefox render fallback when the
      static body is too short (selenium optional; absence = provider
      unavailable this run, non-fatal).
-  2. LLM extraction — OpenRouter free model primary, 1min.ai fallback per
-     call (same pattern as cellsite). Schema records limits in the
+  2. LLM extraction — z.ai glm-5.3-flash (coding plan) primary,
+     OpenRouter free + 1min.ai fallbacks per call (same pattern as
+     cellsite). Schema records limits in the
      provider's OWN unit (tokens/requests/messages/credits/multiplier/
      fair-use) plus a verbatim quote; opaque plans are NEVER converted
      into invented token numbers.
@@ -48,6 +49,9 @@ LLM_TIMEOUT = 300
 LLM_FREE_MODEL = "nvidia/nemotron-3.5-lightning:free"
 LLM_FREE_URL = "https://openrouter.ai/api/v1/chat/completions"
 LLM_FREE_TIMEOUT = 150  # nemotron needs ~140s/call; fail fast past that
+LLM_ZAI_MODEL = "glm-5.3-flash"      # z.ai coding plan, primary extractor
+LLM_ZAI_URL = "https://api.z.ai/api/coding/paas/v4/chat/completions"
+LLM_ZAI_TIMEOUT = 300
 
 ROBOTS: "dict[str, urllib.robotparser.RobotFileParser | None]" = {}
 _last_net = 0.0
@@ -283,9 +287,32 @@ def _1min_call(prompt: str) -> str:
     return "".join(out)
 
 
+def _zai_call(prompt: str) -> str:
+    from pathlib import Path
+    key = (Path.home() / ".config" / "zai" / "apikey").read_text().strip()
+    payload = json.dumps({"model": LLM_ZAI_MODEL, "messages": [
+        {"role": "user", "content": prompt}]}).encode()
+    req = urllib.request.Request(LLM_ZAI_URL, data=payload, headers={
+        "Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=LLM_ZAI_TIMEOUT) as r:
+        body = json.load(r)
+    if "error" in body:
+        raise RuntimeError(str(body["error"])[:150])
+    out = body["choices"][0]["message"]["content"]
+    if not isinstance(out, str) or not out.strip():
+        raise RuntimeError("empty completion from z.ai")
+    return out
+
+
 def llm_call(prompt: str) -> str:
-    """Free OpenRouter first; 1min.ai fallback per call. Raises only if
-    BOTH fail; callers keep prior data when that happens."""
+    """z.ai glm-5.3-flash (coding plan) first; OpenRouter free and
+    1min.ai fallbacks per call. Raises only if ALL fail; callers keep
+    prior data when that happens."""
+    try:
+        return _zai_call(prompt)
+    except Exception as e:
+        print(f"WARN: z.ai {LLM_ZAI_MODEL} failed, trying openrouter free: {e}",
+              file=sys.stderr)
     try:
         return _or_call(prompt)
     except Exception as e:
