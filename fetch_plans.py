@@ -165,11 +165,20 @@ def render_fetch(url: str) -> str:
     if not robots_ok(url, BROWSER_UA):
         raise PermissionError(f"robots disallow: {url}")
     if _DRIVER is None:
+        import shutil
         from selenium import webdriver
         from selenium.webdriver.firefox.options import Options
+        from selenium.webdriver.firefox.service import Service
         opts = Options()
         opts.add_argument("-headless")
-        _DRIVER = webdriver.Firefox(options=opts)
+        ff, gd = shutil.which("firefox"), shutil.which("geckodriver")
+        if ff:
+            opts.binary_location = ff
+        # Fedora selenium ships without Selenium Manager — give explicit
+        # paths when they exist; default discovery still works elsewhere.
+        svc = Service(gd) if gd else None
+        _DRIVER = (webdriver.Firefox(options=opts, service=svc) if svc
+                   else webdriver.Firefox(options=opts))
         _DRIVER.set_page_load_timeout(40)
         atexit.register(_quit_driver)
     sleep_polite()
