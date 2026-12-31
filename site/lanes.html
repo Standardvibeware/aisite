@@ -157,21 +157,21 @@ $7–13/B metered band.</p>
 
 <h2>2 · Steady-state score board — rubric v2</h2>
 <p>Price 30 points (log scale: <code>30 − 3·log2($/B)</code>) · Quality 35 (linear on a benchmark
-composite, −3 explicit penalty where the model was never benched) · Availability 20 (window caps,
+composite, −3 explicit penalty where the model was never benched) · Availability 25 (window caps,
 reset semantics, rate stability) · Context 10 (≥1M is a gate, not points).
 Promo teaser prices are <em>not</em> scored — lanes are priced at their post-promo rate and the
 teaser window is a tag, because a mid-project price change is a cost event, not a capability.</p>
 <table>
-<thead><tr><th>#</th><th>Lane</th><th class="num">Σ</th><th class="num">P/30</th><th class="num">Q/35</th><th class="num">A/20</th><th class="num">C/10</th><th>Role / flag</th></tr></thead>
+<thead><tr><th>#</th><th>Lane</th><th class="num">Σ</th><th class="num">P/30</th><th class="num">Q/35</th><th class="num">A/25</th><th class="num">C/10</th><th>Role / flag</th></tr></thead>
 <tbody>
-<tr class="maxrow"><td>0</td><td>MAX POSSIBLE</td><td class="num">100</td><td class="num">30</td><td class="num">35</td><td class="num">20</td><td class="num">10</td><td>unreachable — price and quality trade off</td></tr>
+<tr class="maxrow"><td>0</td><td>MAX POSSIBLE</td><td class="num">100</td><td class="num">30</td><td class="num">35</td><td class="num">25</td><td class="num">10</td><td>unreachable — price and quality trade off</td></tr>
 <tr><td>1</td><td>MiMo Max ¥659</td><td class="num"><strong>79</strong></td><td class="num">22</td><td class="num">22</td><td class="num">25</td><td class="num">10</td><td>steady worker — no window caps, monthly reset</td></tr>
 <tr><td>1</td><td>MiMo Pro ¥329</td><td class="num">79</td><td class="num">22</td><td class="num">22</td><td class="num">25</td><td class="num">10</td><td>budget steady worker</td></tr>
-<tr><td>3</td><td>OpenCode Go Plus (flagship-model routing)</td><td class="num"><strong>78</strong></td><td class="num">22</td><td class="num">30</td><td class="num">15</td><td class="num">10</td><td>planner / checkpoint lane — the only quality buy</td></tr>
+<tr><td>3</td><td>OpenCode Go Plus (flagship-model routing)</td><td class="num"><strong>77</strong></td><td class="num">22</td><td class="num">30</td><td class="num">15</td><td class="num">10</td><td>planner / checkpoint lane — the only quality buy</td></tr>
 <tr><td>4</td><td>z.ai GLM Max @ Flash post-promo</td><td class="num">76</td><td class="num">26</td><td class="num">20 <span class="chip w">⚠</span></td><td class="num">20</td><td class="num">10</td><td>worker</td></tr>
-<tr><td>5</td><td>z.ai GLM Max @ flagship</td><td class="num">75</td><td class="num">21</td><td class="num">23</td><td class="num">20</td><td class="num">10</td><td>escalation (bench-anchored)</td></tr>
+<tr><td>5</td><td>z.ai GLM Max @ flagship</td><td class="num">74</td><td class="num">21</td><td class="num">23</td><td class="num">20</td><td class="num">10</td><td>escalation (bench-anchored)</td></tr>
 <tr><td>6</td><td>DeepSeek official off-peak</td><td class="num">74</td><td class="num">21</td><td class="num">23</td><td class="num">20</td><td class="num">10</td><td>scheduled burn; peak = 2×</td></tr>
-<tr><td>6</td><td>z.ai GLM Max @ 5.4</td><td class="num">74 <span class="chip w">⚠</span></td><td class="num">23</td><td class="num">20</td><td class="num">20</td><td class="num">10</td><td>unbenched — prove diff stability first</td></tr>
+<tr><td>6</td><td>z.ai GLM Max @ 5.4</td><td class="num">73 <span class="chip w">⚠</span></td><td class="num">23</td><td class="num">20</td><td class="num">20</td><td class="num">10</td><td>unbenched — prove diff stability first</td></tr>
 <tr><td>6</td><td>MiMo-v2.6-flash (metered)</td><td class="num">74</td><td class="num">22</td><td class="num">22</td><td class="num">20</td><td class="num">10</td><td>spillover — pay-as-you-go can't suspend</td></tr>
 <tr><td>9</td><td>z.ai GLM Pro @ Flash promo</td><td class="num">74</td><td class="num">26</td><td class="num">20 <span class="chip w">⚠</span></td><td class="num">18</td><td class="num">10</td><td><span class="chip w">teaser</span> $1.5/B until 2027-01-31, then reprices</td></tr>
 <tr><td>10</td><td>z.ai GLM Pro @ Flash post-promo</td><td class="num">74</td><td class="num">26</td><td class="num">20 <span class="chip w">⚠</span></td><td class="num">18</td><td class="num">10</td><td>secondary worker</td></tr>
