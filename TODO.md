@@ -1,6 +1,6 @@
 # TODO
 
-- PUBLIC: https://standardvibeware.github.io/aisite/ (repo Standardvibeware/aisite, Pages from main, .nojekyll). Push = deploy; publish from 124 after each data refresh.
+- PUBLIC: https://standardvibeware.github.io/aisite/ — LIVE 2026-12-30. Repo Standardvibeware/aisite, Pages = Actions workflow (deploy-pages) publishing site/, auto-runs on every push to main: push = deploy. Gotcha: legacy branch-build only allows / or /docs source paths — that's why site/ publishes via workflow.
 - .19 production deploy: nginx container (port 8933) + NPM proxy host when the domain is picked
 - update.sh port for .19 (hostname guard, cron, IndexNow, stats) after deploy
 - SEO page generation (build_pages equivalent: p/, compare/, best/, sitemap)
