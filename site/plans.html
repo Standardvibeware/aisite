@@ -106,7 +106,8 @@ td.empty { color:var(--muted); padding:16px 10px; white-space:normal; }
 <div id="legend">limit clarity: <span class="chip explicit">explicit</span> a real number, in the
 provider's unit &middot; <span class="chip">relative</span> a multiplier of another plan &middot;
 <span class="chip">not published</span> the provider states no numbers &middot; hover a limit cell
-for the provider's own quote &middot; sort: click a column header</div>
+for the provider's own quote &middot; derived value converts included API credits to tokens at the
+vendor's median listed API rates (hover for method) &middot; sort: click a column header</div>
 <div id="count"></div>
 <div id="wrap">
 <table id="t">
@@ -116,22 +117,26 @@ for the provider's own quote &middot; sort: click a column header</div>
   <th data-k="price" class="num">$/mo</th>
   <th data-k="limit">Usage limit (as stated)</th>
   <th data-k="credits" class="num">API credits $/mo</th>
+  <th data-k="value">Derived value</th>
   <th data-k="models_note">Models</th>
   <th data-k="note">Notes</th>
 </tr></thead>
 <tbody></tbody>
 </table>
 </div>
+<script src="data.js"></script>
 <script src="plans.js"></script>
 <script>
 const D = window.PLANS_DATA;
+const AI = window.AI_DATA || null;
 document.getElementById('asof').textContent = D._meta.fetched_at.slice(0, 10);
 const rows = [];
 for (const p of D.providers)
   for (const pl of p.plans)
     rows.push({ ...pl, provider: p.provider, source_url: p.source_url,
                 as_of: p.as_of, price: pl.price_monthly_usd,
-                credits: pl.api_credits_monthly_usd });
+                credits: pl.api_credits_monthly_usd,
+                value: pl.api_credits_monthly_usd });
 
 /* theme toggle: flip effective theme, persist; icon = theme you'd switch to */
 function effTheme() {
@@ -152,6 +157,36 @@ document.getElementById('theme').addEventListener('click', () => {
 syncThemeIcon();
 
 const CLARITY = { explicit: 'explicit', relative: 'relative', undisclosed: 'not published' };
+
+/* derived value: convert included API credits into tokens at the vendor's
+   median listed API rates (median input, median output over the vendor's
+   non-free rows in the API table). Derived, never invented: both inputs
+   are provider-official and the method is stated in the tooltip. */
+const PLAN_VENDOR_OR = { Anthropic: 'anthropic', OpenAI: 'openai',
+                         Google: 'google', 'Z.ai': 'z-ai',
+                         'Mistral AI': 'mistralai' };
+const vendorRates = {};
+if (AI) {
+  for (const [pv, orv] of Object.entries(PLAN_VENDOR_OR)) {
+    const rs = AI.models.filter(m => m.vendor === orv && !m.free);
+    if (!rs.length) continue;
+    const med = a => {
+      const s = a.slice().sort((x, y) => x - y);
+      return s[s.length >> 1];
+    };
+    vendorRates[pv] = { in: med(rs.map(r => r.in_1m)),
+                        out: med(rs.map(r => r.out_1m)),
+                        n: rs.length };
+  }
+}
+const M = v => v >= 1e6 ? (v / 1e6).toPrecision(3) + 'M'
+             : v >= 1e3 ? (v / 1e3).toPrecision(3) + 'K' : String(Math.round(v));
+function derivedValue(r) {
+  const c = r.credits, rates = vendorRates[r.provider];
+  if (c == null || !rates) return null;
+  return { tin: c * 1e6 / rates.in, tout: c * 1e6 / rates.out, rates };
+}
+
 function limitText(r) {
   if (r.clarity === 'relative')
     return `${r.limit_value}x ${r.limit_reference || 'base plan'}` +
@@ -201,11 +236,18 @@ function render() {
     `<td class="wrap" title="${(r.quote || '').replace(/"/g, '&quot;')}">${limitText(r)}` +
     `${r.quote ? '' : ''} <span class="chip" title="limit clarity">${CLARITY[r.clarity]}</span></td>` +
     `<td class="num">${r.credits != null ? '$' + r.credits : ''}</td>` +
+    (() => {
+      const dv = derivedValue(r);
+      if (!dv) return '<td></td>';
+      const tip = `derived: $${r.credits} credits at the median of ${r.provider}'s listed API rates ` +
+        `($${dv.rates.in}/1M in, $${dv.rates.out}/1M out over ${dv.rates.n} rows, as of ${AI._meta.fetched_at.slice(0,10)}) — your mix decides the real split`;
+      return `<td class="wrap" title="${tip}">≈ ${M(dv.tin)} in or ${M(dv.tout)} out tokens</td>`;
+    })() +
     `<td class="wrap">${r.models_note || ''}</td>` +
     `<td class="wrap">${r.note || ''}</td></tr>`
   ).join('');
   tb.innerHTML = out.length ? body :
-    `<tr><td class="empty" colspan="7">No plans match those filters. Clear the search box or untick a checkbox.</td></tr>`;
+    `<tr><td class="empty" colspan="8">No plans match those filters. Clear the search box or untick a checkbox.</td></tr>`;
   document.getElementById('count').textContent =
     out.length + ' of ' + rows.length + ' plans';
   for (const th of document.querySelectorAll('#t thead th')) {
