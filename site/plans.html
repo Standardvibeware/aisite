@@ -232,7 +232,7 @@ function render() {
   const body = out.map(r =>
     `<tr><td><a href="${r.source_url}" rel="nofollow" title="provider-official page, checked ${r.as_of}">${r.provider}</a></td>` +
     `<td>${r.name}</td>` +
-    `<td class="num">${r.price === 0 ? '<span class="chip explicit">free</span>' : '$' + r.price}</td>` +
+    `<td class="num">${r.price === 0 ? '<span class="chip explicit">free</span>' : '$' + r.price}${r.annual_only ? ' <span class="chip" title="provider shows only an annual-billed monthly equivalent on this page — no monthly-only price visible">annual</span>' : ''}</td>` +
     `<td class="wrap" title="${(r.quote || '').replace(/"/g, '&quot;')}">${limitText(r)}` +
     `${r.quote ? '' : ''} <span class="chip" title="limit clarity">${CLARITY[r.clarity]}</span></td>` +
     `<td class="num">${r.credits != null ? '$' + r.credits : ''}</td>` +

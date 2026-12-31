@@ -226,6 +226,12 @@ def _norm_quote(s: str) -> str:
                                       s.lower())).strip()
 
 
+class NoPricingEvidence(Exception):
+    """Page fetched fine but contains no prices (bot wall, consent wall):
+    extraction would hallucinate. An empty provider entry is the honest
+    result and flushes any previous garbage for that provider."""
+
+
 def _key_file(name: str) -> "object":
     from pathlib import Path
     return Path.home() / ".config" / name / "api_key"
@@ -338,11 +344,19 @@ def validate(plans: "list[dict]", src_text: str,
         if price is None:
             dropped.append(f"{provider}/{name}: no numeric price")
             continue
-        price_on_page = (f"${price:g}" in src_text) or \
-                        (f"{price:g}" in norm_src)
-        if not price_on_page:
+        # strong gate: the $-form must literally appear on the page. A bare
+        # number is not enough — hallucinated prices survive coincidence
+        # substring matches on price-free pages.
+        if f"${price:g}" not in src_text:
             dropped.append(f"{provider}/{name}: price ${price:g} not on page")
             continue
+        credits = coerce_price(p.get("api_credits_monthly_usd")) \
+            if p.get("api_credits_monthly_usd") is not None else None
+        if credits is not None and f"${credits:g}" not in src_text:
+            dropped.append(f"{provider}/{name}: credits ${credits:g} not on "
+                           f"page (dropped credit claim)")
+            credits = None
+        p["api_credits_monthly_usd"] = credits
         q = (p.get("quote") or "").strip()
         if q and _norm_quote(q) not in norm_src:
             q = ""  # fabricated or paraphrased quote: drop it, keep the plan
@@ -405,6 +419,11 @@ def main() -> None:
             if len(text) < 400:
                 text = render_fetch(url)  # JS-rendered / bot-blocked page
                 html = ""
+            # no pricing evidence -> don't extract at all. Extracting from a
+            # price-free page (bot wall, cookie consent) yields hallucinated
+            # plans; an empty result honestly flushes any previous garbage.
+            if len(re.findall(r"\$\s*\d", text)) < 3:
+                raise NoPricingEvidence(url)
             window = price_window(text)
             plans = llm_extract(window)
             plans, dropped = validate(plans, text, name)
@@ -419,6 +438,11 @@ def main() -> None:
             print(f"{name}: {len(plans)} plans "
                   f"({sum(1 for p in plans if p['clarity'] == 'explicit')} explicit, "
                   f"fresh={fresh})")
+        except NoPricingEvidence as e:
+            providers.append({"provider": name, "source_url": url,
+                              "as_of": time.strftime("%Y-%m-%d"),
+                              "plans": []})
+            print(f"{name}: 0 plans ({e})", file=sys.stderr)
         except Exception as e:
             warns.append(f"{name}: FAILED {type(e).__name__}: {e}")
             print(f"WARN: {name}: {type(e).__name__}: {e}", file=sys.stderr)
