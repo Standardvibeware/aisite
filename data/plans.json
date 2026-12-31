@@ -38,7 +38,7 @@
     "url": "https://mistral.ai/pricing"
    }
   ],
-  "fetched_at": "2026-12-31T04:59:02+00:00",
+  "fetched_at": "2026-12-31T05:00:01+00:00",
   "counts": {
    "providers": 9,
    "plans": 30,
@@ -334,7 +334,7 @@
   {
    "provider": "Mistral AI",
    "source_url": "https://mistral.ai/pricing",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "plans": [
     {
      "name": "Free",
@@ -468,7 +468,7 @@
   {
    "provider": "OpenCode",
    "source_url": "https://opencode.ai/go",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "plans": [
     {
      "name": "Go",
@@ -557,7 +557,7 @@
   {
    "provider": "Z.ai",
    "source_url": "https://z.ai/subscribe",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "plans": []
   }
  ]
