@@ -13,7 +13,7 @@
    "source": "https://openrouter.ai/docs/api-reference/limits",
    "checked": "2026-12-30"
   },
-  "fetched_at": "2026-12-31T04:38:27+00:00",
+  "fetched_at": "2026-12-31T04:50:29+00:00",
   "counts": {
    "models": 482,
    "skipped_no_pricing": 9,
@@ -21,8 +21,8 @@
    "open_weights": 200,
    "litellm_matched": 118,
    "vendors": 65,
-   "endpoints_live": 10,
-   "endpoints_cached": 472,
+   "endpoints_live": 482,
+   "endpoints_cached": 0,
    "endpoints_failed": 1,
    "with_endpoints": 426
   }
@@ -4170,13 +4170,6 @@
    "src": "openrouter",
    "eps": [
     {
-     "name": "Baidu",
-     "in_1m": 0.57948,
-     "out_1m": 1.73844,
-     "ctx": 1048576,
-     "n": 1
-    },
-    {
      "name": "Alibaba",
      "in_1m": 0.5808,
      "out_1m": 1.7424,
@@ -4230,6 +4223,13 @@
     },
     {
      "name": "BaseTen",
+     "in_1m": 1.32,
+     "out_1m": 3.96,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Baidu",
      "in_1m": 1.32,
      "out_1m": 3.96,
      "ctx": 1048576,
@@ -4562,13 +4562,6 @@
      "n": 2
     },
     {
-     "name": "StreamLake",
-     "in_1m": 0.09,
-     "out_1m": 0.36,
-     "ctx": 1024000,
-     "n": 1
-    },
-    {
      "name": "Alibaba",
      "in_1m": 0.09,
      "out_1m": 0.36,
@@ -4576,17 +4569,17 @@
      "n": 1
     },
     {
-     "name": "Baidu",
-     "in_1m": 0.09772,
-     "out_1m": 0.39437,
-     "ctx": 1048576,
-     "n": 1
-    },
-    {
      "name": "Reka",
      "in_1m": 0.1,
      "out_1m": 0.5,
      "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "StreamLake",
+     "in_1m": 0.105,
+     "out_1m": 0.42,
+     "ctx": 1024000,
      "n": 1
     },
     {
@@ -4644,6 +4637,14 @@
      "out_1m": 0.45,
      "ctx": 1048576,
      "n": 1
+    },
+    {
+     "name": "Together",
+     "in_1m": 0.2,
+     "out_1m": 0.8,
+     "ctx": 1048576,
+     "n": 4,
+     "in_max": 0.6
     }
    ],
    "eps_n": 35
@@ -4845,14 +4846,6 @@
      "n": 1
     },
     {
-     "name": "Doubleword",
-     "in_1m": 0.06,
-     "out_1m": 0.08,
-     "ctx": 1048576,
-     "n": 5,
-     "in_max": 0.7
-    },
-    {
      "name": "Sail Research",
      "in_1m": 0.0684,
      "out_1m": 0.228,
@@ -4882,13 +4875,6 @@
      "in_max": 0.48
     },
     {
-     "name": "StreamLake",
-     "in_1m": 0.075,
-     "out_1m": 0.3,
-     "ctx": 1024000,
-     "n": 1
-    },
-    {
      "name": "StepFun",
      "in_1m": 0.075,
      "out_1m": 0.3,
@@ -4903,19 +4889,19 @@
      "n": 1
     },
     {
+     "name": "Doubleword",
+     "in_1m": 0.08,
+     "out_1m": 0.38,
+     "ctx": 1048576,
+     "n": 5,
+     "in_max": 0.7
+    },
+    {
      "name": "Nex AGI",
      "in_1m": 0.0825,
      "out_1m": 0.33,
      "ctx": 1048576,
      "n": 1
-    },
-    {
-     "name": "Particle AI",
-     "in_1m": 0.09,
-     "out_1m": 0.3,
-     "ctx": 1048576,
-     "n": 2,
-     "in_max": 0.65
     },
     {
      "name": "Alchemy",
@@ -4958,9 +4944,23 @@
      "out_1m": 0.4,
      "ctx": 1048576,
      "n": 1
+    },
+    {
+     "name": "Inceptron",
+     "in_1m": 0.1,
+     "out_1m": 0.5,
+     "ctx": 1048576,
+     "n": 1
+    },
+    {
+     "name": "Featherless",
+     "in_1m": 0.1,
+     "out_1m": 0.6,
+     "ctx": 1048576,
+     "n": 1
     }
    ],
-   "eps_n": 47
+   "eps_n": 48
   },
   {
    "id": "deepseek/deepseek-v4.1-flash-1214:batch",
@@ -5004,8 +5004,8 @@
     },
     {
      "name": "Morph",
-     "in_1m": 0.06,
-     "out_1m": 0.135,
+     "in_1m": 0.08,
+     "out_1m": 0.04,
      "ctx": 1048576,
      "n": 1
     }
@@ -11380,13 +11380,6 @@
      "n": 1
     },
     {
-     "name": "Ornn",
-     "in_1m": 0.66,
-     "out_1m": 4.01,
-     "ctx": 1048576,
-     "n": 1
-    },
-    {
      "name": "Relace",
      "in_1m": 0.7,
      "out_1m": 8.0,
@@ -11404,8 +11397,8 @@
     },
     {
      "name": "Morph",
-     "in_1m": 1.046,
-     "out_1m": 6.768,
+     "in_1m": 1.062,
+     "out_1m": 6.87,
      "ctx": 1048576,
      "n": 1
     },
@@ -11522,9 +11515,17 @@
      "out_1m": 10.0,
      "ctx": 1048576,
      "n": 1
+    },
+    {
+     "name": "Moonshot AI",
+     "in_1m": 2.0,
+     "out_1m": 10.0,
+     "ctx": 1048576,
+     "n": 2,
+     "in_max": 4.0
     }
    ],
-   "eps_n": 31
+   "eps_n": 30
   },
   {
    "id": "moonshotai/kimi-k3.1-pro:batch",
@@ -19744,8 +19745,8 @@
    "eps": [
     {
      "name": "PrimeIntellect",
-     "in_1m": 0.026,
-     "out_1m": 0.844,
+     "in_1m": 0.034,
+     "out_1m": 1.119,
      "ctx": 262144,
      "n": 3,
      "in_max": 0.45
@@ -23724,6 +23725,14 @@
      "n": 1
     },
     {
+     "name": "BaseTen",
+     "in_1m": 1.078,
+     "out_1m": 3.388,
+     "ctx": 1048576,
+     "n": 4,
+     "in_max": 1.617
+    },
+    {
      "name": "Mistral",
      "in_1m": 1.12,
      "out_1m": 3.52,
@@ -23761,13 +23770,6 @@
      "ctx": 1048576,
      "n": 2,
      "in_max": 2.1
-    },
-    {
-     "name": "Modal",
-     "in_1m": 1.4,
-     "out_1m": 4.4,
-     "ctx": 1048576,
-     "n": 1
     }
    ],
    "eps_n": 29
@@ -23821,6 +23823,13 @@
      "ctx": 1048576,
      "n": 2,
      "in_max": 0.15
+    },
+    {
+     "name": "Ornn",
+     "in_1m": 0.058,
+     "out_1m": 0.2,
+     "ctx": 1048576,
+     "n": 1
     },
     {
      "name": "Pareto Inference",
@@ -23915,13 +23924,6 @@
      "in_max": 0.4
     },
     {
-     "name": "BaseTen",
-     "in_1m": 0.1155,
-     "out_1m": 0.385,
-     "ctx": 1048576,
-     "n": 1
-    },
-    {
      "name": "CoreWeave",
      "in_1m": 0.12,
      "out_1m": 0.38,
@@ -23986,7 +23988,7 @@
      "n": 1
     }
    ],
-   "eps_n": 36
+   "eps_n": 37
   },
   {
    "id": "z-ai/glm-5.3-flash:batch",
