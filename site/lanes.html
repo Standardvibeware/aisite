@@ -83,7 +83,7 @@ footer { padding:10px 20px 30px; color:var(--muted); font-size:12px; }
 <body>
 <header>
   <h1><a href="index.html">AIPlanFilter</a></h1>
-  <span class="meta">worked example &middot; subscription terms verified 2026-12-30 &middot; metered rates refreshed 2026-12-31</span>
+  <span class="meta">worked example &middot; subscription terms verified 2026-12-30 &middot; metered rates refreshed 2026-12-31 &middot; rescored 2027-01-01 (frontier audit reconciliation)</span>
   <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode">
     <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -167,26 +167,36 @@ teaser window is a tag, because a mid-project price change is a cost event, not 
 <thead><tr><th>#</th><th>Lane</th><th class="num">Σ</th><th class="num">P/30</th><th class="num">Q/35</th><th class="num">A/25</th><th class="num">C/10</th><th>Role / flag</th></tr></thead>
 <tbody>
 <tr class="maxrow"><td>0</td><td>MAX POSSIBLE</td><td class="num">100</td><td class="num">30</td><td class="num">35</td><td class="num">25</td><td class="num">10</td><td>unreachable — price and quality trade off</td></tr>
-<tr><td>1</td><td>MiMo Max ¥659</td><td class="num">79</td><td class="num">22</td><td class="num">22</td><td class="num">25</td><td class="num">10</td><td>steady worker — no window caps, monthly reset</td></tr>
-<tr><td>1</td><td>MiMo Pro ¥329</td><td class="num">79</td><td class="num">22</td><td class="num">22</td><td class="num">25</td><td class="num">10</td><td>budget steady worker</td></tr>
-<tr><td>3</td><td>OpenCode Go Plus (flagship-model routing)</td><td class="num">77</td><td class="num">22</td><td class="num">30</td><td class="num">15</td><td class="num">10</td><td>planner / checkpoint lane — the only quality buy</td></tr>
-<tr><td>4</td><td>z.ai GLM Max @ Flash post-promo</td><td class="num">76</td><td class="num">26</td><td class="num">20 <span class="chip w">⚠</span></td><td class="num">20</td><td class="num">10</td><td>worker</td></tr>
-<tr><td>5</td><td>z.ai GLM Max @ flagship</td><td class="num">74</td><td class="num">21</td><td class="num">23</td><td class="num">20</td><td class="num">10</td><td>escalation (bench-anchored)</td></tr>
-<tr><td>5</td><td>DeepSeek official off-peak</td><td class="num">74</td><td class="num">21</td><td class="num">23</td><td class="num">20</td><td class="num">10</td><td>scheduled burn; peak = 2×</td></tr>
-<tr><td>5</td><td>MiMo-v2.6-flash (metered)</td><td class="num">74</td><td class="num">22</td><td class="num">22</td><td class="num">20</td><td class="num">10</td><td>spillover — pay-as-you-go can't suspend</td></tr>
-<tr><td>5</td><td>z.ai GLM Pro @ Flash promo <span class="chip w">teaser</span></td><td class="num">74</td><td class="num">26</td><td class="num">20 <span class="chip w">⚠</span></td><td class="num">18</td><td class="num">10</td><td>$1.5/B until 2027-01-31, then reprices</td></tr>
-<tr><td>5</td><td>z.ai GLM Pro @ Flash post-promo</td><td class="num">74</td><td class="num">26</td><td class="num">20 <span class="chip w">⚠</span></td><td class="num">18</td><td class="num">10</td><td>secondary worker</td></tr>
-<tr><td>10</td><td>z.ai GLM Max @ 5.4 <span class="chip w">⚠</span></td><td class="num">73 <span class="chip w">⚠</span></td><td class="num">23</td><td class="num">20 <span class="chip w">⚠</span></td><td class="num">20</td><td class="num">10</td><td>unbenched — prove diff stability first</td></tr>
-<tr><td>10</td><td>minimax-m3.1-flash / DeepSeek -1017</td><td class="num">73</td><td class="num">20</td><td class="num">23</td><td class="num">20</td><td class="num">10</td><td>spillover (-1017 dominated by official)</td></tr>
-<tr><td>12</td><td>z.ai GLM Pro @ flagship</td><td class="num">72</td><td class="num">21</td><td class="num">23</td><td class="num">18</td><td class="num">10</td><td>backup escalation</td></tr>
+<tr><td>1</td><td>MiMo Max ¥659</td><td class="num">80</td><td class="num">22</td><td class="num">23</td><td class="num">25</td><td class="num">10</td><td>steady worker — no window caps, monthly reset</td></tr>
+<tr><td>1</td><td>MiMo Pro ¥329</td><td class="num">80</td><td class="num">22</td><td class="num">23</td><td class="num">25</td><td class="num">10</td><td>budget steady worker</td></tr>
+<tr><td>1</td><td>DeepSeek official off-peak</td><td class="num">80</td><td class="num">20</td><td class="num">30</td><td class="num">20</td><td class="num">10</td><td>worker - new #1 under 2026-12-31 composite; scheduled burn, peak = 2x</td></tr>
+<tr><td>4</td><td>OpenCode Go Plus (flagship-model routing)</td><td class="num">77</td><td class="num">22</td><td class="num">30</td><td class="num">15</td><td class="num">10</td><td>planner / checkpoint lane — the only quality buy</td></tr>
+<tr><td>4</td><td>z.ai GLM Max @ 5.4 <span class="chip w">⚠</span></td><td class="num">77 <span class="chip w">⚠</span></td><td class="num">23</td><td class="num">24</td><td class="num">20</td><td class="num">10</td><td>unbenched — prove diff stability first</td></tr>
+<tr><td>6</td><td>z.ai GLM Max @ Flash post-promo</td><td class="num">76</td><td class="num">26</td><td class="num">20 <span class="chip w">⚠</span></td><td class="num">20</td><td class="num">10</td><td>worker</td></tr>
+<tr><td>7</td><td>z.ai GLM Max @ flagship</td><td class="num">74</td><td class="num">21</td><td class="num">23</td><td class="num">20</td><td class="num">10</td><td>escalation (bench-anchored)</td></tr>
+<tr><td>7</td><td>MiMo-v2.6-flash (metered)</td><td class="num">74</td><td class="num">22</td><td class="num">22</td><td class="num">20</td><td class="num">10</td><td>spillover — pay-as-you-go can't suspend</td></tr>
+<tr><td>7</td><td>z.ai GLM Pro @ Flash promo <span class="chip w">teaser</span></td><td class="num">74</td><td class="num">26</td><td class="num">20 <span class="chip w">⚠</span></td><td class="num">18</td><td class="num">10</td><td>$1.5/B until 2027-01-31, then reprices</td></tr>
+<tr><td>7</td><td>z.ai GLM Pro @ Flash post-promo</td><td class="num">74</td><td class="num">26</td><td class="num">20 <span class="chip w">⚠</span></td><td class="num">18</td><td class="num">10</td><td>secondary worker</td></tr>
+<tr><td>11</td><td>minimax-m3.1-flash / DeepSeek -1017</td><td class="num">72</td><td class="num">17</td><td class="num">25</td><td class="num">20</td><td class="num">10</td><td>spillover - DS-1017 dominated by official</td></tr>
+<tr><td>11</td><td>z.ai GLM Pro @ flagship</td><td class="num">72</td><td class="num">21</td><td class="num">23</td><td class="num">18</td><td class="num">10</td><td>backup escalation</td></tr>
 <tr><td>13</td><td>Kimi Pro / MiniMax pools / GLM Pro @ 5.4 <span class="chip w">⚠</span></td><td class="num">71 <span class="chip w">⚠</span></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>estimate-tier — unconverted quota pricing</td></tr>
+<tr><td>13</td><td>Claude Sonnet 5.6 (metered)</td><td class="num">71</td><td class="num">7</td><td class="num">34</td><td class="num">20</td><td class="num">10</td><td>frontier quality at list price - escalation only</td></tr>
+<tr><td>15</td><td>GPT-6 Luna (metered)</td><td class="num">68</td><td class="num">18</td><td class="num">20 <span class="chip w">⚠</span></td><td class="num">20</td><td class="num">10</td><td>cheap OpenAI tier, unbenched</td></tr>
+<tr><td>16</td><td>GPT-6.3 Astra (metered)</td><td class="num">66</td><td class="num">1</td><td class="num">35</td><td class="num">20</td><td class="num">10</td><td>best benched quality (95.4); list price prohibitive - old gpt-6-astra card was $1,447/B</td></tr>
+<tr><td>17</td><td>Qwen4 Max (metered)</td><td class="num">65</td><td class="num">9</td><td class="num">25</td><td class="num">20</td><td class="num">10</td><td>newly metered on OpenRouter</td></tr>
 </tbody></table>
-<p class="note">⚠ = scored at a bench floor pending real benchmark data (the GLM flash/5.4 tier,
-MiniMax M4 and the Kimi K3.x generation were never benched on the anchor set; the K3 anchor itself
-was retired 2026-12-18). The board tops out at 79/100 because price and quality trade off — a lane
-at $1/B with flagship quality does not currently exist. A prefix-cache-stability dimension is
-deliberately <em>absent</em>: it is a harness-and-provider interaction that needs per-lane
-measurement before it earns points.</p>
+<p class="note">⚠ = scored at a bench floor (20/35) pending real benchmark data. Rescored 2027-01-01
+against the 2026-12-31 BenchLM leaderboard after a three-auditor cross-check (GPT / Gemini / Claude
+full-set assessments, every price card arbitrated against OpenRouter's live API): DeepSeek V4.1
+Flash rose to 79.3 (now the #1 lane at Σ80, tied with the MiMo token plans), GLM-5.4 is benched
+(66.1, no longer ⚠), M3.1-Flash 67.4, K3.1-Pro 70.3, M4 71.5 (Estimated), and the metered frontier
+rows (Sonnet 5.6, GPT-6 Luna, GPT-6.3 Astra, Qwen4 Max) were added. The board now leads at 80/100;
+the 100 remains unreachable because price and quality trade off — a lane at $1/B with flagship
+quality does not currently exist. Gemini 4 Argon is retired on Google's first-party API (Dec 15)
+but OpenRouter still serves the slug at the Carbon price; provenance unverified. Subscription
+capacity figures remain estimate-tier until a published formula or burn test. A prefix-cache-
+stability dimension is deliberately <em>absent</em>: it is a harness-and-provider interaction that
+needs per-lane measurement before it earns points.</p>
 
 <h2>3 · The conversion that changed the ranking</h2>
 <p>The single biggest error source in plan comparison is treating quota units as tokens. Worked

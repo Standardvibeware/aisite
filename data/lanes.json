@@ -1,88 +1,536 @@
 {
-  "verified": {
-    "subs": "2026-12-30",
-    "benchmarks": "Oct 2026",
-    "mix_note": "a real agent month, measured from deduplicated transcripts"
+ "verified": {
+  "subs": "2026-12-30",
+  "benchmarks": "Oct 2026",
+  "mix_note": "a real agent month, measured from deduplicated transcripts"
+ },
+ "mix": {
+  "in": 0.0246,
+  "out": 0.0046,
+  "cr": 0.971
+ },
+ "pricing_rows": [
+  {
+   "lane": "z.ai GLM Pro @ Flash promo (ends 2027-01-31)",
+   "chip": [
+    "sub",
+    "v"
+   ],
+   "ctx": "yes",
+   "price": "$1.2–1.8",
+   "basis": "$19.6–28/mo → ~16B tok/mo via published credit multipliers"
   },
-  "mix": {"in": 0.0246, "out": 0.0046, "cr": 0.971},
-  "pricing_rows": [
-    {"lane": "z.ai GLM Pro @ Flash promo (ends 2027-01-31)", "chip": ["sub", "v"], "ctx": "yes",
-     "price": "$1.2–1.8", "basis": "$19.6–28/mo → ~16B tok/mo via published credit multipliers"},
-    {"lane": "z.ai GLM Pro or Max @ Flash post-promo", "chip": ["sub", "v"], "ctx": "yes",
-     "price": "$2.2–3.5", "basis": "$19.6–59/mo → 8.1–19B tok"},
-    {"lane": "MiniMax Explore/Build/Scale", "chip": ["sub", "w"], "ctx": "yes",
-     "price": "$3–6", "basis": "¥119–¥1,299 → 3×/12×/33× relative pools; anchor = retired plan's ~1.7B"},
-    {"lane": "MiniMax Go", "chip": ["sub", "w"], "ctx": "yes",
-     "price": "$4–7", "basis": "¥49 → 1× pool"},
-    {"lane": "OpenCode Go Plus (+ Go at ~¼ pools)", "chip": ["sub", "w"], "ctx": "yes",
-     "price": "$4–8", "basis": "$40/mo; pools undisclosed — ceiling derived from the largest model pool at spot rates"},
-    {"lane": "z.ai GLM Max @ 5.4", "chip": ["sub", "v"], "ctx": "yes",
-     "price": "$4.3–6.2", "basis": "$41–59/mo → ~9.5B tok"},
-    {"lane": "z.ai GLM Pro @ 5.4", "chip": ["sub", "v"], "ctx": "yes",
-     "price": "$4.8–6.8", "basis": "$19.6–28/mo → ~4.1B tok"},
-    {"lane": "Kimi Pro/Max/Ultra", "chip": ["sub", "w"], "ctx": "yes, Pro+",
-     "price": "$5–12", "basis": "$39/$99/$199 → 4×/14×/28× quota points; no absolute token anchor"},
-    {"lane": "MiMo Max ¥659", "chip": ["sub", "v"], "ctx": "yes",
-     "price": "$6.03", "basis": "$93/mo ÷ 15.4B tok (82B credits ÷ 5.32 cr/tok at this mix)"},
-    {"lane": "MiMo Pro ¥329", "chip": ["sub", "v"], "ctx": "yes",
-     "price": "$6.51", "basis": "$46.5/mo ÷ 7.1B tok"},
-    {"lane": "z.ai GLM Max @ flagship", "chip": ["sub", "v"], "ctx": "yes",
-     "price": "$6.6–9.5", "basis": "$41–59/mo → ~6.2B tok"},
-    {"lane": "MiMo Standard ¥99", "out_row": true, "chip": ["sub", "v"], "ctx": "yes",
-     "price": "$6.77", "basis": "11B credits = only ~2.07B real tokens at this mix — fails the 4B tok/mo bar"},
-    {"lane": "z.ai GLM Pro @ flagship", "chip": ["sub", "v"], "ctx": "yes",
-     "price": "$7.3–10.4", "basis": "$19.6–28/mo → ~2.7B tok"},
-    {"lane": "MiMo-v2.6-flash (metered)", "chip": ["metered", "v"], "ctx": "yes",
-     "auto_or": ["xiaomi/mimo-v2.6-flash"]},
-    {"lane": "DeepSeek official (-1214 snapshot), off-peak", "chip": ["metered", "v"], "ctx": "yes",
-     "auto_or": ["deepseek/deepseek-v4.1-flash-1214"], "note": "peak hours 2×"},
-    {"lane": "MiniMax m3.1-flash (metered)", "chip": ["metered", "v"], "ctx": "yes",
-     "auto_or": ["minimax/minimax-m3.1-flash"]},
-    {"lane": "DeepSeek -1017 on OpenRouter (drifted, dominated)", "chip": ["metered", "v"], "ctx": "yes",
-     "auto_or": ["deepseek/deepseek-v4.1-flash-1017"], "note": "volatile rate history"},
-    {"lane": "gpt-6-luna / claude-haiku-5.5", "chip": ["metered", "v"], "ctx": "no (~400k)",
-     "auto_or": ["openai/gpt-6-luna", "anthropic/claude-haiku-5.5"], "note": "small class — truncates ~30% of agent requests"},
-    {"lane": "kimi-k3.2-flash / DeepSeek peak hours", "chip": ["metered", "v"], "ctx": "—",
-     "auto_or": ["moonshotai/kimi-k3.2-flash"]},
-    {"lane": "DeepSeek :batch (async, no cache discount)", "chip": ["metered", "v"], "ctx": "—",
-     "auto_or_batch": ["deepseek/deepseek-v4.1-flash-1017:batch", "deepseek/deepseek-v4.1-flash-1214:batch"]},
-    {"lane": "minimax-m4 / glm-5.3 base", "chip": ["metered", "v"], "ctx": "yes",
-     "auto_or": ["minimax/minimax-m4", "z-ai/glm-5.3"]},
-    {"lane": "claude-sonnet-5.6", "chip": ["metered", "v"], "ctx": "—",
-     "auto_or": ["anthropic/claude-sonnet-5.6"]},
-    {"lane": "grok-4.3 / grok-4.20 (2M ctx)", "chip": ["listing", ""], "ctx": "yes",
-     "auto_or": ["x-ai/grok-4.3", "x-ai/grok-4.20"], "batch_note": true},
-    {"lane": "glm-5.4 (metered)", "chip": ["metered", "v"], "ctx": "yes",
-     "auto_or": ["z-ai/glm-5.4"], "note": "cache-read price dominates at this mix"},
-    {"lane": "opus-5.6 / gemini-4-argon / carbon", "chip": ["metered", "v"], "ctx": "argon: yes (unified budget)",
-     "auto_or": ["anthropic/claude-opus-5.6", "google/gemini-4-argon", "google/gemini-4-carbon"]},
-    {"lane": "grok-4.7/4.6/4.5 generation + batch", "chip": ["listing", ""], "ctx": "no (500k)",
-     "auto_or": ["x-ai/grok-4.7", "x-ai/grok-4.6", "x-ai/grok-4.5"]},
-    {"lane": "claude-fable-5.2 / 5.1", "chip": ["metered", "v"], "ctx": "5.1: yes",
-     "auto_or": ["anthropic/claude-fable-5.2", "anthropic/claude-fable-5.1"]},
-    {"lane": "gpt-6-astra", "chip": ["metered", "v"], "ctx": "no (~400k)",
-     "auto_or": ["openai/gpt-6-astra"]},
-    {"lane": "Qwen Coding Pro / Token Plan", "chip": ["sub", "w"], "ctx": "yes",
-     "price": "unconvertible", "no_price": true,
-     "basis": "request- or credit-based with no published token anchor — cannot be priced per B honestly"},
-    {"lane": "First-party coding subs (seat-based agents)", "chip": ["seat", ""], "ctx": "mostly no",
-     "price": "n/a", "no_price": true,
-     "basis": "no published token capacity, no API egress, or credit-denominated seats"}
-  ],
-  "score_rows": [
-    {"rank": "0", "lane": "MAX POSSIBLE", "sum": "100", "p": "30", "q": "35", "a": "25", "c": "10", "maxrow": true, "role": "unreachable — price and quality trade off"},
-    {"rank": "1", "lane": "MiMo Max ¥659", "sum": "79", "p": "22", "q": "22", "a": "25", "c": "10", "role": "steady worker — no window caps, monthly reset"},
-    {"rank": "1", "lane": "MiMo Pro ¥329", "sum": "79", "p": "22", "q": "22", "a": "25", "c": "10", "role": "budget steady worker"},
-    {"rank": "3", "lane": "OpenCode Go Plus (flagship-model routing)", "sum": "77", "p": "22", "q": "30", "a": "15", "c": "10", "role": "planner / checkpoint lane — the only quality buy"},
-    {"rank": "4", "lane": "z.ai GLM Max @ Flash post-promo", "sum": "76", "p": "26", "q": "20", "q_warn": true, "a": "20", "c": "10", "role": "worker"},
-    {"rank": "5", "lane": "z.ai GLM Max @ flagship", "sum": "74", "p": "21", "q": "23", "a": "20", "c": "10", "role": "escalation (bench-anchored)"},
-    {"rank": "5", "lane": "DeepSeek official off-peak", "sum": "74", "p": "21", "q": "23", "a": "20", "c": "10", "role": "scheduled burn; peak = 2×"},
-    {"rank": "5", "lane": "MiMo-v2.6-flash (metered)", "sum": "74", "p": "22", "q": "22", "a": "20", "c": "10", "role": "spillover — pay-as-you-go can't suspend"},
-    {"rank": "5", "lane": "z.ai GLM Pro @ Flash promo", "sum": "74", "p": "26", "q": "20", "q_warn": true, "a": "18", "c": "10", "teaser": true, "role": "$1.5/B until 2027-01-31, then reprices"},
-    {"rank": "5", "lane": "z.ai GLM Pro @ Flash post-promo", "sum": "74", "p": "26", "q": "20", "q_warn": true, "a": "18", "c": "10", "role": "secondary worker"},
-    {"rank": "10", "lane": "z.ai GLM Max @ 5.4", "sum": "73", "warn": true, "p": "23", "q": "20", "q_warn": true, "a": "20", "c": "10", "role": "unbenched — prove diff stability first"},
-    {"rank": "10", "lane": "minimax-m3.1-flash / DeepSeek -1017", "sum": "73", "p": "20", "q": "23", "a": "20", "c": "10", "role": "spillover (-1017 dominated by official)"},
-    {"rank": "12", "lane": "z.ai GLM Pro @ flagship", "sum": "72", "p": "21", "q": "23", "a": "18", "c": "10", "role": "backup escalation"},
-    {"rank": "13", "lane": "Kimi Pro / MiniMax pools / GLM Pro @ 5.4", "sum": "71", "warn": true, "p": "—", "q": "—", "a": "—", "c": "—", "role": "estimate-tier — unconverted quota pricing"}
-  ]
+  {
+   "lane": "z.ai GLM Pro or Max @ Flash post-promo",
+   "chip": [
+    "sub",
+    "v"
+   ],
+   "ctx": "yes",
+   "price": "$2.2–3.5",
+   "basis": "$19.6–59/mo → 8.1–19B tok"
+  },
+  {
+   "lane": "MiniMax Explore/Build/Scale",
+   "chip": [
+    "sub",
+    "w"
+   ],
+   "ctx": "yes",
+   "price": "$3–6",
+   "basis": "¥119–¥1,299 → 3×/12×/33× relative pools; anchor = retired plan's ~1.7B"
+  },
+  {
+   "lane": "MiniMax Go",
+   "chip": [
+    "sub",
+    "w"
+   ],
+   "ctx": "yes",
+   "price": "$4–7",
+   "basis": "¥49 → 1× pool"
+  },
+  {
+   "lane": "OpenCode Go Plus (+ Go at ~¼ pools)",
+   "chip": [
+    "sub",
+    "w"
+   ],
+   "ctx": "yes",
+   "price": "$4–8",
+   "basis": "$40/mo; pools undisclosed — ceiling derived from the largest model pool at spot rates"
+  },
+  {
+   "lane": "z.ai GLM Max @ 5.4",
+   "chip": [
+    "sub",
+    "v"
+   ],
+   "ctx": "yes",
+   "price": "$4.3–6.2",
+   "basis": "$41–59/mo → ~9.5B tok"
+  },
+  {
+   "lane": "z.ai GLM Pro @ 5.4",
+   "chip": [
+    "sub",
+    "v"
+   ],
+   "ctx": "yes",
+   "price": "$4.8–6.8",
+   "basis": "$19.6–28/mo → ~4.1B tok"
+  },
+  {
+   "lane": "Kimi Pro/Max/Ultra",
+   "chip": [
+    "sub",
+    "w"
+   ],
+   "ctx": "yes, Pro+",
+   "price": "$5–12",
+   "basis": "$39/$99/$199 → 4×/14×/28× quota points; no absolute token anchor"
+  },
+  {
+   "lane": "MiMo Max ¥659",
+   "chip": [
+    "sub",
+    "v"
+   ],
+   "ctx": "yes",
+   "price": "$6.03",
+   "basis": "$93/mo ÷ 15.4B tok (82B credits ÷ 5.32 cr/tok at this mix)"
+  },
+  {
+   "lane": "MiMo Pro ¥329",
+   "chip": [
+    "sub",
+    "v"
+   ],
+   "ctx": "yes",
+   "price": "$6.51",
+   "basis": "$46.5/mo ÷ 7.1B tok"
+  },
+  {
+   "lane": "z.ai GLM Max @ flagship",
+   "chip": [
+    "sub",
+    "v"
+   ],
+   "ctx": "yes",
+   "price": "$6.6–9.5",
+   "basis": "$41–59/mo → ~6.2B tok"
+  },
+  {
+   "lane": "MiMo Standard ¥99",
+   "out_row": true,
+   "chip": [
+    "sub",
+    "v"
+   ],
+   "ctx": "yes",
+   "price": "$6.77",
+   "basis": "11B credits = only ~2.07B real tokens at this mix — fails the 4B tok/mo bar"
+  },
+  {
+   "lane": "z.ai GLM Pro @ flagship",
+   "chip": [
+    "sub",
+    "v"
+   ],
+   "ctx": "yes",
+   "price": "$7.3–10.4",
+   "basis": "$19.6–28/mo → ~2.7B tok"
+  },
+  {
+   "lane": "MiMo-v2.6-flash (metered)",
+   "chip": [
+    "metered",
+    "v"
+   ],
+   "ctx": "yes",
+   "auto_or": [
+    "xiaomi/mimo-v2.6-flash"
+   ]
+  },
+  {
+   "lane": "DeepSeek official (-1214 snapshot), off-peak",
+   "chip": [
+    "metered",
+    "v"
+   ],
+   "ctx": "yes",
+   "auto_or": [
+    "deepseek/deepseek-v4.1-flash-1214"
+   ],
+   "note": "peak hours 2×"
+  },
+  {
+   "lane": "MiniMax m3.1-flash (metered)",
+   "chip": [
+    "metered",
+    "v"
+   ],
+   "ctx": "yes",
+   "auto_or": [
+    "minimax/minimax-m3.1-flash"
+   ]
+  },
+  {
+   "lane": "DeepSeek -1017 on OpenRouter (drifted, dominated)",
+   "chip": [
+    "metered",
+    "v"
+   ],
+   "ctx": "yes",
+   "auto_or": [
+    "deepseek/deepseek-v4.1-flash-1017"
+   ],
+   "note": "volatile rate history"
+  },
+  {
+   "lane": "gpt-6-luna / claude-haiku-5.5",
+   "chip": [
+    "metered",
+    "v"
+   ],
+   "ctx": "no (~400k)",
+   "auto_or": [
+    "openai/gpt-6-luna",
+    "anthropic/claude-haiku-5.5"
+   ],
+   "note": "small class — truncates ~30% of agent requests"
+  },
+  {
+   "lane": "kimi-k3.2-flash / DeepSeek peak hours",
+   "chip": [
+    "metered",
+    "v"
+   ],
+   "ctx": "—",
+   "auto_or": [
+    "moonshotai/kimi-k3.2-flash"
+   ]
+  },
+  {
+   "lane": "DeepSeek :batch (async, no cache discount)",
+   "chip": [
+    "metered",
+    "v"
+   ],
+   "ctx": "—",
+   "auto_or_batch": [
+    "deepseek/deepseek-v4.1-flash-1017:batch",
+    "deepseek/deepseek-v4.1-flash-1214:batch"
+   ]
+  },
+  {
+   "lane": "minimax-m4 / glm-5.3 base",
+   "chip": [
+    "metered",
+    "v"
+   ],
+   "ctx": "yes",
+   "auto_or": [
+    "minimax/minimax-m4",
+    "z-ai/glm-5.3"
+   ]
+  },
+  {
+   "lane": "claude-sonnet-5.6",
+   "chip": [
+    "metered",
+    "v"
+   ],
+   "ctx": "—",
+   "auto_or": [
+    "anthropic/claude-sonnet-5.6"
+   ]
+  },
+  {
+   "lane": "grok-4.3 / grok-4.20 (2M ctx)",
+   "chip": [
+    "listing",
+    ""
+   ],
+   "ctx": "yes",
+   "auto_or": [
+    "x-ai/grok-4.3",
+    "x-ai/grok-4.20"
+   ],
+   "batch_note": true
+  },
+  {
+   "lane": "glm-5.4 (metered)",
+   "chip": [
+    "metered",
+    "v"
+   ],
+   "ctx": "yes",
+   "auto_or": [
+    "z-ai/glm-5.4"
+   ],
+   "note": "cache-read price dominates at this mix"
+  },
+  {
+   "lane": "opus-5.6 / gemini-4-argon / carbon",
+   "chip": [
+    "metered",
+    "v"
+   ],
+   "ctx": "argon: yes (unified budget)",
+   "auto_or": [
+    "anthropic/claude-opus-5.6",
+    "google/gemini-4-argon",
+    "google/gemini-4-carbon"
+   ]
+  },
+  {
+   "lane": "grok-4.7/4.6/4.5 generation + batch",
+   "chip": [
+    "listing",
+    ""
+   ],
+   "ctx": "no (500k)",
+   "auto_or": [
+    "x-ai/grok-4.7",
+    "x-ai/grok-4.6",
+    "x-ai/grok-4.5"
+   ]
+  },
+  {
+   "lane": "claude-fable-5.2 / 5.1",
+   "chip": [
+    "metered",
+    "v"
+   ],
+   "ctx": "5.1: yes",
+   "auto_or": [
+    "anthropic/claude-fable-5.2",
+    "anthropic/claude-fable-5.1"
+   ]
+  },
+  {
+   "lane": "gpt-6-astra",
+   "chip": [
+    "metered",
+    "v"
+   ],
+   "ctx": "no (~400k)",
+   "auto_or": [
+    "openai/gpt-6-astra"
+   ]
+  },
+  {
+   "lane": "Qwen Coding Pro / Token Plan",
+   "chip": [
+    "sub",
+    "w"
+   ],
+   "ctx": "yes",
+   "price": "unconvertible",
+   "no_price": true,
+   "basis": "request- or credit-based with no published token anchor — cannot be priced per B honestly"
+  },
+  {
+   "lane": "First-party coding subs (seat-based agents)",
+   "chip": [
+    "seat",
+    ""
+   ],
+   "ctx": "mostly no",
+   "price": "n/a",
+   "no_price": true,
+   "basis": "no published token capacity, no API egress, or credit-denominated seats"
+  }
+ ],
+ "score_rows": [
+  {
+   "rank": "0",
+   "lane": "MAX POSSIBLE",
+   "sum": "100",
+   "p": "30",
+   "q": "35",
+   "a": "25",
+   "c": "10",
+   "maxrow": true,
+   "role": "unreachable — price and quality trade off"
+  },
+  {
+   "rank": "1",
+   "lane": "MiMo Max ¥659",
+   "sum": "80",
+   "p": "22",
+   "q": "23",
+   "a": "25",
+   "c": "10",
+   "role": "steady worker — no window caps, monthly reset"
+  },
+  {
+   "rank": "1",
+   "lane": "MiMo Pro ¥329",
+   "sum": "80",
+   "p": "22",
+   "q": "23",
+   "a": "25",
+   "c": "10",
+   "role": "budget steady worker"
+  },
+  {
+   "rank": "1",
+   "lane": "DeepSeek official off-peak",
+   "sum": "80",
+   "p": "20",
+   "q": "30",
+   "a": "20",
+   "c": "10",
+   "role": "worker - new #1 under 2026-12-31 composite; scheduled burn, peak = 2x"
+  },
+  {
+   "rank": "4",
+   "lane": "OpenCode Go Plus (flagship-model routing)",
+   "sum": "77",
+   "p": "22",
+   "q": "30",
+   "a": "15",
+   "c": "10",
+   "role": "planner / checkpoint lane — the only quality buy"
+  },
+  {
+   "rank": "4",
+   "lane": "z.ai GLM Max @ 5.4",
+   "sum": "77",
+   "warn": true,
+   "p": "23",
+   "q": "24",
+   "a": "20",
+   "c": "10",
+   "role": "unbenched — prove diff stability first"
+  },
+  {
+   "rank": "6",
+   "lane": "z.ai GLM Max @ Flash post-promo",
+   "sum": "76",
+   "p": "26",
+   "q": "20",
+   "q_warn": true,
+   "a": "20",
+   "c": "10",
+   "role": "worker"
+  },
+  {
+   "rank": "7",
+   "lane": "z.ai GLM Max @ flagship",
+   "sum": "74",
+   "p": "21",
+   "q": "23",
+   "a": "20",
+   "c": "10",
+   "role": "escalation (bench-anchored)"
+  },
+  {
+   "rank": "7",
+   "lane": "MiMo-v2.6-flash (metered)",
+   "sum": "74",
+   "p": "22",
+   "q": "22",
+   "a": "20",
+   "c": "10",
+   "role": "spillover — pay-as-you-go can't suspend"
+  },
+  {
+   "rank": "7",
+   "lane": "z.ai GLM Pro @ Flash promo",
+   "sum": "74",
+   "p": "26",
+   "q": "20",
+   "q_warn": true,
+   "a": "18",
+   "c": "10",
+   "teaser": true,
+   "role": "$1.5/B until 2027-01-31, then reprices"
+  },
+  {
+   "rank": "7",
+   "lane": "z.ai GLM Pro @ Flash post-promo",
+   "sum": "74",
+   "p": "26",
+   "q": "20",
+   "q_warn": true,
+   "a": "18",
+   "c": "10",
+   "role": "secondary worker"
+  },
+  {
+   "rank": "11",
+   "lane": "minimax-m3.1-flash / DeepSeek -1017",
+   "sum": "72",
+   "p": "17",
+   "q": "25",
+   "a": "20",
+   "c": "10",
+   "role": "spillover - DS-1017 dominated by official"
+  },
+  {
+   "rank": "11",
+   "lane": "z.ai GLM Pro @ flagship",
+   "sum": "72",
+   "p": "21",
+   "q": "23",
+   "a": "18",
+   "c": "10",
+   "role": "backup escalation"
+  },
+  {
+   "rank": "13",
+   "lane": "Kimi Pro / MiniMax pools / GLM Pro @ 5.4",
+   "sum": "71",
+   "warn": true,
+   "p": "—",
+   "q": "—",
+   "a": "—",
+   "c": "—",
+   "role": "estimate-tier — unconverted quota pricing"
+  },
+  {
+   "lane": "Claude Sonnet 5.6 (metered)",
+   "sum": "71",
+   "p": "7",
+   "q": "34",
+   "a": "20",
+   "c": "10",
+   "role": "frontier quality at list price - escalation only",
+   "rank": "13"
+  },
+  {
+   "lane": "GPT-6 Luna (metered)",
+   "sum": "68",
+   "p": "18",
+   "q": "20",
+   "q_warn": true,
+   "a": "20",
+   "c": "10",
+   "role": "cheap OpenAI tier, unbenched",
+   "rank": "15"
+  },
+  {
+   "lane": "GPT-6.3 Astra (metered)",
+   "sum": "66",
+   "p": "1",
+   "q": "35",
+   "a": "20",
+   "c": "10",
+   "role": "best benched quality (95.4); list price prohibitive - old gpt-6-astra card was $1,447/B",
+   "rank": "16"
+  },
+  {
+   "lane": "Qwen4 Max (metered)",
+   "sum": "65",
+   "p": "9",
+   "q": "25",
+   "a": "20",
+   "c": "10",
+   "role": "newly metered on OpenRouter",
+   "rank": "17"
+  }
+ ]
 }
